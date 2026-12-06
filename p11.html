@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 11: List Functions | Data Science Using Python</title>
+<meta name="description" content="To apply len(), max(), min() and sorted() to a list of marks and a list of names.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 11 of 27</p>
+<h1>List Functions</h1>
+<div class="task"><b>Syllabus</b>Create a list and perform the following functions. a) len( ) b) max( ) c) min( ) d) sorted( )</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To apply len(), max(), min() and sorted() to a list of marks and a list of names.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>len(), max(), min(), sum()</li><li>sorted() with reverse=True</li><li>sorted() with key=str.lower</li><li>max() with key=len</li></ul></div>
+<div><h3>Test data</h3><p>The marks [72, 88, 45, 91, 66, 88, 57] and the names ['Ravi', 'anu', 'Kiran', 'Bala'].</p></div></div>
+<h3>Logic</h3><ol><li>Print the number of marks and the highest and lowest marks.</li><li>Print the marks sorted up and down, then the original list.</li><li>Calculate the average and the range.</li><li>Sort the names with and without regard to case.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p11-f0" aria-selected="true">program_11.py</button></div><div class="pane" id="p11-f0">
+<div class="bar"><span>program_11.py · 18 lines</span><span><button class="btn copy" data-for="p11-raw0">Copy</button><a class="btn" href="code/p11__program_11.py" download="program_11.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Built-in functions on a list: len, max, min, sorted</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">57</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks       :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"len(marks)  :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"max(marks)  :"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"min(marks)  :"</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sorted(marks)               :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sorted(marks, reverse=True) :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">marks</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original list after sorted():"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Average mark:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Range       :"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"anu"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">,</span> <span class="s2">"Bala"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Names               :"</span><span class="p">,</span> <span class="n">names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sorted(names)       :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sorted, ignore case :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">str</span><span class="o">.</span><span class="n">lower</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Longest name        :"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">))</span>
+</code></pre><textarea id="p11-raw0" class="raw" hidden># Built-in functions on a list: len, max, min, sorted
+marks = [72, 88, 45, 91, 66, 88, 57]
+print(&quot;Marks       :&quot;, marks)
+print(&quot;len(marks)  :&quot;, len(marks))
+print(&quot;max(marks)  :&quot;, max(marks))
+print(&quot;min(marks)  :&quot;, min(marks))
+print(&quot;sorted(marks)               :&quot;, sorted(marks))
+print(&quot;sorted(marks, reverse=True) :&quot;, sorted(marks, reverse=True))
+print(&quot;Original list after sorted():&quot;, marks)
+
+print(&quot;\nAverage mark:&quot;, round(sum(marks) / len(marks), 2))
+print(&quot;Range       :&quot;, max(marks) - min(marks))
+
+names = [&quot;Ravi&quot;, &quot;anu&quot;, &quot;Kiran&quot;, &quot;Bala&quot;]
+print(&quot;\nNames               :&quot;, names)
+print(&quot;sorted(names)       :&quot;, sorted(names))
+print(&quot;sorted, ignore case :&quot;, sorted(names, key=str.lower))
+print(&quot;Longest name        :&quot;, max(names, key=len))
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p11_1.png" alt="Console output of program_11.py" width="523" height="357" loading="lazy"><figcaption>Console output of program_11.py</figcaption></figure><h3>Interpretation</h3><p>There are 7 marks, the highest is 91 and the lowest 45, so the range is 46. sorted() returns a new list, so the original order is unchanged. Plain sorting places 'anu' last, because capital letters come before small letters; key=str.lower sorts the names alphabetically.</p></section>
+
+<section id="how"><h2>How it works</h2><p>These are built-in functions, not list methods: they take the list as an argument and do not change it.</p><p>key= gives a function that is applied to each item before comparison, so key=len compares the lengths of the names.</p><p>sorted() works on any sequence and always returns a list; the method list.sort() sorts the list itself.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_11.py" data-slug="p11" data-files="[]">
+<div class="bar"><span>program_11.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="19"># Built-in functions on a list: len, max, min, sorted
+marks = [72, 88, 45, 91, 66, 88, 57]
+print(&quot;Marks       :&quot;, marks)
+print(&quot;len(marks)  :&quot;, len(marks))
+print(&quot;max(marks)  :&quot;, max(marks))
+print(&quot;min(marks)  :&quot;, min(marks))
+print(&quot;sorted(marks)               :&quot;, sorted(marks))
+print(&quot;sorted(marks, reverse=True) :&quot;, sorted(marks, reverse=True))
+print(&quot;Original list after sorted():&quot;, marks)
+
+print(&quot;\nAverage mark:&quot;, round(sum(marks) / len(marks), 2))
+print(&quot;Range       :&quot;, max(marks) - min(marks))
+
+names = [&quot;Ravi&quot;, &quot;anu&quot;, &quot;Kiran&quot;, &quot;Bala&quot;]
+print(&quot;\nNames               :&quot;, names)
+print(&quot;sorted(names)       :&quot;, sorted(names))
+print(&quot;sorted, ignore case :&quot;, sorted(names, key=str.lower))
+print(&quot;Longest name        :&quot;, max(names, key=len))
+</textarea>
+<textarea class="orig" hidden># Built-in functions on a list: len, max, min, sorted
+marks = [72, 88, 45, 91, 66, 88, 57]
+print(&quot;Marks       :&quot;, marks)
+print(&quot;len(marks)  :&quot;, len(marks))
+print(&quot;max(marks)  :&quot;, max(marks))
+print(&quot;min(marks)  :&quot;, min(marks))
+print(&quot;sorted(marks)               :&quot;, sorted(marks))
+print(&quot;sorted(marks, reverse=True) :&quot;, sorted(marks, reverse=True))
+print(&quot;Original list after sorted():&quot;, marks)
+
+print(&quot;\nAverage mark:&quot;, round(sum(marks) / len(marks), 2))
+print(&quot;Range       :&quot;, max(marks) - min(marks))
+
+names = [&quot;Ravi&quot;, &quot;anu&quot;, &quot;Kiran&quot;, &quot;Bala&quot;]
+print(&quot;\nNames               :&quot;, names)
+print(&quot;sorted(names)       :&quot;, sorted(names))
+print(&quot;sorted, ignore case :&quot;, sorted(names, key=str.lower))
+print(&quot;Longest name        :&quot;, max(names, key=len))
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p11__program_11.py" download="program_11.py"><code>program_11.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_11.py</code> (on macOS or Linux, <code>python3 program_11.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Writing marks = marks.sort()</td><td>sort() returns None; use sorted(marks) or call marks.sort() alone.</td></tr><tr><td>Calling max() on an empty list</td><td>It raises ValueError.</td></tr><tr><td>Mixing numbers and text in one list before sorting</td><td>Python cannot compare int and str, so sorted() raises TypeError.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is the difference between sorted() and sort()?</summary><p>sorted() returns a new list; sort() changes the list and returns None.</p></details><details><summary>How do you sort in descending order?</summary><p>sorted(items, reverse=True).</p></details><details><summary>Why does &#x27;anu&#x27; come after &#x27;Ravi&#x27;?</summary><p>Small letters have larger character codes than capital letters.</p></details></section>
+
+<nav class="prevnext"><a href="p10.html" class="pn">← List Methods</a><a href="p12.html" class="pn nx">Maximum and Minimum in a Tuple →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

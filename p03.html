@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 3: Maximum of Three Numbers | Data Science Using Python</title>
+<meta name="description" content="To read three numbers from the user and find the largest with if–elif–else.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 3 of 27</p>
+<h1>Maximum of Three Numbers</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to find the maximum of three numbers.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To read three numbers from the user and find the largest with if–elif–else.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>input() and float()</li><li>if, elif and else</li><li>Logical operator and</li><li>The built-in max() function</li></ul></div>
+<div><h3>Test data</h3><p>12, 45 and 27.</p></div></div>
+<h3>Logic</h3><ol><li>Read the three numbers as floats.</li><li>If a is at least as large as b and c, a is the largest.</li><li>Otherwise the larger of b and c is the largest.</li><li>Print the result and check it with max().</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p03-f0" aria-selected="true">program_03.py</button></div><div class="pane" id="p03-f0">
+<div class="bar"><span>program_03.py · 14 lines</span><span><button class="btn copy" data-for="p03-raw0">Copy</button><a class="btn" href="code/p03__program_03.py" download="program_03.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Maximum of three numbers</span>
+<span class="n">a</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the first number : "</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the second number: "</span><span class="p">))</span>
+<span class="n">c</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the third number : "</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">a</span> <span class="o">&gt;=</span> <span class="n">b</span> <span class="ow">and</span> <span class="n">a</span> <span class="o">&gt;=</span> <span class="n">c</span><span class="p">:</span>
+    <span class="n">largest</span> <span class="o">=</span> <span class="n">a</span>
+<span class="k">elif</span> <span class="n">b</span> <span class="o">&gt;=</span> <span class="n">c</span><span class="p">:</span>
+    <span class="n">largest</span> <span class="o">=</span> <span class="n">b</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">largest</span> <span class="o">=</span> <span class="n">c</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The maximum of"</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="s2">","</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"and"</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="n">largest</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Check with max():"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">))</span>
+</code></pre><textarea id="p03-raw0" class="raw" hidden># Maximum of three numbers
+a = float(input(&quot;Enter the first number : &quot;))
+b = float(input(&quot;Enter the second number: &quot;))
+c = float(input(&quot;Enter the third number : &quot;))
+
+if a &gt;= b and a &gt;= c:
+    largest = a
+elif b &gt;= c:
+    largest = b
+else:
+    largest = c
+
+print(&quot;The maximum of&quot;, a, &quot;,&quot;, b, &quot;and&quot;, c, &quot;is&quot;, largest)
+print(&quot;Check with max():&quot;, max(a, b, c))
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p03_1.png" alt="Console output of program_03.py" width="396" height="154" loading="lazy"><figcaption>Console output of program_03.py</figcaption></figure><h3>Interpretation</h3><p>45 is larger than both 12 and 27, so the program prints 45.0. The numbers are read with float(), so decimals such as 7.5 are accepted, and the result is shown with .0. The check with max() gives the same answer.</p></section>
+
+<section id="how"><h2>How it works</h2><p>input() always returns text, so float() converts it to a number before comparison.</p><p>Using >= instead of > makes the program correct when two numbers are equal.</p><p>Once a is ruled out, only b and c remain, so a single comparison b >= c decides the answer.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_03.py" data-slug="p03" data-files="[]">
+<div class="bar"><span>program_03.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15"># Maximum of three numbers
+a = float(input(&quot;Enter the first number : &quot;))
+b = float(input(&quot;Enter the second number: &quot;))
+c = float(input(&quot;Enter the third number : &quot;))
+
+if a &gt;= b and a &gt;= c:
+    largest = a
+elif b &gt;= c:
+    largest = b
+else:
+    largest = c
+
+print(&quot;The maximum of&quot;, a, &quot;,&quot;, b, &quot;and&quot;, c, &quot;is&quot;, largest)
+print(&quot;Check with max():&quot;, max(a, b, c))
+</textarea>
+<textarea class="orig" hidden># Maximum of three numbers
+a = float(input(&quot;Enter the first number : &quot;))
+b = float(input(&quot;Enter the second number: &quot;))
+c = float(input(&quot;Enter the third number : &quot;))
+
+if a &gt;= b and a &gt;= c:
+    largest = a
+elif b &gt;= c:
+    largest = b
+else:
+    largest = c
+
+print(&quot;The maximum of&quot;, a, &quot;,&quot;, b, &quot;and&quot;, c, &quot;is&quot;, largest)
+print(&quot;Check with max():&quot;, max(a, b, c))
+</textarea>
+<label class="inlabel" for="p03-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p03-in" class="stdin" rows="3" spellcheck="false">12
+45
+27</textarea><textarea class="stdin-orig" hidden>12
+45
+27</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p03__program_03.py" download="program_03.py"><code>program_03.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_03.py</code> (on macOS or Linux, <code>python3 program_03.py</code>).</li>
+<li>When the program asks, type <code>12</code>, <code>45</code>, <code>27</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Comparing the input without converting it</td><td>&quot;45&quot; &lt; &quot;7&quot; is True for text, because text is compared letter by letter.</td></tr><tr><td>Using &gt; instead of &gt;=</td><td>With inputs such as 5, 5 and 3, no branch may pick 5 correctly.</td></tr><tr><td>Writing if a &gt; b and c</td><td>This means (a &gt; b) and c, not a &gt; b and a &gt; c.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>Why is float() used with input()?</summary><p>input() returns text; float() converts it to a number.</p></details><details><summary>What does elif mean?</summary><p>Else if: it is checked only when the earlier conditions are False.</p></details><details><summary>How else can the maximum be found?</summary><p>With max(a, b, c), or by sorting the three values.</p></details></section>
+
+<nav class="prevnext"><a href="p02.html" class="pn">← Arithmetic Operators</a><a href="p04.html" class="pn nx">Sum of Digits of a Number →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

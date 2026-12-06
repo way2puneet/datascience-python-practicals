@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 9: String Slicing | Data Science Using Python</title>
+<meta name="description" content="To extract parts of a string with positive and negative indexes, slices and steps.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 9 of 27</p>
+<h1>String Slicing</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to illustrate string slicing.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To extract parts of a string with positive and negative indexes, slices and steps.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>Positive and negative indexes</li><li>text[start:stop:step]</li><li>Omitting start or stop</li><li>text[::-1] to reverse</li></ul></div>
+<div><h3>Test data</h3><p>The word "DataScience" (11 letters), the word "level" and the email riya.sharma@college.edu.</p></div></div>
+<h3>Logic</h3><ol><li>Print the index of every letter, counting from 0 and from -1.</li><li>Print slices with different start, stop and step values.</li><li>Reverse the word with a step of -1.</li><li>Use find() and slicing to split an email address.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p09-f0" aria-selected="true">program_09.py</button></div><div class="pane" id="p09-f0">
+<div class="bar"><span>program_09.py · 25 lines</span><span><button class="btn copy" data-for="p09-raw0">Copy</button><a class="btn" href="code/p09__program_09.py" download="program_09.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># String slicing: text[start:stop:step]</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"DataScience"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Text:"</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="s2">" Length:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Index   :"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">))))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Letter  :"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Negative:"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="mi">0</span><span class="p">)))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">text[0]      ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[-1]     ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[0:4]    ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[4:]     ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="mi">4</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[:4]     ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[4:8]    ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="mi">4</span><span class="p">:</span><span class="mi">8</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[-7:]    ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="o">-</span><span class="mi">7</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[-7:-3]  ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="o">-</span><span class="mi">7</span><span class="p">:</span><span class="o">-</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[::2]    ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[1::2]   ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[::-1]   ="</span><span class="p">,</span> <span class="n">text</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"text[20:30]  ="</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">text</span><span class="p">[</span><span class="mi">20</span><span class="p">:</span><span class="mi">30</span><span class="p">]))</span>
+
+<span class="n">word</span> <span class="o">=</span> <span class="s2">"level"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Is"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">word</span><span class="p">),</span> <span class="s2">"a palindrome?"</span><span class="p">,</span> <span class="n">word</span> <span class="o">==</span> <span class="n">word</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="n">email</span> <span class="o">=</span> <span class="s2">"riya.sharma@college.edu"</span>
+<span class="n">at</span> <span class="o">=</span> <span class="n">email</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"@"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"User name:"</span><span class="p">,</span> <span class="n">email</span><span class="p">[:</span><span class="n">at</span><span class="p">],</span> <span class="s2">" Domain:"</span><span class="p">,</span> <span class="n">email</span><span class="p">[</span><span class="n">at</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:])</span>
+</code></pre><textarea id="p09-raw0" class="raw" hidden># String slicing: text[start:stop:step]
+text = &quot;DataScience&quot;
+print(&quot;Text:&quot;, text, &quot; Length:&quot;, len(text))
+print(&quot;Index   :&quot;, &quot; &quot;.join(f&quot;{i:&gt;2}&quot; for i in range(len(text))))
+print(&quot;Letter  :&quot;, &quot; &quot;.join(f&quot;{c:&gt;2}&quot; for c in text))
+print(&quot;Negative:&quot;, &quot; &quot;.join(f&quot;{i:&gt;2}&quot; for i in range(-len(text), 0)))
+
+print(&quot;\ntext[0]      =&quot;, text[0])
+print(&quot;text[-1]     =&quot;, text[-1])
+print(&quot;text[0:4]    =&quot;, text[0:4])
+print(&quot;text[4:]     =&quot;, text[4:])
+print(&quot;text[:4]     =&quot;, text[:4])
+print(&quot;text[4:8]    =&quot;, text[4:8])
+print(&quot;text[-7:]    =&quot;, text[-7:])
+print(&quot;text[-7:-3]  =&quot;, text[-7:-3])
+print(&quot;text[::2]    =&quot;, text[::2])
+print(&quot;text[1::2]   =&quot;, text[1::2])
+print(&quot;text[::-1]   =&quot;, text[::-1])
+print(&quot;text[20:30]  =&quot;, repr(text[20:30]))
+
+word = &quot;level&quot;
+print(&quot;\nIs&quot;, repr(word), &quot;a palindrome?&quot;, word == word[::-1])
+email = &quot;riya.sharma@college.edu&quot;
+at = email.find(&quot;@&quot;)
+print(&quot;User name:&quot;, email[:at], &quot; Domain:&quot;, email[at + 1:])
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p09_1.png" alt="Console output of program_09.py" width="405" height="459" loading="lazy"><figcaption>Console output of program_09.py</figcaption></figure><h3>Interpretation</h3><p>text[0:4] gives 'Data' because the stop index 4 is not included, and text[4:] gives 'Science'. text[-7:-3] counts from the end and gives 'Scie'. text[::2] takes every second letter. A slice beyond the end, text[20:30], gives an empty string instead of an error. 'level' equals its reverse, so it is a palindrome.</p></section>
+
+<section id="how"><h2>How it works</h2><p>In text[start:stop], the slice includes start and stops just before stop, so its length is stop − start.</p><p>A negative index counts from the end: -1 is the last character.</p><p>A negative step walks backwards, so text[::-1] gives the whole string in reverse.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_09.py" data-slug="p09" data-files="[]">
+<div class="bar"><span>program_09.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># String slicing: text[start:stop:step]
+text = &quot;DataScience&quot;
+print(&quot;Text:&quot;, text, &quot; Length:&quot;, len(text))
+print(&quot;Index   :&quot;, &quot; &quot;.join(f&quot;{i:&gt;2}&quot; for i in range(len(text))))
+print(&quot;Letter  :&quot;, &quot; &quot;.join(f&quot;{c:&gt;2}&quot; for c in text))
+print(&quot;Negative:&quot;, &quot; &quot;.join(f&quot;{i:&gt;2}&quot; for i in range(-len(text), 0)))
+
+print(&quot;\ntext[0]      =&quot;, text[0])
+print(&quot;text[-1]     =&quot;, text[-1])
+print(&quot;text[0:4]    =&quot;, text[0:4])
+print(&quot;text[4:]     =&quot;, text[4:])
+print(&quot;text[:4]     =&quot;, text[:4])
+print(&quot;text[4:8]    =&quot;, text[4:8])
+print(&quot;text[-7:]    =&quot;, text[-7:])
+print(&quot;text[-7:-3]  =&quot;, text[-7:-3])
+print(&quot;text[::2]    =&quot;, text[::2])
+print(&quot;text[1::2]   =&quot;, text[1::2])
+print(&quot;text[::-1]   =&quot;, text[::-1])
+print(&quot;text[20:30]  =&quot;, repr(text[20:30]))
+
+word = &quot;level&quot;
+print(&quot;\nIs&quot;, repr(word), &quot;a palindrome?&quot;, word == word[::-1])
+email = &quot;riya.sharma@college.edu&quot;
+at = email.find(&quot;@&quot;)
+print(&quot;User name:&quot;, email[:at], &quot; Domain:&quot;, email[at + 1:])
+</textarea>
+<textarea class="orig" hidden># String slicing: text[start:stop:step]
+text = &quot;DataScience&quot;
+print(&quot;Text:&quot;, text, &quot; Length:&quot;, len(text))
+print(&quot;Index   :&quot;, &quot; &quot;.join(f&quot;{i:&gt;2}&quot; for i in range(len(text))))
+print(&quot;Letter  :&quot;, &quot; &quot;.join(f&quot;{c:&gt;2}&quot; for c in text))
+print(&quot;Negative:&quot;, &quot; &quot;.join(f&quot;{i:&gt;2}&quot; for i in range(-len(text), 0)))
+
+print(&quot;\ntext[0]      =&quot;, text[0])
+print(&quot;text[-1]     =&quot;, text[-1])
+print(&quot;text[0:4]    =&quot;, text[0:4])
+print(&quot;text[4:]     =&quot;, text[4:])
+print(&quot;text[:4]     =&quot;, text[:4])
+print(&quot;text[4:8]    =&quot;, text[4:8])
+print(&quot;text[-7:]    =&quot;, text[-7:])
+print(&quot;text[-7:-3]  =&quot;, text[-7:-3])
+print(&quot;text[::2]    =&quot;, text[::2])
+print(&quot;text[1::2]   =&quot;, text[1::2])
+print(&quot;text[::-1]   =&quot;, text[::-1])
+print(&quot;text[20:30]  =&quot;, repr(text[20:30]))
+
+word = &quot;level&quot;
+print(&quot;\nIs&quot;, repr(word), &quot;a palindrome?&quot;, word == word[::-1])
+email = &quot;riya.sharma@college.edu&quot;
+at = email.find(&quot;@&quot;)
+print(&quot;User name:&quot;, email[:at], &quot; Domain:&quot;, email[at + 1:])
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p09__program_09.py" download="program_09.py"><code>program_09.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_09.py</code> (on macOS or Linux, <code>python3 program_09.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Expecting text[0:4] to include index 4</td><td>The stop index is excluded.</td></tr><tr><td>Using text[11] on an 11-letter word</td><td>Indexes go from 0 to 10, so this raises IndexError; slices never do.</td></tr><tr><td>Writing text[-3:-7]</td><td>With a positive step, start must come before stop, so the result is empty.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is the index of the last character?</summary><p>-1, or len(text) - 1.</p></details><details><summary>What does text[::-1] return?</summary><p>The string reversed.</p></details><details><summary>Why does a slice not raise IndexError?</summary><p>Slices are clipped to the length of the string.</p></details></section>
+
+<nav class="prevnext"><a href="p08.html" class="pn">← Strings and String Methods</a><a href="p10.html" class="pn nx">List Methods →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

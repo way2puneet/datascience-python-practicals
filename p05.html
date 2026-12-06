@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 5: Palindrome Number | Data Science Using Python</title>
+<meta name="description" content="To check whether a number reads the same forwards and backwards by building its reverse.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 5 of 27</p>
+<h1>Palindrome Number</h1>
+<div class="task"><b>Syllabus</b>Write a Python Program to check whether a given number is palindrome or not.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To check whether a number reads the same forwards and backwards by building its reverse.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>while loop</li><li>Building a number digit by digit: reverse * 10 + digit</li><li>Comparison with ==</li></ul></div>
+<div><h3>Test data</h3><p>12321 (a palindrome) and 12345 (not a palindrome).</p></div></div>
+<h3>Logic</h3><ol><li>Read the number and keep a copy.</li><li>Take the last digit and append it to reverse with reverse × 10 + digit.</li><li>Remove the last digit and repeat until the copy becomes 0.</li><li>If the number equals its reverse, it is a palindrome.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p05-f0" aria-selected="true">program_05.py</button></div><div class="pane" id="p05-f0">
+<div class="bar"><span>program_05.py · 15 lines</span><span><button class="btn copy" data-for="p05-raw0">Copy</button><a class="btn" href="code/p05__program_05.py" download="program_05.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Check whether a number is a palindrome</span>
+<span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a number: "</span><span class="p">))</span>
+
+<span class="n">n</span> <span class="o">=</span> <span class="n">number</span>
+<span class="n">reverse</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">digit</span> <span class="o">=</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">10</span>
+    <span class="n">reverse</span> <span class="o">=</span> <span class="n">reverse</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">digit</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">10</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Reverse of"</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="n">reverse</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">number</span> <span class="o">==</span> <span class="n">reverse</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="s2">"is a palindrome"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="s2">"is not a palindrome"</span><span class="p">)</span>
+</code></pre><textarea id="p05-raw0" class="raw" hidden># Check whether a number is a palindrome
+number = int(input(&quot;Enter a number: &quot;))
+
+n = number
+reverse = 0
+while n &gt; 0:
+    digit = n % 10
+    reverse = reverse * 10 + digit
+    n = n // 10
+
+print(&quot;Reverse of&quot;, number, &quot;is&quot;, reverse)
+if number == reverse:
+    print(number, &quot;is a palindrome&quot;)
+else:
+    print(number, &quot;is not a palindrome&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p05_1.png" alt="Console output of program_05.py (two runs)" width="245" height="238" loading="lazy"><figcaption>Console output of program_05.py (two runs)</figcaption></figure><h3>Interpretation</h3><p>The reverse of 12321 is 12321, so it is a palindrome. The reverse of 12345 is 54321, which is different, so it is not.</p></section>
+
+<section id="how"><h2>How it works</h2><p>Multiplying reverse by 10 moves its digits one place left and makes room for the next digit: 0 → 1 → 12 → 123 → 1232 → 12321.</p><p>The loop works on the copy n, so the original number is still available for the final comparison.</p><p>The same check can be written with text: str(number) == str(number)[::-1].</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_05.py" data-slug="p05" data-files="[]">
+<div class="bar"><span>program_05.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16"># Check whether a number is a palindrome
+number = int(input(&quot;Enter a number: &quot;))
+
+n = number
+reverse = 0
+while n &gt; 0:
+    digit = n % 10
+    reverse = reverse * 10 + digit
+    n = n // 10
+
+print(&quot;Reverse of&quot;, number, &quot;is&quot;, reverse)
+if number == reverse:
+    print(number, &quot;is a palindrome&quot;)
+else:
+    print(number, &quot;is not a palindrome&quot;)
+</textarea>
+<textarea class="orig" hidden># Check whether a number is a palindrome
+number = int(input(&quot;Enter a number: &quot;))
+
+n = number
+reverse = 0
+while n &gt; 0:
+    digit = n % 10
+    reverse = reverse * 10 + digit
+    n = n // 10
+
+print(&quot;Reverse of&quot;, number, &quot;is&quot;, reverse)
+if number == reverse:
+    print(number, &quot;is a palindrome&quot;)
+else:
+    print(number, &quot;is not a palindrome&quot;)
+</textarea>
+<label class="inlabel" for="p05-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p05-in" class="stdin" rows="2" spellcheck="false">12321</textarea><textarea class="stdin-orig" hidden>12321</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p05__program_05.py" download="program_05.py"><code>program_05.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_05.py</code> (on macOS or Linux, <code>python3 program_05.py</code>).</li>
+<li>When the program asks, type <code>12321</code> (first run) and <code>12345</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Changing the original number in the loop</td><td>It becomes 0, and the final comparison is always False.</td></tr><tr><td>Writing reverse = digit * 10 + reverse</td><td>The digits come out in the wrong order.</td></tr><tr><td>Entering a number with a leading zero, such as 0110</td><td>int() removes the zero, so the result may surprise you.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is a palindrome?</summary><p>A number or word that reads the same forwards and backwards.</p></details><details><summary>Why keep a copy of the number?</summary><p>The loop reduces the copy to 0, and the original is needed for the comparison.</p></details><details><summary>Give a one-line check using strings.</summary><p>str(n) == str(n)[::-1].</p></details></section>
+
+<nav class="prevnext"><a href="p04.html" class="pn">← Sum of Digits of a Number</a><a href="p06.html" class="pn nx">Prime Number →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

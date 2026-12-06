@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 14: Factorial using a Function | Data Science Using Python</title>
+<meta name="description" content="To write a function that returns the factorial of a number, and call it for a number entered by the user.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 14 of 27</p>
+<h1>Factorial using a Function</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to find the factorial of a number using functions.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To write a function that returns the factorial of a number, and call it for a number entered by the user.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>def, parameters and return</li><li>Docstrings</li><li>for loop with range(2, n + 1)</li><li>List comprehension</li></ul></div>
+<div><h3>Test data</h3><p>6.</p></div></div>
+<h3>Logic</h3><ol><li>Define factorial(n), which multiplies 2, 3, …, n into result.</li><li>Read the number.</li><li>Reject negative numbers.</li><li>Print n! and the factorials from 0 to n.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p14-f0" aria-selected="true">program_14.py</button></div><div class="pane" id="p14-f0">
+<div class="bar"><span>program_14.py · 14 lines</span><span><button class="btn copy" data-for="p14-raw0">Copy</button><a class="btn" href="code/p14__program_14.py" download="program_14.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Factorial of a number using a function</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return n! = 1 x 2 x ... x n."""</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">*</span> <span class="n">i</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a number: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">num</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial is not defined for negative numbers"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">! = </span><span class="si">{</span><span class="n">factorial</span><span class="p">(</span><span class="n">num</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Factorials from 0 to"</span><span class="p">,</span> <span class="n">num</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="p">[</span><span class="n">factorial</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+</code></pre><textarea id="p14-raw0" class="raw" hidden># Factorial of a number using a function
+def factorial(n):
+    &quot;&quot;&quot;Return n! = 1 x 2 x ... x n.&quot;&quot;&quot;
+    result = 1
+    for i in range(2, n + 1):
+        result = result * i
+    return result
+
+num = int(input(&quot;Enter a number: &quot;))
+if num &lt; 0:
+    print(&quot;Factorial is not defined for negative numbers&quot;)
+else:
+    print(f&quot;{num}! = {factorial(num)}&quot;)
+    print(&quot;Factorials from 0 to&quot;, num, &quot;:&quot;, [factorial(k) for k in range(num + 1)])
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p14_1.png" alt="Console output of program_14.py" width="464" height="114" loading="lazy"><figcaption>Console output of program_14.py</figcaption></figure><h3>Interpretation</h3><p>6! = 1 × 2 × 3 × 4 × 5 × 6 = 720. The list shows that 0! and 1! are both 1, because the loop does not run for them and result stays 1.</p></section>
+
+<section id="how"><h2>How it works</h2><p>A function is defined once and can be called many times, as the list comprehension does for every k from 0 to n.</p><p>return sends the result back to the caller; the function itself prints nothing.</p><p>The text in triple quotes is a docstring; help(factorial) displays it.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_14.py" data-slug="p14" data-files="[]">
+<div class="bar"><span>program_14.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15"># Factorial of a number using a function
+def factorial(n):
+    &quot;&quot;&quot;Return n! = 1 x 2 x ... x n.&quot;&quot;&quot;
+    result = 1
+    for i in range(2, n + 1):
+        result = result * i
+    return result
+
+num = int(input(&quot;Enter a number: &quot;))
+if num &lt; 0:
+    print(&quot;Factorial is not defined for negative numbers&quot;)
+else:
+    print(f&quot;{num}! = {factorial(num)}&quot;)
+    print(&quot;Factorials from 0 to&quot;, num, &quot;:&quot;, [factorial(k) for k in range(num + 1)])
+</textarea>
+<textarea class="orig" hidden># Factorial of a number using a function
+def factorial(n):
+    &quot;&quot;&quot;Return n! = 1 x 2 x ... x n.&quot;&quot;&quot;
+    result = 1
+    for i in range(2, n + 1):
+        result = result * i
+    return result
+
+num = int(input(&quot;Enter a number: &quot;))
+if num &lt; 0:
+    print(&quot;Factorial is not defined for negative numbers&quot;)
+else:
+    print(f&quot;{num}! = {factorial(num)}&quot;)
+    print(&quot;Factorials from 0 to&quot;, num, &quot;:&quot;, [factorial(k) for k in range(num + 1)])
+</textarea>
+<label class="inlabel" for="p14-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p14-in" class="stdin" rows="2" spellcheck="false">6</textarea><textarea class="stdin-orig" hidden>6</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p14__program_14.py" download="program_14.py"><code>program_14.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_14.py</code> (on macOS or Linux, <code>python3 program_14.py</code>).</li>
+<li>When the program asks, type <code>6</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Printing inside the function instead of returning</td><td>The caller cannot use the value in further calculations.</td></tr><tr><td>Starting result at 0</td><td>Every product becomes 0.</td></tr><tr><td>Using range(1, n)</td><td>n itself is left out, so 6 gives 120.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is the factorial of 0?</summary><p>1.</p></details><details><summary>What is the difference between print and return?</summary><p>print shows a value; return passes it back to the code that called the function.</p></details><details><summary>Which module has a ready-made factorial function?</summary><p>math, as math.factorial().</p></details></section>
+
+<nav class="prevnext"><a href="p13.html" class="pn">← Dictionary Methods</a><a href="p15.html" class="pn nx">Factorial using Recursion →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

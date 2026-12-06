@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 15: Factorial using Recursion | Data Science Using Python</title>
+<meta name="description" content="To find the factorial of a number with a function that calls itself.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 15 of 27</p>
+<h1>Factorial using Recursion</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to find the factorial of a number using recursion.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To find the factorial of a number with a function that calls itself.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>Recursion</li><li>Base case and recursive case</li><li>The call stack</li></ul></div>
+<div><h3>Test data</h3><p>5.</p></div></div>
+<h3>Logic</h3><ol><li>If n is 0 or 1, return 1 (base case).</li><li>Otherwise return n × fact(n − 1).</li><li>Read the number, show how the calls unfold, and print the result.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p15-f0" aria-selected="true">program_15.py</button></div><div class="pane" id="p15-f0">
+<div class="bar"><span>program_15.py · 15 lines</span><span><button class="btn copy" data-for="p15-raw0">Copy</button><a class="btn" href="code/p15__program_15.py" download="program_15.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Factorial of a number using recursion</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fact</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>              <span class="c1"># base case: 0! = 1! = 1</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">fact</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># recursive case</span>
+
+<span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a number: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">num</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial is not defined for negative numbers"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"How the calls unfold:"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   fact(</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">) = </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> x fact(</span><span class="si">{</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"   fact(1) = 1   (base case)"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">num</span><span class="si">}</span><span class="s2">! = </span><span class="si">{</span><span class="n">fact</span><span class="p">(</span><span class="n">num</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre><textarea id="p15-raw0" class="raw" hidden># Factorial of a number using recursion
+def fact(n):
+    if n &lt;= 1:              # base case: 0! = 1! = 1
+        return 1
+    return n * fact(n - 1)  # recursive case
+
+num = int(input(&quot;Enter a number: &quot;))
+if num &lt; 0:
+    print(&quot;Factorial is not defined for negative numbers&quot;)
+else:
+    print(&quot;How the calls unfold:&quot;)
+    for k in range(num, 1, -1):
+        print(f&quot;   fact({k}) = {k} x fact({k - 1})&quot;)
+    print(&quot;   fact(1) = 1   (base case)&quot;)
+    print(f&quot;{num}! = {fact(num)}&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p15_1.png" alt="Console output of program_15.py" width="270" height="215" loading="lazy"><figcaption>Console output of program_15.py</figcaption></figure><h3>Interpretation</h3><p>fact(5) waits for fact(4), which waits for fact(3), and so on down to fact(1), which returns 1. The results are then multiplied on the way back: 2, 6, 24 and finally 120.</p></section>
+
+<section id="how"><h2>How it works</h2><p>Each call works on a smaller number, so the calls eventually reach the base case and stop.</p><p>Python keeps every waiting call on the call stack until the base case returns.</p><p>The trace printed by the loop shows the same steps that the recursive calls follow.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_15.py" data-slug="p15" data-files="[]">
+<div class="bar"><span>program_15.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="16"># Factorial of a number using recursion
+def fact(n):
+    if n &lt;= 1:              # base case: 0! = 1! = 1
+        return 1
+    return n * fact(n - 1)  # recursive case
+
+num = int(input(&quot;Enter a number: &quot;))
+if num &lt; 0:
+    print(&quot;Factorial is not defined for negative numbers&quot;)
+else:
+    print(&quot;How the calls unfold:&quot;)
+    for k in range(num, 1, -1):
+        print(f&quot;   fact({k}) = {k} x fact({k - 1})&quot;)
+    print(&quot;   fact(1) = 1   (base case)&quot;)
+    print(f&quot;{num}! = {fact(num)}&quot;)
+</textarea>
+<textarea class="orig" hidden># Factorial of a number using recursion
+def fact(n):
+    if n &lt;= 1:              # base case: 0! = 1! = 1
+        return 1
+    return n * fact(n - 1)  # recursive case
+
+num = int(input(&quot;Enter a number: &quot;))
+if num &lt; 0:
+    print(&quot;Factorial is not defined for negative numbers&quot;)
+else:
+    print(&quot;How the calls unfold:&quot;)
+    for k in range(num, 1, -1):
+        print(f&quot;   fact({k}) = {k} x fact({k - 1})&quot;)
+    print(&quot;   fact(1) = 1   (base case)&quot;)
+    print(f&quot;{num}! = {fact(num)}&quot;)
+</textarea>
+<label class="inlabel" for="p15-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p15-in" class="stdin" rows="2" spellcheck="false">5</textarea><textarea class="stdin-orig" hidden>5</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p15__program_15.py" download="program_15.py"><code>program_15.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_15.py</code> (on macOS or Linux, <code>python3 program_15.py</code>).</li>
+<li>When the program asks, type <code>5</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Leaving out the base case</td><td>The function calls itself forever and Python raises RecursionError.</td></tr><tr><td>Writing return n * fact(n)</td><td>The number never gets smaller, so the recursion never ends.</td></tr><tr><td>Entering a very large number such as 5000</td><td>Python&#x27;s recursion limit (about 1000 calls) is exceeded.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is recursion?</summary><p>A function calling itself to solve a smaller form of the same problem.</p></details><details><summary>What is a base case?</summary><p>The condition at which the function returns without calling itself.</p></details><details><summary>Recursion or loop: which uses more memory?</summary><p>Recursion, because every call waits on the call stack.</p></details></section>
+
+<nav class="prevnext"><a href="p14.html" class="pn">← Factorial using a Function</a><a href="p16.html" class="pn nx">Maximum of Two Numbers using a Lambda Function →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 12: Maximum and Minimum in a Tuple | Data Science Using Python</title>
+<meta name="description" content="To read n numbers, store them in a tuple, and print the largest and smallest of them.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 12 of 27</p>
+<h1>Maximum and Minimum in a Tuple</h1>
+<div class="task"><b>Syllabus</b>Write a program to input n numbers from the user. Store these numbers in a tuple. Print the maximum and minimum number from this tuple.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To read n numbers, store them in a tuple, and print the largest and smallest of them.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>for loop with range()</li><li>Building a list, then converting it with tuple()</li><li>max() and min()</li><li>Finding the maximum and minimum with a loop</li></ul></div>
+<div><h3>Test data</h3><p>n = 5 and the numbers 34, -7, 89, 12 and 56.</p></div></div>
+<h3>Logic</h3><ol><li>Read n.</li><li>Read n numbers into a list.</li><li>Convert the list to a tuple.</li><li>Print max() and min(), and confirm them with a loop.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p12-f0" aria-selected="true">program_12.py</button></div><div class="pane" id="p12-f0">
+<div class="bar"><span>program_12.py · 19 lines</span><span><button class="btn copy" data-for="p12-raw0">Copy</button><a class="btn" href="code/p12__program_12.py" download="program_12.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Input n numbers, store them in a tuple, print the maximum and minimum</span>
+<span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"How many numbers? "</span><span class="p">))</span>
+<span class="n">items</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Enter number </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: "</span><span class="p">)))</span>
+<span class="n">numbers</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Tuple   :"</span><span class="p">,</span> <span class="n">numbers</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum :"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Minimum :"</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>
+
+<span class="c1"># The same result without max() and min()</span>
+<span class="n">largest</span> <span class="o">=</span> <span class="n">smallest</span> <span class="o">=</span> <span class="n">numbers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">largest</span><span class="p">:</span>
+        <span class="n">largest</span> <span class="o">=</span> <span class="n">x</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">smallest</span><span class="p">:</span>
+        <span class="n">smallest</span> <span class="o">=</span> <span class="n">x</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Found with a loop: maximum"</span><span class="p">,</span> <span class="n">largest</span><span class="p">,</span> <span class="s2">"and minimum"</span><span class="p">,</span> <span class="n">smallest</span><span class="p">)</span>
+</code></pre><textarea id="p12-raw0" class="raw" hidden># Input n numbers, store them in a tuple, print the maximum and minimum
+n = int(input(&quot;How many numbers? &quot;))
+items = []
+for i in range(1, n + 1):
+    items.append(int(input(f&quot;Enter number {i}: &quot;)))
+numbers = tuple(items)
+
+print(&quot;\nTuple   :&quot;, numbers)
+print(&quot;Maximum :&quot;, max(numbers))
+print(&quot;Minimum :&quot;, min(numbers))
+
+# The same result without max() and min()
+largest = smallest = numbers[0]
+for x in numbers[1:]:
+    if x &gt; largest:
+        largest = x
+    if x &lt; smallest:
+        smallest = x
+print(&quot;Found with a loop: maximum&quot;, largest, &quot;and minimum&quot;, smallest)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p12_1.png" alt="Console output of program_12.py" width="405" height="276" loading="lazy"><figcaption>Console output of program_12.py</figcaption></figure><h3>Interpretation</h3><p>The tuple is (34, -7, 89, 12, 56). The maximum is 89 and the minimum is -7, and the loop finds the same values.</p></section>
+
+<section id="how"><h2>How it works</h2><p>A tuple cannot be changed once it is made, so the numbers are first collected in a list and then converted with tuple().</p><p>The loop starts with the first number as both the largest and the smallest, and updates them when it meets a larger or smaller number.</p><p>numbers[1:] is a slice of the tuple without its first item.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_12.py" data-slug="p12" data-files="[]">
+<div class="bar"><span>program_12.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="20"># Input n numbers, store them in a tuple, print the maximum and minimum
+n = int(input(&quot;How many numbers? &quot;))
+items = []
+for i in range(1, n + 1):
+    items.append(int(input(f&quot;Enter number {i}: &quot;)))
+numbers = tuple(items)
+
+print(&quot;\nTuple   :&quot;, numbers)
+print(&quot;Maximum :&quot;, max(numbers))
+print(&quot;Minimum :&quot;, min(numbers))
+
+# The same result without max() and min()
+largest = smallest = numbers[0]
+for x in numbers[1:]:
+    if x &gt; largest:
+        largest = x
+    if x &lt; smallest:
+        smallest = x
+print(&quot;Found with a loop: maximum&quot;, largest, &quot;and minimum&quot;, smallest)
+</textarea>
+<textarea class="orig" hidden># Input n numbers, store them in a tuple, print the maximum and minimum
+n = int(input(&quot;How many numbers? &quot;))
+items = []
+for i in range(1, n + 1):
+    items.append(int(input(f&quot;Enter number {i}: &quot;)))
+numbers = tuple(items)
+
+print(&quot;\nTuple   :&quot;, numbers)
+print(&quot;Maximum :&quot;, max(numbers))
+print(&quot;Minimum :&quot;, min(numbers))
+
+# The same result without max() and min()
+largest = smallest = numbers[0]
+for x in numbers[1:]:
+    if x &gt; largest:
+        largest = x
+    if x &lt; smallest:
+        smallest = x
+print(&quot;Found with a loop: maximum&quot;, largest, &quot;and minimum&quot;, smallest)
+</textarea>
+<label class="inlabel" for="p12-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p12-in" class="stdin" rows="6" spellcheck="false">5
+34
+-7
+89
+12
+56</textarea><textarea class="stdin-orig" hidden>5
+34
+-7
+89
+12
+56</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p12__program_12.py" download="program_12.py"><code>program_12.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_12.py</code> (on macOS or Linux, <code>python3 program_12.py</code>).</li>
+<li>When the program asks, type <code>5</code>, <code>34</code>, <code>-7</code>, <code>89</code>, <code>12</code>, <code>56</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Trying numbers.append(x) on a tuple</td><td>Tuples have no append(); build a list first.</td></tr><tr><td>Starting largest at 0</td><td>The answer is wrong when every number is negative.</td></tr><tr><td>Forgetting int() around input()</td><td>The tuple holds text, and max() compares it as text.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>Why use a tuple here?</summary><p>The numbers must not change after they are entered, and a tuple protects them.</p></details><details><summary>How is a list converted to a tuple?</summary><p>With tuple(list).</p></details><details><summary>Can a tuple hold duplicate values?</summary><p>Yes.</p></details></section>
+
+<nav class="prevnext"><a href="p11.html" class="pn">← List Functions</a><a href="p13.html" class="pn nx">Dictionary Methods →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

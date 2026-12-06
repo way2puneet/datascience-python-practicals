@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 3.2: Share Price with a 20-Day Moving Average | Data Science Using Python</title>
+<meta name="description" content="To draw the daily share price of ABC Ltd. with its 20-day moving average, as in Fig. 3.1, and report the lowest, highest and final prices of the year.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Case Study 3 · program 5 of 8</p>
+<h1>Share Price with a 20-Day Moving Average</h1>
+<p class="sub">Program 3.2 (based on Fig. 3.1) <span class="chip">Based on Fig. 3.1</span></p>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To draw the daily share price of ABC Ltd. with its 20-day moving average, as in Fig. 3.1, and report the lowest, highest and final prices of the year.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li><code>read_csv(parse_dates=…)</code></li><li><code>rolling(window=20).mean()</code></li><li><code>idxmin()</code>, <code>idxmax()</code> and <code>loc[]</code></li><li><code>plt.plot()</code>, labels, grid and legend</li></ul></div>
+<div><h3>Test data</h3><p>abc_daily.csv: the closing price on each of the 261 trading days from 1 April 2025 to 31 March 2026. Because ABC Ltd. is fictional, the series is illustrative. Its month-end prices are exactly those of Table 3.1, and it reproduces every figure that the case study states.</p></div></div>
+<h3>Logic</h3><ol><li>Read the file with Date as real dates.</li><li>Add a column MA20, the average of the last 20 closing prices.</li><li>Find the rows with the lowest and highest price, and the change from the base price of ₹412.50.</li><li>Plot the price as a thin grey line and the moving average as a thick black line.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="c32-f0" aria-selected="true">program_3_2.py</button><button role="tab" class="tab" data-pane="c32-f1" aria-selected="false">abc_daily.csv</button></div><div class="pane" id="c32-f0">
+<div class="bar"><span>program_3_2.py · 30 lines</span><span><button class="btn copy" data-for="c32-raw0">Copy</button><a class="btn" href="code/c32__program_3_2.py" download="program_3_2.py">Download</a></span></div>
+<pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">daily</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"abc_daily.csv"</span><span class="p">,</span> <span class="n">parse_dates</span><span class="o">=</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">])</span>
+<span class="n">daily</span><span class="p">[</span><span class="s2">"MA20"</span><span class="p">]</span> <span class="o">=</span> <span class="n">daily</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="n">low</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">daily</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmin</span><span class="p">()]</span>
+<span class="n">high</span> <span class="o">=</span> <span class="n">daily</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">daily</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Trading days:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">daily</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lowest close : ₹"</span><span class="p">,</span> <span class="n">low</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">],</span> <span class="s2">"on"</span><span class="p">,</span> <span class="n">low</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Highest close: ₹"</span><span class="p">,</span> <span class="n">high</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">],</span> <span class="s2">"on"</span><span class="p">,</span> <span class="n">high</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">]</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last close   : ₹"</span><span class="p">,</span> <span class="n">daily</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Change from the base price of ₹412.50:"</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">((</span><span class="n">daily</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="mf">412.50</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The moving average starts on trading day"</span><span class="p">,</span>
+      <span class="n">daily</span><span class="p">[</span><span class="s2">"MA20"</span><span class="p">]</span><span class="o">.</span><span class="n">first_valid_index</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">daily</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">],</span> <span class="n">daily</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"silver"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+         <span class="n">label</span><span class="o">=</span><span class="s2">"Daily closing price"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">daily</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">],</span> <span class="n">daily</span><span class="p">[</span><span class="s2">"MA20"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.2</span><span class="p">,</span>
+         <span class="n">label</span><span class="o">=</span><span class="s2">"20-day moving average"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"ABC Ltd. (fictional): Share Price, 2025-26"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Date"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Closing Price (₹)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"fig_3_1.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><textarea id="c32-raw0" class="raw" hidden>import pandas as pd
+import matplotlib.pyplot as plt
+
+daily = pd.read_csv(&quot;abc_daily.csv&quot;, parse_dates=[&quot;Date&quot;])
+daily[&quot;MA20&quot;] = daily[&quot;Close&quot;].rolling(window=20).mean()
+
+low = daily.loc[daily[&quot;Close&quot;].idxmin()]
+high = daily.loc[daily[&quot;Close&quot;].idxmax()]
+print(&quot;Trading days:&quot;, len(daily))
+print(&quot;Lowest close : ₹&quot;, low[&quot;Close&quot;], &quot;on&quot;, low[&quot;Date&quot;].date())
+print(&quot;Highest close: ₹&quot;, high[&quot;Close&quot;], &quot;on&quot;, high[&quot;Date&quot;].date())
+print(&quot;Last close   : ₹&quot;, daily[&quot;Close&quot;].iloc[-1])
+print(&quot;Change from the base price of ₹412.50:&quot;,
+      round((daily[&quot;Close&quot;].iloc[-1] / 412.50 - 1) * 100, 1), &quot;%&quot;)
+print(&quot;The moving average starts on trading day&quot;,
+      daily[&quot;MA20&quot;].first_valid_index() + 1)
+
+plt.figure(figsize=(9, 5))
+plt.plot(daily[&quot;Date&quot;], daily[&quot;Close&quot;], color=&quot;silver&quot;, linewidth=1,
+         label=&quot;Daily closing price&quot;)
+plt.plot(daily[&quot;Date&quot;], daily[&quot;MA20&quot;], color=&quot;black&quot;, linewidth=2.2,
+         label=&quot;20-day moving average&quot;)
+plt.title(&quot;ABC Ltd. (fictional): Share Price, 2025-26&quot;)
+plt.xlabel(&quot;Date&quot;)
+plt.ylabel(&quot;Closing Price (₹)&quot;)
+plt.grid(linestyle=&quot;--&quot;, alpha=0.5)
+plt.legend()
+plt.tight_layout()
+plt.savefig(&quot;fig_3_1.png&quot;, dpi=150)
+plt.show()
+</textarea></div><div class="pane" id="c32-f1" hidden>
+<div class="bar"><span>abc_daily.csv · 262 lines</span><span><button class="btn copy" data-for="c32-raw1">Copy</button><a class="btn" href="code/c32__abc_daily.csv" download="abc_daily.csv">Download</a></span></div>
+<pre class="code tall"><code>Date,Close
+2025-04-01,417.53
+2025-04-02,412.67
+2025-04-03,411.62
+2025-04-04,413.9
+2025-04-07,403.18
+2025-04-08,401.97
+2025-04-09,402.66
+2025-04-10,408.35
+2025-04-11,414.36
+2025-04-14,423.32
+2025-04-15,432.63
+2025-04-16,423.33
+2025-04-17,420.12
+2025-04-18,416.97
+2025-04-21,414.56
+2025-04-22,413.34
+2025-04-23,414.44
+2025-04-24,406.5
+2025-04-25,405.06
+2025-04-28,405.6
+2025-04-29,406.15
+2025-04-30,412.24
+2025-05-01,411.28
+2025-05-02,413.67
+2025-05-05,416.13
+2025-05-06,418.52
+2025-05-07,424.55
+2025-05-08,424.14
+2025-05-09,424.43
+2025-05-12,422.03
+2025-05-13,419.62
+2025-05-14,417.16
+2025-05-15,412.1
+2025-05-16,405.23
+2025-05-19,396.62
+2025-05-20,405.32
+2025-05-21,411.44
+2025-05-22,417.61
+2025-05-23,421.88
+2025-05-26,421.29
+2025-05-27,420.42
+2025-05-28,419.23
+2025-05-29,416.99
+2025-05-30,412.07
+2025-06-02,416.12
+2025-06-03,418.8
+2025-06-04,421.48
+2025-06-05,421.04
+2025-06-06,418.62
+2025-06-09,413.54
+2025-06-10,428.61
+2025-06-11,416.22
+2025-06-12,414.69
+2025-06-13,423.65
+2025-06-16,426.2
+2025-06-17,428.8
+2025-06-18,428.06
+2025-06-19,423.99
+2025-06-20,424.63
+2025-06-23,425.48
+2025-06-24,416.32
+2025-06-25,408.2
+2025-06-26,415.79
+2025-06-27,406.86
+2025-06-30,405.75
+2025-07-01,406.51
+2025-07-02,409.04
+2025-07-03,417.79
+2025-07-04,399.45
+2025-07-07,385.86
+2025-07-08,393.47
+2025-07-09,379.8
+2025-07-10,384.12
+2025-07-11,386.7
+2025-07-14,396.16
+2025-07-15,409.8
+2025-07-16,408.81
+2025-07-17,396.61
+2025-07-18,393.68
+2025-07-21,393.38
+2025-07-22,397.04
+2025-07-23,406.66
+2025-07-24,401.05
+2025-07-25,399.63
+2025-07-28,390.9
+2025-07-29,393.22
+2025-07-30,399.13
+2025-07-31,390.59
+2025-08-01,382.55
+2025-08-04,385.03
+2025-08-05,387.83
+2025-08-06,393.57
+2025-08-07,399.23
+2025-08-08,386.89
+2025-08-11,381.65
+2025-08-12,378.7
+2025-08-13,363.67
+2025-08-14,369.04
+2025-08-15,373.49
+2025-08-18,377.05
+2025-08-19,378.83
+2025-08-20,377.57
+2025-08-21,372.12
+2025-08-22,382.28
+2025-08-25,374.2
+2025-08-26,376.24
+2025-08-27,375.16
+2025-08-28,382.67
+2025-08-29,378.23
+2025-09-01,379.26
+2025-09-02,381.65
+2025-09-03,392.74
+2025-09-04,393.67
+2025-09-05,392.52
+2025-09-08,404.39
+2025-09-09,393.99
+2025-09-10,394.78
+2025-09-11,385.19
+2025-09-12,386.09
+2025-09-15,390.19
+2025-09-16,397.51
+2025-09-17,412.5
+2025-09-18,431.88
+2025-09-19,412.87
+2025-09-22,417.28
+2025-09-23,411.35
+2025-09-24,411.89
+2025-09-25,418.12
+2025-09-26,416.82
+2025-09-29,417.84
+2025-09-30,422.22
+2025-10-01,415.19
+2025-10-02,410.2
+2025-10-03,420.41
+2025-10-06,415.32
+2025-10-07,412.86
+2025-10-08,413.27
+2025-10-09,415.68
+2025-10-10,419.91
+2025-10-13,422.1
+2025-10-14,420.49
+2025-10-15,420.82
+2025-10-16,432.8
+2025-10-17,437.42
+2025-10-20,440.05
+2025-10-21,437.53
+2025-10-22,431.33
+2025-10-23,435.39
+2025-10-24,439.54
+2025-10-27,439.21
+2025-10-28,439.05
+2025-10-29,438.31
+2025-10-30,435.69
+2025-10-31,434.31
+2025-11-03,431.58
+2025-11-04,432.85
+2025-11-05,426.35
+2025-11-06,428.0
+2025-11-07,428.75
+2025-11-10,424.85
+2025-11-11,426.29
+2025-11-12,434.4
+2025-11-13,433.12
+2025-11-14,437.66
+2025-11-17,441.62
+2025-11-18,447.34
+2025-11-19,445.94
+2025-11-20,440.07
+2025-11-21,449.56
+2025-11-24,448.02
+2025-11-25,450.28
+2025-11-26,452.95
+2025-11-27,459.72
+2025-11-28,465.56
+2025-12-01,468.81
+2025-12-02,458.07
+2025-12-03,472.28
+2025-12-04,484.32
+2025-12-05,489.8
+2025-12-08,503.27
+2025-12-09,503.63
+2025-12-10,501.73
+2025-12-11,515.98
+2025-12-12,510.07
+2025-12-15,514.35
+2025-12-16,529.01
+2025-12-17,526.19
+2025-12-18,526.92
+2025-12-19,527.47
+2025-12-22,532.3
+2025-12-23,532.86
+2025-12-24,530.77
+2025-12-25,526.53
+2025-12-26,518.09
+2025-12-29,509.5
+2025-12-30,524.9
+2025-12-31,523.43
+2026-01-01,537.33
+2026-01-02,538.5
+2026-01-05,549.93
+2026-01-06,544.61
+2026-01-07,552.48
+2026-01-08,558.81
+2026-01-09,553.54
+2026-01-12,552.04
+2026-01-13,552.19
+2026-01-14,547.22
+2026-01-15,546.41
+2026-01-16,546.18
+2026-01-19,552.2
+2026-01-20,552.52
+2026-01-21,545.13
+2026-01-22,546.71
+2026-01-23,543.43
+2026-01-26,541.92
+2026-01-27,541.03
+2026-01-28,541.53
+2026-01-29,540.38
+2026-01-30,539.9
+2026-02-02,540.74
+2026-02-03,535.91
+2026-02-04,534.53
+2026-02-05,522.84
+2026-02-06,520.49
+2026-02-09,525.97
+2026-02-10,521.89
+2026-02-11,517.84
+2026-02-12,509.03
+2026-02-13,511.08
+2026-02-16,515.16
+2026-02-17,516.53
+2026-02-18,502.59
+2026-02-19,495.31
+2026-02-20,485.29
+2026-02-23,486.37
+2026-02-24,485.55
+2026-02-25,497.45
+2026-02-26,491.44
+2026-02-27,494.49
+2026-03-02,493.03
+2026-03-03,493.88
+2026-03-04,494.94
+2026-03-05,500.61
+2026-03-06,508.46
+2026-03-09,520.74
+2026-03-10,519.14
+2026-03-11,529.32
+2026-03-12,513.44
+2026-03-13,507.14
+2026-03-16,502.25
+2026-03-17,501.96
+2026-03-18,498.1
+2026-03-19,515.29
+2026-03-20,522.12
+2026-03-23,526.23
+2026-03-24,530.85
+2026-03-25,534.15
+2026-03-26,533.12
+2026-03-27,543.35
+2026-03-30,551.5
+2026-03-31,548.23
+</code></pre><textarea id="c32-raw1" class="raw" hidden>Date,Close
+2025-04-01,417.53
+2025-04-02,412.67
+2025-04-03,411.62
+2025-04-04,413.9
+2025-04-07,403.18
+2025-04-08,401.97
+2025-04-09,402.66
+2025-04-10,408.35
+2025-04-11,414.36
+2025-04-14,423.32
+2025-04-15,432.63
+2025-04-16,423.33
+2025-04-17,420.12
+2025-04-18,416.97
+2025-04-21,414.56
+2025-04-22,413.34
+2025-04-23,414.44
+2025-04-24,406.5
+2025-04-25,405.06
+2025-04-28,405.6
+2025-04-29,406.15
+2025-04-30,412.24
+2025-05-01,411.28
+2025-05-02,413.67
+2025-05-05,416.13
+2025-05-06,418.52
+2025-05-07,424.55
+2025-05-08,424.14
+2025-05-09,424.43
+2025-05-12,422.03
+2025-05-13,419.62
+2025-05-14,417.16
+2025-05-15,412.1
+2025-05-16,405.23
+2025-05-19,396.62
+2025-05-20,405.32
+2025-05-21,411.44
+2025-05-22,417.61
+2025-05-23,421.88
+2025-05-26,421.29
+2025-05-27,420.42
+2025-05-28,419.23
+2025-05-29,416.99
+2025-05-30,412.07
+2025-06-02,416.12
+2025-06-03,418.8
+2025-06-04,421.48
+2025-06-05,421.04
+2025-06-06,418.62
+2025-06-09,413.54
+2025-06-10,428.61
+2025-06-11,416.22
+2025-06-12,414.69
+2025-06-13,423.65
+2025-06-16,426.2
+2025-06-17,428.8
+2025-06-18,428.06
+2025-06-19,423.99
+2025-06-20,424.63
+2025-06-23,425.48
+2025-06-24,416.32
+2025-06-25,408.2
+2025-06-26,415.79
+2025-06-27,406.86
+2025-06-30,405.75
+2025-07-01,406.51
+2025-07-02,409.04
+2025-07-03,417.79
+2025-07-04,399.45
+2025-07-07,385.86
+2025-07-08,393.47
+2025-07-09,379.8
+2025-07-10,384.12
+2025-07-11,386.7
+2025-07-14,396.16
+2025-07-15,409.8
+2025-07-16,408.81
+2025-07-17,396.61
+2025-07-18,393.68
+2025-07-21,393.38
+2025-07-22,397.04
+2025-07-23,406.66
+2025-07-24,401.05
+2025-07-25,399.63
+2025-07-28,390.9
+2025-07-29,393.22
+2025-07-30,399.13
+2025-07-31,390.59
+2025-08-01,382.55
+2025-08-04,385.03
+2025-08-05,387.83
+2025-08-06,393.57
+2025-08-07,399.23
+2025-08-08,386.89
+2025-08-11,381.65
+2025-08-12,378.7
+2025-08-13,363.67
+2025-08-14,369.04
+2025-08-15,373.49
+2025-08-18,377.05
+2025-08-19,378.83
+2025-08-20,377.57
+2025-08-21,372.12
+2025-08-22,382.28
+2025-08-25,374.2
+2025-08-26,376.24
+2025-08-27,375.16
+2025-08-28,382.67
+2025-08-29,378.23
+2025-09-01,379.26
+2025-09-02,381.65
+2025-09-03,392.74
+2025-09-04,393.67
+2025-09-05,392.52
+2025-09-08,404.39
+2025-09-09,393.99
+2025-09-10,394.78
+2025-09-11,385.19
+2025-09-12,386.09
+2025-09-15,390.19
+2025-09-16,397.51
+2025-09-17,412.5
+2025-09-18,431.88
+2025-09-19,412.87
+2025-09-22,417.28
+2025-09-23,411.35
+2025-09-24,411.89
+2025-09-25,418.12
+2025-09-26,416.82
+2025-09-29,417.84
+2025-09-30,422.22
+2025-10-01,415.19
+2025-10-02,410.2
+2025-10-03,420.41
+2025-10-06,415.32
+2025-10-07,412.86
+2025-10-08,413.27
+2025-10-09,415.68
+2025-10-10,419.91
+2025-10-13,422.1
+2025-10-14,420.49
+2025-10-15,420.82
+2025-10-16,432.8
+2025-10-17,437.42
+2025-10-20,440.05
+2025-10-21,437.53
+2025-10-22,431.33
+2025-10-23,435.39
+2025-10-24,439.54
+2025-10-27,439.21
+2025-10-28,439.05
+2025-10-29,438.31
+2025-10-30,435.69
+2025-10-31,434.31
+2025-11-03,431.58
+2025-11-04,432.85
+2025-11-05,426.35
+2025-11-06,428.0
+2025-11-07,428.75
+2025-11-10,424.85
+2025-11-11,426.29
+2025-11-12,434.4
+2025-11-13,433.12
+2025-11-14,437.66
+2025-11-17,441.62
+2025-11-18,447.34
+2025-11-19,445.94
+2025-11-20,440.07
+2025-11-21,449.56
+2025-11-24,448.02
+2025-11-25,450.28
+2025-11-26,452.95
+2025-11-27,459.72
+2025-11-28,465.56
+2025-12-01,468.81
+2025-12-02,458.07
+2025-12-03,472.28
+2025-12-04,484.32
+2025-12-05,489.8
+2025-12-08,503.27
+2025-12-09,503.63
+2025-12-10,501.73
+2025-12-11,515.98
+2025-12-12,510.07
+2025-12-15,514.35
+2025-12-16,529.01
+2025-12-17,526.19
+2025-12-18,526.92
+2025-12-19,527.47
+2025-12-22,532.3
+2025-12-23,532.86
+2025-12-24,530.77
+2025-12-25,526.53
+2025-12-26,518.09
+2025-12-29,509.5
+2025-12-30,524.9
+2025-12-31,523.43
+2026-01-01,537.33
+2026-01-02,538.5
+2026-01-05,549.93
+2026-01-06,544.61
+2026-01-07,552.48
+2026-01-08,558.81
+2026-01-09,553.54
+2026-01-12,552.04
+2026-01-13,552.19
+2026-01-14,547.22
+2026-01-15,546.41
+2026-01-16,546.18
+2026-01-19,552.2
+2026-01-20,552.52
+2026-01-21,545.13
+2026-01-22,546.71
+2026-01-23,543.43
+2026-01-26,541.92
+2026-01-27,541.03
+2026-01-28,541.53
+2026-01-29,540.38
+2026-01-30,539.9
+2026-02-02,540.74
+2026-02-03,535.91
+2026-02-04,534.53
+2026-02-05,522.84
+2026-02-06,520.49
+2026-02-09,525.97
+2026-02-10,521.89
+2026-02-11,517.84
+2026-02-12,509.03
+2026-02-13,511.08
+2026-02-16,515.16
+2026-02-17,516.53
+2026-02-18,502.59
+2026-02-19,495.31
+2026-02-20,485.29
+2026-02-23,486.37
+2026-02-24,485.55
+2026-02-25,497.45
+2026-02-26,491.44
+2026-02-27,494.49
+2026-03-02,493.03
+2026-03-03,493.88
+2026-03-04,494.94
+2026-03-05,500.61
+2026-03-06,508.46
+2026-03-09,520.74
+2026-03-10,519.14
+2026-03-11,529.32
+2026-03-12,513.44
+2026-03-13,507.14
+2026-03-16,502.25
+2026-03-17,501.96
+2026-03-18,498.1
+2026-03-19,515.29
+2026-03-20,522.12
+2026-03-23,526.23
+2026-03-24,530.85
+2026-03-25,534.15
+2026-03-26,533.12
+2026-03-27,543.35
+2026-03-30,551.5
+2026-03-31,548.23
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/c32_1.png" alt="Console output of program_3_2.py" width="414" height="175" loading="lazy"><figcaption>Console output of program_3_2.py</figcaption></figure><figure class="shot"><img src="img/c32_2.png" alt="Chart drawn by program_3_2.py (also saved as fig_3_1.png)" width="652" height="348" loading="lazy"><figcaption>Chart drawn by program_3_2.py (also saved as fig_3_1.png)</figcaption></figure><h3>Interpretation</h3><p>From April to June the price moved sideways, mostly between about ₹395 and ₹435. It then fell during July and August to its low of ₹363.67 on 13 August 2025. From September the price rose steadily, crossing ₹500 in December and peaking at ₹558.81 on 8 January 2026, before a correction in February and a recovery in March to ₹548.23, which is 32.9 per cent above the base price of ₹412.50. The moving average begins only on the twentieth trading day, and it shows that the main trend of the year was upward.</p></section>
+
+<section id="how"><h2>How it works</h2><p><code>rolling(window=20)</code> forms a window of 20 consecutive rows that slides down the column, and <code>mean()</code> averages each window. The first 19 rows do not yet have 20 prices, so they get NaN, and the line starts on trading day 20.</p><p><code>idxmin()</code> returns the row label of the lowest price; <code>loc[]</code> then gives the whole row, so both the price and its date can be printed.</p><p><code>parse_dates=["Date"]</code> makes Matplotlib place the points on a real time axis with month labels.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with pandas and Matplotlib and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_3_2.py" data-slug="c32" data-files="[{&quot;name&quot;: &quot;abc_daily.csv&quot;, &quot;src&quot;: &quot;code/c32__abc_daily.csv&quot;}]">
+<div class="bar"><span>program_3_2.py · files: abc_daily.csv</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22">import pandas as pd
+import matplotlib.pyplot as plt
+
+daily = pd.read_csv(&quot;abc_daily.csv&quot;, parse_dates=[&quot;Date&quot;])
+daily[&quot;MA20&quot;] = daily[&quot;Close&quot;].rolling(window=20).mean()
+
+low = daily.loc[daily[&quot;Close&quot;].idxmin()]
+high = daily.loc[daily[&quot;Close&quot;].idxmax()]
+print(&quot;Trading days:&quot;, len(daily))
+print(&quot;Lowest close : ₹&quot;, low[&quot;Close&quot;], &quot;on&quot;, low[&quot;Date&quot;].date())
+print(&quot;Highest close: ₹&quot;, high[&quot;Close&quot;], &quot;on&quot;, high[&quot;Date&quot;].date())
+print(&quot;Last close   : ₹&quot;, daily[&quot;Close&quot;].iloc[-1])
+print(&quot;Change from the base price of ₹412.50:&quot;,
+      round((daily[&quot;Close&quot;].iloc[-1] / 412.50 - 1) * 100, 1), &quot;%&quot;)
+print(&quot;The moving average starts on trading day&quot;,
+      daily[&quot;MA20&quot;].first_valid_index() + 1)
+
+plt.figure(figsize=(9, 5))
+plt.plot(daily[&quot;Date&quot;], daily[&quot;Close&quot;], color=&quot;silver&quot;, linewidth=1,
+         label=&quot;Daily closing price&quot;)
+plt.plot(daily[&quot;Date&quot;], daily[&quot;MA20&quot;], color=&quot;black&quot;, linewidth=2.2,
+         label=&quot;20-day moving average&quot;)
+plt.title(&quot;ABC Ltd. (fictional): Share Price, 2025-26&quot;)
+plt.xlabel(&quot;Date&quot;)
+plt.ylabel(&quot;Closing Price (₹)&quot;)
+plt.grid(linestyle=&quot;--&quot;, alpha=0.5)
+plt.legend()
+plt.tight_layout()
+plt.savefig(&quot;fig_3_1.png&quot;, dpi=150)
+plt.show()
+</textarea>
+<textarea class="orig" hidden>import pandas as pd
+import matplotlib.pyplot as plt
+
+daily = pd.read_csv(&quot;abc_daily.csv&quot;, parse_dates=[&quot;Date&quot;])
+daily[&quot;MA20&quot;] = daily[&quot;Close&quot;].rolling(window=20).mean()
+
+low = daily.loc[daily[&quot;Close&quot;].idxmin()]
+high = daily.loc[daily[&quot;Close&quot;].idxmax()]
+print(&quot;Trading days:&quot;, len(daily))
+print(&quot;Lowest close : ₹&quot;, low[&quot;Close&quot;], &quot;on&quot;, low[&quot;Date&quot;].date())
+print(&quot;Highest close: ₹&quot;, high[&quot;Close&quot;], &quot;on&quot;, high[&quot;Date&quot;].date())
+print(&quot;Last close   : ₹&quot;, daily[&quot;Close&quot;].iloc[-1])
+print(&quot;Change from the base price of ₹412.50:&quot;,
+      round((daily[&quot;Close&quot;].iloc[-1] / 412.50 - 1) * 100, 1), &quot;%&quot;)
+print(&quot;The moving average starts on trading day&quot;,
+      daily[&quot;MA20&quot;].first_valid_index() + 1)
+
+plt.figure(figsize=(9, 5))
+plt.plot(daily[&quot;Date&quot;], daily[&quot;Close&quot;], color=&quot;silver&quot;, linewidth=1,
+         label=&quot;Daily closing price&quot;)
+plt.plot(daily[&quot;Date&quot;], daily[&quot;MA20&quot;], color=&quot;black&quot;, linewidth=2.2,
+         label=&quot;20-day moving average&quot;)
+plt.title(&quot;ABC Ltd. (fictional): Share Price, 2025-26&quot;)
+plt.xlabel(&quot;Date&quot;)
+plt.ylabel(&quot;Closing Price (₹)&quot;)
+plt.grid(linestyle=&quot;--&quot;, alpha=0.5)
+plt.legend()
+plt.tight_layout()
+plt.savefig(&quot;fig_3_1.png&quot;, dpi=150)
+plt.show()
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and pandas and Matplotlib (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/c32__program_3_2.py" download="program_3_2.py"><code>program_3_2.py</code></a>, <a href="code/c32__abc_daily.csv" download="abc_daily.csv"><code>abc_daily.csv</code></a> into one folder.</li>
+<li>Open a terminal in that folder and type <code>python program_3_2.py</code> (on macOS or Linux, <code>python3 program_3_2.py</code>).</li>
+<li>The program also writes <code>fig_3_1.png</code> into the same folder.</li><li>A chart window opens. Close it to end the program. In Jupyter, the chart appears below the cell.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Forgetting parse_dates</td><td>The dates stay as text, and the x-axis shows 261 overlapping labels.</td></tr><tr><td>Writing rolling(20).mean without brackets</td><td>This gives a method object, not the moving average.</td></tr><tr><td>Expecting the moving average to start on day 1</td><td>It needs 20 prices, so the first 19 values are NaN.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is a moving average?</summary><p>The average of a fixed number of the most recent values, recalculated each day.</p></details><details><summary>Why use a 20-day window?</summary><p>About 20 trading days make one month, so it shows the monthly trend.</p></details><details><summary>Why does the moving average lag behind the price?</summary><p>It averages the past 20 days, so it reacts to changes slowly.</p></details><details><summary>Why plot the price in light grey?</summary><p>So that the thick black trend line stands out.</p></details></section>
+
+<nav class="prevnext"><a href="c31.html" class="pn">← Preparing the Financial Measures of ABC Ltd.</a><a href="c33.html" class="pn nx">Revenue versus Expenses and the Expense Heads →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

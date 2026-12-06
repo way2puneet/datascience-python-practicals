@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 20: NumPy Statistical Operations | Data Science Using Python</title>
+<meta name="description" content="To compute sum, mean, median, standard deviation, variance, minimum, maximum and percentile of a NumPy array, for the whole array and along each axis.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 20 of 27</p>
+<h1>NumPy Statistical Operations</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to illustrate numpy array statistical operations.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To compute sum, mean, median, standard deviation, variance, minimum, maximum and percentile of a NumPy array, for the whole array and along each axis.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>sum(), mean(), np.median(), std(), var()</li><li>min(), max(), argmax()</li><li>np.percentile()</li><li>axis=0 (columns) and axis=1 (rows)</li><li>np.corrcoef()</li></ul></div>
+<div><h3>Test data</h3><p>Marks of five students in Python, Statistics and Maths, as a 5 × 3 array.</p></div></div>
+<h3>Logic</h3><ol><li>Compute the statistics of all 15 marks.</li><li>Compute the mean and maximum of each subject with axis=0.</li><li>Compute the total and average of each student with axis=1.</li><li>Find the best student and the correlation of two subjects.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p20-f0" aria-selected="true">program_20.py</button></div><div class="pane" id="p20-f0">
+<div class="bar"><span>program_20.py · 32 lines</span><span><button class="btn copy" data-for="p20-raw0">Copy</button><a class="btn" href="code/p20__program_20.py" download="program_20.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># NumPy statistical operations</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># Marks of five students (rows) in three subjects (columns)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">62</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">90</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">88</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">56</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">70</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">84</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">79</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">69</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">95</span><span class="p">]])</span>
+<span class="n">subjects</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"Statistics"</span><span class="p">,</span> <span class="s2">"Maths"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Whole array"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sum    :"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean   :"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"std    :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"var    :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">var</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"min/max:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"/"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"75th percentile:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">marks</span><span class="p">,</span> <span class="mi">75</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Per subject (axis=0)"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">avg</span><span class="p">,</span> <span class="n">top</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">subjects</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">marks</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;11</span><span class="si">}</span><span class="s2"> mean </span><span class="si">{</span><span class="n">avg</span><span class="si">:</span><span class="s2">5.1f</span><span class="si">}</span><span class="s2">   max </span><span class="si">{</span><span class="n">top</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"top student (row) in each subject:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Per student (axis=1)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"total  :"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"average:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Best student is row"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">argmax</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Correlation of Python and Statistics marks:"</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">marks</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">marks</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre><textarea id="p20-raw0" class="raw" hidden># NumPy statistical operations
+import numpy as np
+
+# Marks of five students (rows) in three subjects (columns)
+marks = np.array([[78, 85, 62],
+                  [90, 72, 88],
+                  [56, 64, 70],
+                  [84, 91, 79],
+                  [69, 58, 95]])
+subjects = [&quot;Python&quot;, &quot;Statistics&quot;, &quot;Maths&quot;]
+print(&quot;Marks:\n&quot;, marks)
+
+print(&quot;\nWhole array&quot;)
+print(&quot;sum    :&quot;, marks.sum())
+print(&quot;mean   :&quot;, marks.mean())
+print(&quot;median :&quot;, np.median(marks))
+print(&quot;std    :&quot;, round(marks.std(), 2))
+print(&quot;var    :&quot;, round(marks.var(), 2))
+print(&quot;min/max:&quot;, marks.min(), &quot;/&quot;, marks.max())
+print(&quot;75th percentile:&quot;, np.percentile(marks, 75))
+
+print(&quot;\nPer subject (axis=0)&quot;)
+for name, avg, top in zip(subjects, marks.mean(axis=0), marks.max(axis=0)):
+    print(f&quot;{name:&lt;11} mean {avg:5.1f}   max {top}&quot;)
+print(&quot;top student (row) in each subject:&quot;, marks.argmax(axis=0))
+
+print(&quot;\nPer student (axis=1)&quot;)
+print(&quot;total  :&quot;, marks.sum(axis=1))
+print(&quot;average:&quot;, marks.mean(axis=1).round(2))
+print(&quot;Best student is row&quot;, marks.sum(axis=1).argmax())
+print(&quot;Correlation of Python and Statistics marks:&quot;,
+      round(np.corrcoef(marks[:, 0], marks[:, 1])[0, 1], 2))
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p20_1.png" alt="Console output of program_20.py" width="430" height="601" loading="lazy"><figcaption>Console output of program_20.py</figcaption></figure><h3>Interpretation</h3><p>The 15 marks average 76.07 with a standard deviation of 12.24. Maths has the highest subject average (78.8). Student row 3 has the highest total, 254. argmax(axis=0) gives [1 3 4]: student 1 tops Python, student 3 Statistics and student 4 Maths. The Python and Statistics marks have a moderate positive correlation of 0.6.</p></section>
+
+<section id="how"><h2>How it works</h2><p>Without axis, a function uses every value. axis=0 works down each column (each subject), and axis=1 works across each row (each student).</p><p>std() and var() of NumPy divide by n (population formulas) by default; pandas divides by n − 1.</p><p>argmax() returns the position of the largest value, not the value itself.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with NumPy and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_20.py" data-slug="p20" data-files="[]">
+<div class="bar"><span>program_20.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># NumPy statistical operations
+import numpy as np
+
+# Marks of five students (rows) in three subjects (columns)
+marks = np.array([[78, 85, 62],
+                  [90, 72, 88],
+                  [56, 64, 70],
+                  [84, 91, 79],
+                  [69, 58, 95]])
+subjects = [&quot;Python&quot;, &quot;Statistics&quot;, &quot;Maths&quot;]
+print(&quot;Marks:\n&quot;, marks)
+
+print(&quot;\nWhole array&quot;)
+print(&quot;sum    :&quot;, marks.sum())
+print(&quot;mean   :&quot;, marks.mean())
+print(&quot;median :&quot;, np.median(marks))
+print(&quot;std    :&quot;, round(marks.std(), 2))
+print(&quot;var    :&quot;, round(marks.var(), 2))
+print(&quot;min/max:&quot;, marks.min(), &quot;/&quot;, marks.max())
+print(&quot;75th percentile:&quot;, np.percentile(marks, 75))
+
+print(&quot;\nPer subject (axis=0)&quot;)
+for name, avg, top in zip(subjects, marks.mean(axis=0), marks.max(axis=0)):
+    print(f&quot;{name:&lt;11} mean {avg:5.1f}   max {top}&quot;)
+print(&quot;top student (row) in each subject:&quot;, marks.argmax(axis=0))
+
+print(&quot;\nPer student (axis=1)&quot;)
+print(&quot;total  :&quot;, marks.sum(axis=1))
+print(&quot;average:&quot;, marks.mean(axis=1).round(2))
+print(&quot;Best student is row&quot;, marks.sum(axis=1).argmax())
+print(&quot;Correlation of Python and Statistics marks:&quot;,
+      round(np.corrcoef(marks[:, 0], marks[:, 1])[0, 1], 2))
+</textarea>
+<textarea class="orig" hidden># NumPy statistical operations
+import numpy as np
+
+# Marks of five students (rows) in three subjects (columns)
+marks = np.array([[78, 85, 62],
+                  [90, 72, 88],
+                  [56, 64, 70],
+                  [84, 91, 79],
+                  [69, 58, 95]])
+subjects = [&quot;Python&quot;, &quot;Statistics&quot;, &quot;Maths&quot;]
+print(&quot;Marks:\n&quot;, marks)
+
+print(&quot;\nWhole array&quot;)
+print(&quot;sum    :&quot;, marks.sum())
+print(&quot;mean   :&quot;, marks.mean())
+print(&quot;median :&quot;, np.median(marks))
+print(&quot;std    :&quot;, round(marks.std(), 2))
+print(&quot;var    :&quot;, round(marks.var(), 2))
+print(&quot;min/max:&quot;, marks.min(), &quot;/&quot;, marks.max())
+print(&quot;75th percentile:&quot;, np.percentile(marks, 75))
+
+print(&quot;\nPer subject (axis=0)&quot;)
+for name, avg, top in zip(subjects, marks.mean(axis=0), marks.max(axis=0)):
+    print(f&quot;{name:&lt;11} mean {avg:5.1f}   max {top}&quot;)
+print(&quot;top student (row) in each subject:&quot;, marks.argmax(axis=0))
+
+print(&quot;\nPer student (axis=1)&quot;)
+print(&quot;total  :&quot;, marks.sum(axis=1))
+print(&quot;average:&quot;, marks.mean(axis=1).round(2))
+print(&quot;Best student is row&quot;, marks.sum(axis=1).argmax())
+print(&quot;Correlation of Python and Statistics marks:&quot;,
+      round(np.corrcoef(marks[:, 0], marks[:, 1])[0, 1], 2))
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and NumPy (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p20__program_20.py" download="program_20.py"><code>program_20.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_20.py</code> (on macOS or Linux, <code>python3 program_20.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Mixing up axis=0 and axis=1</td><td>You get per-student results when you wanted per-subject results.</td></tr><tr><td>Writing marks.median()</td><td>Arrays have no median() method; use np.median(marks).</td></tr><tr><td>Expecting the same std as pandas</td><td>Use marks.std(ddof=1) to match pandas.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What does axis=0 mean for a 2-D array?</summary><p>The operation runs down the rows, giving one result per column.</p></details><details><summary>What is the difference between max() and argmax()?</summary><p>max() gives the largest value; argmax() gives its position.</p></details><details><summary>What is variance?</summary><p>The average squared distance of the values from their mean.</p></details></section>
+
+<nav class="prevnext"><a href="p19.html" class="pn">← NumPy Array Attributes</a><a href="p21.html" class="pn nx">Reading Data from Varied Sources into a DataFrame →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

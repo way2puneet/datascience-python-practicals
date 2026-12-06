@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 1: Basic Data Types | Data Science Using Python</title>
+<meta name="description" content="To create values of each basic data type of Python, display their types, and convert values from one type to another.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 1 of 27</p>
+<h1>Basic Data Types</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to demonstrate basic data types in python.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To create values of each basic data type of Python, display their types, and convert values from one type to another.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>int, float, complex, str, bool and NoneType</li><li>list, tuple, set and dict</li><li>type() and type conversion: int(), float(), str(), bool()</li><li>f-strings for aligned output</li></ul></div>
+<div><h3>Test data</h3><p>Values written in the program: 19, 5.6, 3 + 4j, "Riya", True and None, and one list, tuple, set and dictionary.</p></div></div>
+<h3>Logic</h3><ol><li>Assign one value of each basic type to a variable.</li><li>Print each variable, its value and type(value).__name__ in a table.</li><li>Use the values in small expressions and convert values between types.</li><li>Create one value of each collection type and print its type.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p01-f0" aria-selected="true">program_01.py</button></div><div class="pane" id="p01-f0">
+<div class="bar"><span>program_01.py · 33 lines</span><span><button class="btn copy" data-for="p01-raw0">Copy</button><a class="btn" href="code/p01__program_01.py" download="program_01.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Basic data types in Python</span>
+<span class="n">age</span> <span class="o">=</span> <span class="mi">19</span>                 <span class="c1"># int: whole number</span>
+<span class="n">height</span> <span class="o">=</span> <span class="mf">5.6</span>             <span class="c1"># float: number with a decimal point</span>
+<span class="n">z</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="n">j</span>               <span class="c1"># complex: real part + imaginary part</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">"Riya"</span>            <span class="c1"># str: text</span>
+<span class="n">is_student</span> <span class="o">=</span> <span class="kc">True</span>        <span class="c1"># bool: True or False</span>
+<span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>            <span class="c1"># NoneType: no value yet</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Variable'</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}{</span><span class="s1">'Value'</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="s1">'Type'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"age"</span><span class="p">,</span> <span class="n">age</span><span class="p">),</span> <span class="p">(</span><span class="s2">"height"</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span> <span class="p">(</span><span class="s2">"z"</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span>
+                     <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="p">(</span><span class="s2">"is_student"</span><span class="p">,</span> <span class="n">is_student</span><span class="p">),</span> <span class="p">(</span><span class="s2">"result"</span><span class="p">,</span> <span class="n">result</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;12</span><span class="si">}{</span><span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Working with the values:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"z.real ="</span><span class="p">,</span> <span class="n">z</span><span class="o">.</span><span class="n">real</span><span class="p">,</span> <span class="s2">" z.imag ="</span><span class="p">,</span> <span class="n">z</span><span class="o">.</span><span class="n">imag</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Next year age ="</span><span class="p">,</span> <span class="n">age</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"True + True ="</span><span class="p">,</span> <span class="kc">True</span> <span class="o">+</span> <span class="kc">True</span><span class="p">)</span>        <span class="c1"># bool is a kind of int</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Type conversion:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'int("25")   ='</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="s2">"25"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"float(7)    ="</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="mi">7</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"int(9.99)   ="</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="mf">9.99</span><span class="p">))</span>           <span class="c1"># drops the decimal part</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"str(3.5)    ="</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="mf">3.5</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"bool(0)     ="</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="s2">" bool('hi') ="</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="s2">"hi"</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Collection types:"</span><span class="p">)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">92</span><span class="p">]</span>                       <span class="c1"># list: ordered, changeable</span>
+<span class="n">point</span> <span class="o">=</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>                             <span class="c1"># tuple: ordered, unchangeable</span>
+<span class="n">codes</span> <span class="o">=</span> <span class="p">{</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="mi">103</span><span class="p">}</span>              <span class="c1"># set: unique items only</span>
+<span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="mi">19</span><span class="p">}</span>      <span class="c1"># dict: key-value pairs</span>
+<span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">[</span><span class="n">marks</span><span class="p">,</span> <span class="n">point</span><span class="p">,</span> <span class="n">codes</span><span class="p">,</span> <span class="n">student</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The repeated 101 is stored only once in the set."</span><span class="p">)</span>
+</code></pre><textarea id="p01-raw0" class="raw" hidden># Basic data types in Python
+age = 19                 # int: whole number
+height = 5.6             # float: number with a decimal point
+z = 3 + 4j               # complex: real part + imaginary part
+name = &quot;Riya&quot;            # str: text
+is_student = True        # bool: True or False
+result = None            # NoneType: no value yet
+
+print(f&quot;{&#x27;Variable&#x27;:&lt;12}{&#x27;Value&#x27;:&lt;10}{&#x27;Type&#x27;}&quot;)
+for label, value in [(&quot;age&quot;, age), (&quot;height&quot;, height), (&quot;z&quot;, z),
+                     (&quot;name&quot;, name), (&quot;is_student&quot;, is_student), (&quot;result&quot;, result)]:
+    print(f&quot;{label:&lt;12}{str(value):&lt;10}{type(value).__name__}&quot;)
+
+print(&quot;\nWorking with the values:&quot;)
+print(&quot;z.real =&quot;, z.real, &quot; z.imag =&quot;, z.imag)
+print(&quot;Next year age =&quot;, age + 1)
+print(&quot;True + True =&quot;, True + True)        # bool is a kind of int
+
+print(&quot;\nType conversion:&quot;)
+print(&#x27;int(&quot;25&quot;)   =&#x27;, int(&quot;25&quot;))
+print(&quot;float(7)    =&quot;, float(7))
+print(&quot;int(9.99)   =&quot;, int(9.99))           # drops the decimal part
+print(&quot;str(3.5)    =&quot;, repr(str(3.5)))
+print(&quot;bool(0)     =&quot;, bool(0), &quot; bool(&#x27;hi&#x27;) =&quot;, bool(&quot;hi&quot;))
+
+print(&quot;\nCollection types:&quot;)
+marks = [78, 85, 92]                       # list: ordered, changeable
+point = (4, 7)                             # tuple: ordered, unchangeable
+codes = {101, 102, 101, 103}              # set: unique items only
+student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 19}      # dict: key-value pairs
+for value in [marks, point, codes, student]:
+    print(type(value).__name__, &quot;-&gt;&quot;, value)
+print(&quot;The repeated 101 is stored only once in the set.&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p01_1.png" alt="Console output of program_01.py" width="439" height="581" loading="lazy"><figcaption>Console output of program_01.py</figcaption></figure><h3>Interpretation</h3><p>Python decides the type from the value itself, so no type is declared. True + True gives 2 because bool is a kind of int. int(9.99) gives 9 because conversion to int drops the decimal part instead of rounding. The set prints 101 only once, because a set keeps unique items.</p></section>
+
+<section id="how"><h2>How it works</h2><p>type(value) returns the class of a value, and .__name__ gives its name as text, such as 'int' or 'float'.</p><p>f"{label:&lt;12}" pads the text to 12 characters, aligned to the left, so the columns of the table line up.</p><p>A complex number has a real and an imaginary part, available as z.real and z.imag. Both are floats.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_01.py" data-slug="p01" data-files="[]">
+<div class="bar"><span>program_01.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Basic data types in Python
+age = 19                 # int: whole number
+height = 5.6             # float: number with a decimal point
+z = 3 + 4j               # complex: real part + imaginary part
+name = &quot;Riya&quot;            # str: text
+is_student = True        # bool: True or False
+result = None            # NoneType: no value yet
+
+print(f&quot;{&#x27;Variable&#x27;:&lt;12}{&#x27;Value&#x27;:&lt;10}{&#x27;Type&#x27;}&quot;)
+for label, value in [(&quot;age&quot;, age), (&quot;height&quot;, height), (&quot;z&quot;, z),
+                     (&quot;name&quot;, name), (&quot;is_student&quot;, is_student), (&quot;result&quot;, result)]:
+    print(f&quot;{label:&lt;12}{str(value):&lt;10}{type(value).__name__}&quot;)
+
+print(&quot;\nWorking with the values:&quot;)
+print(&quot;z.real =&quot;, z.real, &quot; z.imag =&quot;, z.imag)
+print(&quot;Next year age =&quot;, age + 1)
+print(&quot;True + True =&quot;, True + True)        # bool is a kind of int
+
+print(&quot;\nType conversion:&quot;)
+print(&#x27;int(&quot;25&quot;)   =&#x27;, int(&quot;25&quot;))
+print(&quot;float(7)    =&quot;, float(7))
+print(&quot;int(9.99)   =&quot;, int(9.99))           # drops the decimal part
+print(&quot;str(3.5)    =&quot;, repr(str(3.5)))
+print(&quot;bool(0)     =&quot;, bool(0), &quot; bool(&#x27;hi&#x27;) =&quot;, bool(&quot;hi&quot;))
+
+print(&quot;\nCollection types:&quot;)
+marks = [78, 85, 92]                       # list: ordered, changeable
+point = (4, 7)                             # tuple: ordered, unchangeable
+codes = {101, 102, 101, 103}              # set: unique items only
+student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 19}      # dict: key-value pairs
+for value in [marks, point, codes, student]:
+    print(type(value).__name__, &quot;-&gt;&quot;, value)
+print(&quot;The repeated 101 is stored only once in the set.&quot;)
+</textarea>
+<textarea class="orig" hidden># Basic data types in Python
+age = 19                 # int: whole number
+height = 5.6             # float: number with a decimal point
+z = 3 + 4j               # complex: real part + imaginary part
+name = &quot;Riya&quot;            # str: text
+is_student = True        # bool: True or False
+result = None            # NoneType: no value yet
+
+print(f&quot;{&#x27;Variable&#x27;:&lt;12}{&#x27;Value&#x27;:&lt;10}{&#x27;Type&#x27;}&quot;)
+for label, value in [(&quot;age&quot;, age), (&quot;height&quot;, height), (&quot;z&quot;, z),
+                     (&quot;name&quot;, name), (&quot;is_student&quot;, is_student), (&quot;result&quot;, result)]:
+    print(f&quot;{label:&lt;12}{str(value):&lt;10}{type(value).__name__}&quot;)
+
+print(&quot;\nWorking with the values:&quot;)
+print(&quot;z.real =&quot;, z.real, &quot; z.imag =&quot;, z.imag)
+print(&quot;Next year age =&quot;, age + 1)
+print(&quot;True + True =&quot;, True + True)        # bool is a kind of int
+
+print(&quot;\nType conversion:&quot;)
+print(&#x27;int(&quot;25&quot;)   =&#x27;, int(&quot;25&quot;))
+print(&quot;float(7)    =&quot;, float(7))
+print(&quot;int(9.99)   =&quot;, int(9.99))           # drops the decimal part
+print(&quot;str(3.5)    =&quot;, repr(str(3.5)))
+print(&quot;bool(0)     =&quot;, bool(0), &quot; bool(&#x27;hi&#x27;) =&quot;, bool(&quot;hi&quot;))
+
+print(&quot;\nCollection types:&quot;)
+marks = [78, 85, 92]                       # list: ordered, changeable
+point = (4, 7)                             # tuple: ordered, unchangeable
+codes = {101, 102, 101, 103}              # set: unique items only
+student = {&quot;name&quot;: &quot;Riya&quot;, &quot;age&quot;: 19}      # dict: key-value pairs
+for value in [marks, point, codes, student]:
+    print(type(value).__name__, &quot;-&gt;&quot;, value)
+print(&quot;The repeated 101 is stored only once in the set.&quot;)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p01__program_01.py" download="program_01.py"><code>program_01.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_01.py</code> (on macOS or Linux, <code>python3 program_01.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Writing int(&quot;9.99&quot;)</td><td>Text with a decimal point cannot go straight to int; use int(float(&quot;9.99&quot;)).</td></tr><tr><td>Expecting int(9.99) to give 10</td><td>int() truncates; use round(9.99) to round.</td></tr><tr><td>Using {} for an empty set</td><td>{} creates an empty dictionary; use set().</td></tr><tr><td>Writing true or none</td><td>Python is case-sensitive; the values are True, False and None.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>Name the numeric types of Python.</summary><p>int, float and complex.</p></details><details><summary>What is the type of None?</summary><p>NoneType.</p></details><details><summary>What is the difference between a list and a tuple?</summary><p>A list can be changed after it is created; a tuple cannot.</p></details><details><summary>What does bool(0) return?</summary><p>False. Zero, empty text and empty collections are False; other values are True.</p></details></section>
+
+<nav class="prevnext"><span></span><a href="p02.html" class="pn nx">Arithmetic Operators →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

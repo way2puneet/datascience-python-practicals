@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 2: Arithmetic Operators | Data Science Using Python</title>
+<meta name="description" content="To apply the seven arithmetic operators of Python to two numbers, and show operator precedence and augmented assignment.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 2 of 27</p>
+<h1>Arithmetic Operators</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to illustrate arithmetic operators.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To apply the seven arithmetic operators of Python to two numbers, and show operator precedence and augmented assignment.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>+, -, *, /, //, % and **</li><li>Operator precedence and brackets</li><li>Augmented assignment: +=, *=</li></ul></div>
+<div><h3>Test data</h3><p>a = 17 and b = 5.</p></div></div>
+<h3>Logic</h3><ol><li>Print the result of each operator applied to a and b.</li><li>Check that (a // b) × b + a % b gives back a.</li><li>Show floor division and remainder with a negative number.</li><li>Compare an expression with and without brackets.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p02-f0" aria-selected="true">program_02.py</button></div><div class="pane" id="p02-f0">
+<div class="bar"><span>program_02.py · 22 lines</span><span><button class="btn copy" data-for="p02-raw0">Copy</button><a class="btn" href="code/p02__program_02.py" download="program_02.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Arithmetic operators</span>
+<span class="n">a</span> <span class="o">=</span> <span class="mi">17</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a ="</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="s2">" b ="</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Addition        a + b  ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Subtraction     a - b  ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Multiplication  a * b  ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Division        a / b  ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Floor division  a // b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">//</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Modulus         a % b  ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">%</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Exponent        a ** b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">**</span> <span class="n">b</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Check: (a // b) * b + a % b ="</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span> <span class="o">//</span> <span class="n">b</span><span class="p">)</span> <span class="o">*</span> <span class="n">b</span> <span class="o">+</span> <span class="n">a</span> <span class="o">%</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Floor division with a negative number: -17 // 5 ="</span><span class="p">,</span> <span class="o">-</span><span class="mi">17</span> <span class="o">//</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Remainder with a negative number:      -17 % 5  ="</span><span class="p">,</span> <span class="o">-</span><span class="mi">17</span> <span class="o">%</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Precedence: 2 + 3 * 4 ** 2 ="</span><span class="p">,</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Brackets:  (2 + 3) * 4 ** 2 ="</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">x</span> <span class="o">+=</span> <span class="mi">5</span>      <span class="c1"># same as x = x + 5</span>
+<span class="n">x</span> <span class="o">*=</span> <span class="mi">2</span>      <span class="c1"># same as x = x * 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Augmented assignment: x = 10; x += 5; x *= 2 gives x ="</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+</code></pre><textarea id="p02-raw0" class="raw" hidden># Arithmetic operators
+a = 17
+b = 5
+print(&quot;a =&quot;, a, &quot; b =&quot;, b)
+print(&quot;Addition        a + b  =&quot;, a + b)
+print(&quot;Subtraction     a - b  =&quot;, a - b)
+print(&quot;Multiplication  a * b  =&quot;, a * b)
+print(&quot;Division        a / b  =&quot;, a / b)
+print(&quot;Floor division  a // b =&quot;, a // b)
+print(&quot;Modulus         a % b  =&quot;, a % b)
+print(&quot;Exponent        a ** b =&quot;, a ** b)
+
+print(&quot;\nCheck: (a // b) * b + a % b =&quot;, (a // b) * b + a % b)
+print(&quot;Floor division with a negative number: -17 // 5 =&quot;, -17 // 5)
+print(&quot;Remainder with a negative number:      -17 % 5  =&quot;, -17 % 5)
+print(&quot;Precedence: 2 + 3 * 4 ** 2 =&quot;, 2 + 3 * 4 ** 2)
+print(&quot;Brackets:  (2 + 3) * 4 ** 2 =&quot;, (2 + 3) * 4 ** 2)
+
+x = 10
+x += 5      # same as x = x + 5
+x *= 2      # same as x = x * 2
+print(&quot;\nAugmented assignment: x = 10; x += 5; x *= 2 gives x =&quot;, x)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p02_1.png" alt="Console output of program_02.py" width="514" height="378" loading="lazy"><figcaption>Console output of program_02.py</figcaption></figure><h3>Interpretation</h3><p>17 / 5 gives 3.4 (true division always gives a float), while 17 // 5 gives 3 and 17 % 5 gives 2, and 3 × 5 + 2 = 17. With a negative number, -17 // 5 is -4 because floor division rounds down, and the remainder becomes 3 so that -4 × 5 + 3 = -17. In 2 + 3 * 4 ** 2, the power is done first, then the multiplication, then the addition, giving 50.</p></section>
+
+<section id="how"><h2>How it works</h2><p>// divides and rounds the result down to the nearest whole number; % gives the remainder of that division.</p><p>Python follows the order: ** first, then *, /, //, %, and finally + and -. Brackets change this order.</p><p>x += 5 is a short form of x = x + 5. The same short form exists for every arithmetic operator.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_02.py" data-slug="p02" data-files="[]">
+<div class="bar"><span>program_02.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Arithmetic operators
+a = 17
+b = 5
+print(&quot;a =&quot;, a, &quot; b =&quot;, b)
+print(&quot;Addition        a + b  =&quot;, a + b)
+print(&quot;Subtraction     a - b  =&quot;, a - b)
+print(&quot;Multiplication  a * b  =&quot;, a * b)
+print(&quot;Division        a / b  =&quot;, a / b)
+print(&quot;Floor division  a // b =&quot;, a // b)
+print(&quot;Modulus         a % b  =&quot;, a % b)
+print(&quot;Exponent        a ** b =&quot;, a ** b)
+
+print(&quot;\nCheck: (a // b) * b + a % b =&quot;, (a // b) * b + a % b)
+print(&quot;Floor division with a negative number: -17 // 5 =&quot;, -17 // 5)
+print(&quot;Remainder with a negative number:      -17 % 5  =&quot;, -17 % 5)
+print(&quot;Precedence: 2 + 3 * 4 ** 2 =&quot;, 2 + 3 * 4 ** 2)
+print(&quot;Brackets:  (2 + 3) * 4 ** 2 =&quot;, (2 + 3) * 4 ** 2)
+
+x = 10
+x += 5      # same as x = x + 5
+x *= 2      # same as x = x * 2
+print(&quot;\nAugmented assignment: x = 10; x += 5; x *= 2 gives x =&quot;, x)
+</textarea>
+<textarea class="orig" hidden># Arithmetic operators
+a = 17
+b = 5
+print(&quot;a =&quot;, a, &quot; b =&quot;, b)
+print(&quot;Addition        a + b  =&quot;, a + b)
+print(&quot;Subtraction     a - b  =&quot;, a - b)
+print(&quot;Multiplication  a * b  =&quot;, a * b)
+print(&quot;Division        a / b  =&quot;, a / b)
+print(&quot;Floor division  a // b =&quot;, a // b)
+print(&quot;Modulus         a % b  =&quot;, a % b)
+print(&quot;Exponent        a ** b =&quot;, a ** b)
+
+print(&quot;\nCheck: (a // b) * b + a % b =&quot;, (a // b) * b + a % b)
+print(&quot;Floor division with a negative number: -17 // 5 =&quot;, -17 // 5)
+print(&quot;Remainder with a negative number:      -17 % 5  =&quot;, -17 % 5)
+print(&quot;Precedence: 2 + 3 * 4 ** 2 =&quot;, 2 + 3 * 4 ** 2)
+print(&quot;Brackets:  (2 + 3) * 4 ** 2 =&quot;, (2 + 3) * 4 ** 2)
+
+x = 10
+x += 5      # same as x = x + 5
+x *= 2      # same as x = x * 2
+print(&quot;\nAugmented assignment: x = 10; x += 5; x *= 2 gives x =&quot;, x)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p02__program_02.py" download="program_02.py"><code>program_02.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_02.py</code> (on macOS or Linux, <code>python3 program_02.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Using ^ for power</td><td>^ is the bitwise XOR operator in Python; use **.</td></tr><tr><td>Expecting 17 / 5 to give 3</td><td>/ always gives a float; use // for whole-number division.</td></tr><tr><td>Expecting -17 // 5 to give -3</td><td>Floor division rounds down, towards minus infinity, so it gives -4.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is the difference between / and //?</summary><p>/ gives the exact quotient as a float; // gives the quotient rounded down.</p></details><details><summary>What does % return?</summary><p>The remainder of a division.</p></details><details><summary>Which arithmetic operator has the highest precedence?</summary><p>The exponent operator **.</p></details><details><summary>What is 2 ** 3 ** 2?</summary><p>512, because ** works from right to left: 3 ** 2 = 9, then 2 ** 9.</p></details></section>
+
+<nav class="prevnext"><a href="p01.html" class="pn">← Basic Data Types</a><a href="p03.html" class="pn nx">Maximum of Three Numbers →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

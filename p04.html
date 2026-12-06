@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 4: Sum of Digits of a Number | Data Science Using Python</title>
+<meta name="description" content="To find the sum of the digits of a number entered by the user, using a while loop.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 4 of 27</p>
+<h1>Sum of Digits of a Number</h1>
+<div class="task"><b>Syllabus</b>Write a Python Program to find the sum of digits of a number.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To find the sum of the digits of a number entered by the user, using a while loop.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>% 10 to take the last digit</li><li>// 10 to remove the last digit</li><li>while loop</li><li>abs() for negative numbers</li></ul></div>
+<div><h3>Test data</h3><p>4729.</p></div></div>
+<h3>Logic</h3><ol><li>Read the number and take its absolute value.</li><li>While the number is greater than 0, add its last digit (n % 10) to the total.</li><li>Remove the last digit with n // 10.</li><li>Print the digits found and the total.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p04-f0" aria-selected="true">program_04.py</button></div><div class="pane" id="p04-f0">
+<div class="bar"><span>program_04.py · 14 lines</span><span><button class="btn copy" data-for="p04-raw0">Copy</button><a class="btn" href="code/p04__program_04.py" download="program_04.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Sum of the digits of a number</span>
+<span class="n">number</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a number: "</span><span class="p">))</span>
+
+<span class="n">n</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>          <span class="c1"># work with the number without its sign</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">digits</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">while</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="n">digit</span> <span class="o">=</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">10</span>       <span class="c1"># last digit</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">digit</span>
+    <span class="n">digits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">digit</span><span class="p">)</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">10</span>          <span class="c1"># remove the last digit</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Digits taken from the right:"</span><span class="p">,</span> <span class="n">digits</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of the digits of"</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+</code></pre><textarea id="p04-raw0" class="raw" hidden># Sum of the digits of a number
+number = int(input(&quot;Enter a number: &quot;))
+
+n = abs(number)          # work with the number without its sign
+total = 0
+digits = []
+while n &gt; 0:
+    digit = n % 10       # last digit
+    total = total + digit
+    digits.append(digit)
+    n = n // 10          # remove the last digit
+
+print(&quot;Digits taken from the right:&quot;, digits)
+print(&quot;Sum of the digits of&quot;, number, &quot;is&quot;, total)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p04_1.png" alt="Console output of program_04.py" width="380" height="114" loading="lazy"><figcaption>Console output of program_04.py</figcaption></figure><h3>Interpretation</h3><p>The digits are taken from the right: 9, 2, 7 and 4, and 9 + 2 + 7 + 4 = 22.</p></section>
+
+<section id="how"><h2>How it works</h2><p>n % 10 is the remainder after dividing by 10, which is the last digit. n // 10 drops that digit, so 4729 becomes 472.</p><p>The loop stops when n becomes 0, that is, when every digit has been used.</p><p>abs() lets the program work for negative numbers too; the sign is not a digit.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_04.py" data-slug="p04" data-files="[]">
+<div class="bar"><span>program_04.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="15"># Sum of the digits of a number
+number = int(input(&quot;Enter a number: &quot;))
+
+n = abs(number)          # work with the number without its sign
+total = 0
+digits = []
+while n &gt; 0:
+    digit = n % 10       # last digit
+    total = total + digit
+    digits.append(digit)
+    n = n // 10          # remove the last digit
+
+print(&quot;Digits taken from the right:&quot;, digits)
+print(&quot;Sum of the digits of&quot;, number, &quot;is&quot;, total)
+</textarea>
+<textarea class="orig" hidden># Sum of the digits of a number
+number = int(input(&quot;Enter a number: &quot;))
+
+n = abs(number)          # work with the number without its sign
+total = 0
+digits = []
+while n &gt; 0:
+    digit = n % 10       # last digit
+    total = total + digit
+    digits.append(digit)
+    n = n // 10          # remove the last digit
+
+print(&quot;Digits taken from the right:&quot;, digits)
+print(&quot;Sum of the digits of&quot;, number, &quot;is&quot;, total)
+</textarea>
+<label class="inlabel" for="p04-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p04-in" class="stdin" rows="2" spellcheck="false">4729</textarea><textarea class="stdin-orig" hidden>4729</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p04__program_04.py" download="program_04.py"><code>program_04.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_04.py</code> (on macOS or Linux, <code>python3 program_04.py</code>).</li>
+<li>When the program asks, type <code>4729</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Using n / 10</td><td>This gives 472.9, not 472, so the loop never ends correctly.</td></tr><tr><td>Forgetting to update n</td><td>The loop runs forever.</td></tr><tr><td>Starting total at 1</td><td>The sum is too large by 1.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What does 4729 % 10 give?</summary><p>9, the last digit.</p></details><details><summary>What does 4729 // 10 give?</summary><p>472.</p></details><details><summary>How else can the digits be added?</summary><p>sum(int(d) for d in str(n)).</p></details><details><summary>When does the loop stop?</summary><p>When n becomes 0.</p></details></section>
+
+<nav class="prevnext"><a href="p03.html" class="pn">← Maximum of Three Numbers</a><a href="p05.html" class="pn nx">Palindrome Number →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

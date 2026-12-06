@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 6: Prime Number | Data Science Using Python</title>
+<meta name="description" content="To check whether a number is prime by searching for a factor up to its square root.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 6 of 27</p>
+<h1>Prime Number</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to check whether a given number is prime or not.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To check whether a number is prime by searching for a factor up to its square root.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>while loop with break</li><li>% to test divisibility</li><li>Why testing up to √n is enough</li><li>None as a marker</li></ul></div>
+<div><h3>Test data</h3><p>97 (prime) and 91 (not prime).</p></div></div>
+<h3>Logic</h3><ol><li>Numbers below 2 are not prime.</li><li>Try each i from 2 while i × i ≤ n.</li><li>If n % i == 0, record i as a factor and stop.</li><li>If no factor was found, the number is prime; otherwise show the factorization.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p06-f0" aria-selected="true">program_06.py</button></div><div class="pane" id="p06-f0">
+<div class="bar"><span>program_06.py · 17 lines</span><span><button class="btn copy" data-for="p06-raw0">Copy</button><a class="btn" href="code/p06__program_06.py" download="program_06.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Check whether a number is prime</span>
+<span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a number: "</span><span class="p">))</span>
+
+<span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"is not a prime number"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">factor</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>            <span class="c1"># a factor, if any, is at most the square root of n</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">factor</span> <span class="o">=</span> <span class="n">i</span>
+            <span class="k">break</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">factor</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"is a prime number"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="s2">"is not a prime number:"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">factor</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="n">n</span> <span class="o">//</span> <span class="n">factor</span><span class="p">)</span>
+</code></pre><textarea id="p06-raw0" class="raw" hidden># Check whether a number is prime
+n = int(input(&quot;Enter a number: &quot;))
+
+if n &lt; 2:
+    print(n, &quot;is not a prime number&quot;)
+else:
+    factor = None
+    i = 2
+    while i * i &lt;= n:            # a factor, if any, is at most the square root of n
+        if n % i == 0:
+            factor = i
+            break
+        i = i + 1
+    if factor is None:
+        print(n, &quot;is a prime number&quot;)
+    else:
+        print(n, &quot;is not a prime number:&quot;, n, &quot;=&quot;, factor, &quot;x&quot;, n // factor)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p06_1.png" alt="Console output of program_06.py (two runs)" width="346" height="197" loading="lazy"><figcaption>Console output of program_06.py (two runs)</figcaption></figure><h3>Interpretation</h3><p>No number from 2 to 9 divides 97 (10 × 10 is already more than 97), so 97 is prime. For 91, the search finds 7, and 91 = 7 × 13, so 91 is not prime.</p></section>
+
+<section id="how"><h2>How it works</h2><p>If n has a factor larger than √n, its partner factor is smaller than √n and would have been found first. So the loop can stop at i × i ≤ n, which makes it much faster.</p><p>break leaves the loop as soon as a factor is found.</p><p>factor starts as None. If it is still None after the loop, no factor exists.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_06.py" data-slug="p06" data-files="[]">
+<div class="bar"><span>program_06.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18"># Check whether a number is prime
+n = int(input(&quot;Enter a number: &quot;))
+
+if n &lt; 2:
+    print(n, &quot;is not a prime number&quot;)
+else:
+    factor = None
+    i = 2
+    while i * i &lt;= n:            # a factor, if any, is at most the square root of n
+        if n % i == 0:
+            factor = i
+            break
+        i = i + 1
+    if factor is None:
+        print(n, &quot;is a prime number&quot;)
+    else:
+        print(n, &quot;is not a prime number:&quot;, n, &quot;=&quot;, factor, &quot;x&quot;, n // factor)
+</textarea>
+<textarea class="orig" hidden># Check whether a number is prime
+n = int(input(&quot;Enter a number: &quot;))
+
+if n &lt; 2:
+    print(n, &quot;is not a prime number&quot;)
+else:
+    factor = None
+    i = 2
+    while i * i &lt;= n:            # a factor, if any, is at most the square root of n
+        if n % i == 0:
+            factor = i
+            break
+        i = i + 1
+    if factor is None:
+        print(n, &quot;is a prime number&quot;)
+    else:
+        print(n, &quot;is not a prime number:&quot;, n, &quot;=&quot;, factor, &quot;x&quot;, n // factor)
+</textarea>
+<label class="inlabel" for="p06-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p06-in" class="stdin" rows="2" spellcheck="false">97</textarea><textarea class="stdin-orig" hidden>97</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p06__program_06.py" download="program_06.py"><code>program_06.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_06.py</code> (on macOS or Linux, <code>python3 program_06.py</code>).</li>
+<li>When the program asks, type <code>97</code> (first run) and <code>91</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Treating 1 as prime</td><td>1 has only one factor, so it is not prime; the program checks n &lt; 2 first.</td></tr><tr><td>Printing &#x27;prime&#x27; inside the loop</td><td>The message repeats for every number tried.</td></tr><tr><td>Looping up to n // 2 or n</td><td>The answer is correct but much slower for large numbers.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is a prime number?</summary><p>A whole number greater than 1 whose only factors are 1 and itself.</p></details><details><summary>Why is it enough to test up to √n?</summary><p>Factors come in pairs, and one of each pair is at most √n.</p></details><details><summary>Is 2 prime?</summary><p>Yes; it is the only even prime.</p></details></section>
+
+<nav class="prevnext"><a href="p05.html" class="pn">← Palindrome Number</a><a href="p07.html" class="pn nx">Simple Interest and Compound Interest →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

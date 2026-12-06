@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup | Data Science Using Python</title>
+<meta name="description" content="Practical programs of Data Science Using Python with code, real output and an in-browser Run button.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<h1>Setup</h1>
+<p class="lead">Everything you need to run the programs on your own computer.</p>
+<section><h2>1. Install Python</h2><ol>
+<li>Download Python 3.10 or later from <a href="https://www.python.org/downloads/">python.org</a>.</li>
+<li>On Windows, tick <b>Add python.exe to PATH</b> on the first screen of the installer.</li>
+<li>Check it: open a terminal (Command Prompt on Windows) and type <code>python --version</code>.</li></ol>
+<p class="muted">Anaconda also works. It already includes NumPy, pandas, Matplotlib, Seaborn and openpyxl, so you can skip step 2.</p></section>
+<section><h2>2. Install the libraries</h2>
+<pre class="code"><code>pip install numpy pandas matplotlib seaborn openpyxl</code></pre>
+<table class="grid"><thead><tr><th>Programs</th><th>Libraries needed</th></tr></thead><tbody>
+<tr><td>Experiments 1 to 16</td><td>None: plain Python</td></tr>
+<tr><td>Experiments 17 and 18</td><td>None: math and random come with Python</td></tr>
+<tr><td>Experiments 19 and 20</td><td>NumPy</td></tr>
+<tr><td>Experiments 21 and 22</td><td>pandas (and openpyxl for the Excel file in Experiment 21)</td></tr>
+<tr><td>Experiments 23 to 25</td><td>pandas and Matplotlib</td></tr>
+<tr><td>Experiments 26 and 27</td><td>pandas, Matplotlib and Seaborn</td></tr>
+<tr><td>Case study programs</td><td>pandas; Case Study 3 also needs Matplotlib, and Program 3.5 Seaborn</td></tr>
+</tbody></table></section>
+<section><h2>3. Keep each program with its data files</h2>
+<p>A program reads its data files (<code>.csv</code> or <code>.xlsx</code>) from the folder it runs in. Download the program and its files from the program's page into the same folder, for example:</p>
+<pre class="code"><code>experiments/   program_01.py … program_27.py
+               students.xlsx  iris.csv  customers_dirty.csv
+               customer_ages.csv  retail_sales_clean.csv
+case_study_2/  program_2_1.py  program_2_2.py  retail_sales.csv
+case_study_3/  program_3_1.py … program_3_5.py
+               abc_monthly.csv  abc_expenses.csv  abc_daily.csv</code></pre></section>
+<section><h2>4. Run a program</h2><ol>
+<li>Open a terminal in the folder. On Windows, type <code>cmd</code> in the File Explorer address bar and press Enter.</li>
+<li>Type <code>python program_03.py</code>. On macOS or Linux, use <code>python3</code>.</li>
+<li>If the program asks for input, type the value and press Enter.</li>
+<li>You can also open the file in IDLE and press F5, or in VS Code and press the Run button. In Jupyter, paste the code into a cell.</li></ol></section>
+<section><h2>Troubleshooting</h2><table class="grid"><thead><tr><th>Message or problem</th><th>Fix</th></tr></thead><tbody>
+<tr><td><code>'python' is not recognized</code></td><td>Python is not on PATH. Reinstall and tick <b>Add python.exe to PATH</b>, or use <code>py program_03.py</code>.</td></tr>
+<tr><td><code>ModuleNotFoundError: No module named 'pandas'</code></td><td>Run <code>pip install numpy pandas matplotlib seaborn openpyxl</code>. If you have more than one Python, use <code>python -m pip install …</code>.</td></tr>
+<tr><td><code>ImportError: Missing optional dependency 'openpyxl'</code></td><td>Run <code>pip install openpyxl</code>; pandas needs it to read .xlsx files.</td></tr>
+<tr><td><code>FileNotFoundError: … iris.csv</code></td><td>The data file is not in the folder where the terminal is open. Use <code>cd</code> to go to that folder, or move the file.</td></tr>
+<tr><td><code>FileNotFoundError: … retail_sales_clean.csv</code></td><td>Download it from the program's page, or run Program 2.1 first, which creates it.</td></tr>
+<tr><td><code>ValueError: invalid literal for int()</code></td><td>The program expected a whole number. Type digits only, without spaces, commas or a decimal point.</td></tr>
+<tr><td><code>KeyError: 'Transaction ID'</code> after saving a CSV in Excel</td><td>Excel may add a hidden mark at the start of the file (a BOM). Use <code>pd.read_csv(file, encoding="utf-8-sig")</code>, or download the file again.</td></tr>
+<tr><td><code>ValueError: time data … doesn't match format</code></td><td>Excel changed the dates to another form. Download the CSV again and do not re-save it in Excel.</td></tr>
+<tr><td>The chart window does not appear</td><td>Check that the program ends with <code>plt.show()</code>. In Jupyter, the chart appears below the cell. The chart is also saved as a PNG file in the folder.</td></tr>
+<tr><td>The ₹ sign shows as a box or <code>?</code></td><td>Your console font lacks the sign. Use the Windows Terminal app, or run the program in IDLE or VS Code.</td></tr>
+<tr><td>The output differs slightly from this site</td><td>Check that the data files have not been edited. Very old library versions may also print tables a little differently.</td></tr>
+<tr><td>The Run button on this site stays on "Downloading"</td><td>The first run downloads 10 to 40 MB. Use a stable connection and a recent Chrome, Edge, Firefox or Safari.</td></tr>
+</tbody></table></section>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

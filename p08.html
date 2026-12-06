@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 8: Strings and String Methods | Data Science Using Python</title>
+<meta name="description" content="To apply the common string methods and operators of Python to a sentence.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 8 of 27</p>
+<h1>Strings and String Methods</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to illustrate Strings and String methods.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To apply the common string methods and operators of Python to a sentence.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>strip(), upper(), lower(), title(), capitalize()</li><li>len(), count(), find(), replace()</li><li>split() and join()</li><li>startswith(), endswith(), isdigit(), isalpha(), isalnum(), isspace()</li><li>+, * and in</li></ul></div>
+<div><h3>Test data</h3><p>The text "  data science using Python  ", with spaces at both ends.</p></div></div>
+<h3>Logic</h3><ol><li>Remove the spaces at the ends with strip().</li><li>Apply the case methods, the search methods and replace().</li><li>Split the sentence into words and join them with hyphens.</li><li>Show the operators on strings and the is…() checks.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p08-f0" aria-selected="true">program_08.py</button></div><div class="pane" id="p08-f0">
+<div class="bar"><span>program_08.py · 31 lines</span><span><button class="btn copy" data-for="p08-raw0">Copy</button><a class="btn" href="code/p08__program_08.py" download="program_08.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Strings and string methods</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"  data science using Python  "</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original      :"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"strip()       :"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"upper()       :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"lower()       :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"title()       :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">title</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"capitalize()  :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">capitalize</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"len()         :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"count('n')    :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"n"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"find('using') :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"using"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"find('java')  :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"java"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"replace()     :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"Pandas"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"startswith()  :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"data"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"endswith()    :"</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"python"</span><span class="p">))</span>
+
+<span class="n">words</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"split()       :"</span><span class="p">,</span> <span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"'-'.join()    :"</span><span class="p">,</span> <span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Operators on strings:"</span><span class="p">)</span>
+<span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="s2">"Data"</span><span class="p">,</span> <span class="s2">"Science"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Concatenation :"</span><span class="p">,</span> <span class="n">first</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">last</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Repetition    :"</span><span class="p">,</span> <span class="s2">"ab"</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Membership    :"</span><span class="p">,</span> <span class="s2">"Sci"</span> <span class="ow">in</span> <span class="n">last</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Checking the kind of characters:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"2026"</span><span class="p">,</span> <span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"Python3"</span><span class="p">,</span> <span class="s2">"   "</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">item</span><span class="si">!r:</span><span class="s2">10</span><span class="si">}</span><span class="s2"> isdigit=</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">isdigit</span><span class="p">()</span><span class="si">!s:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> isalpha=</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">isalpha</span><span class="p">()</span><span class="si">!s:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"isalnum=</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">isalnum</span><span class="p">()</span><span class="si">!s:</span><span class="s2">5</span><span class="si">}</span><span class="s2"> isspace=</span><span class="si">{</span><span class="n">item</span><span class="o">.</span><span class="n">isspace</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre><textarea id="p08-raw0" class="raw" hidden># Strings and string methods
+text = &quot;  data science using Python  &quot;
+print(&quot;Original      :&quot;, repr(text))
+s = text.strip()
+print(&quot;strip()       :&quot;, repr(s))
+print(&quot;upper()       :&quot;, s.upper())
+print(&quot;lower()       :&quot;, s.lower())
+print(&quot;title()       :&quot;, s.title())
+print(&quot;capitalize()  :&quot;, s.capitalize())
+print(&quot;len()         :&quot;, len(s))
+print(&quot;count(&#x27;n&#x27;)    :&quot;, s.count(&quot;n&quot;))
+print(&quot;find(&#x27;using&#x27;) :&quot;, s.find(&quot;using&quot;))
+print(&quot;find(&#x27;java&#x27;)  :&quot;, s.find(&quot;java&quot;))
+print(&quot;replace()     :&quot;, s.replace(&quot;Python&quot;, &quot;Pandas&quot;))
+print(&quot;startswith()  :&quot;, s.startswith(&quot;data&quot;))
+print(&quot;endswith()    :&quot;, s.endswith(&quot;python&quot;))
+
+words = s.split()
+print(&quot;split()       :&quot;, words)
+print(&quot;&#x27;-&#x27;.join()    :&quot;, &quot;-&quot;.join(words))
+
+print(&quot;\nOperators on strings:&quot;)
+first, last = &quot;Data&quot;, &quot;Science&quot;
+print(&quot;Concatenation :&quot;, first + &quot; &quot; + last)
+print(&quot;Repetition    :&quot;, &quot;ab&quot; * 3)
+print(&quot;Membership    :&quot;, &quot;Sci&quot; in last)
+
+print(&quot;\nChecking the kind of characters:&quot;)
+for item in [&quot;2026&quot;, &quot;Python&quot;, &quot;Python3&quot;, &quot;   &quot;]:
+    print(f&quot;{item!r:10} isdigit={item.isdigit()!s:5} isalpha={item.isalpha()!s:5} &quot;
+          f&quot;isalnum={item.isalnum()!s:5} isspace={item.isspace()}&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p08_1.png" alt="Console output of program_08.py" width="590" height="581" loading="lazy"><figcaption>Console output of program_08.py</figcaption></figure><h3>Interpretation</h3><p>strip() removes only the spaces at the ends, leaving 25 characters. find('using') returns 13, the index where the word starts, and find('java') returns -1 because the word is absent. endswith('python') is False because the comparison is case-sensitive. 'Python3' is not isalpha() because it contains a digit, but it is isalnum().</p></section>
+
+<section id="how"><h2>How it works</h2><p>Strings cannot be changed in place, so every method returns a new string and the original stays the same.</p><p>split() with no argument splits on any run of spaces; '-'.join(words) puts a hyphen between the words.</p><p>repr() shows the quotes around a string, which makes the spaces removed by strip() visible.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_08.py" data-slug="p08" data-files="[]">
+<div class="bar"><span>program_08.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Strings and string methods
+text = &quot;  data science using Python  &quot;
+print(&quot;Original      :&quot;, repr(text))
+s = text.strip()
+print(&quot;strip()       :&quot;, repr(s))
+print(&quot;upper()       :&quot;, s.upper())
+print(&quot;lower()       :&quot;, s.lower())
+print(&quot;title()       :&quot;, s.title())
+print(&quot;capitalize()  :&quot;, s.capitalize())
+print(&quot;len()         :&quot;, len(s))
+print(&quot;count(&#x27;n&#x27;)    :&quot;, s.count(&quot;n&quot;))
+print(&quot;find(&#x27;using&#x27;) :&quot;, s.find(&quot;using&quot;))
+print(&quot;find(&#x27;java&#x27;)  :&quot;, s.find(&quot;java&quot;))
+print(&quot;replace()     :&quot;, s.replace(&quot;Python&quot;, &quot;Pandas&quot;))
+print(&quot;startswith()  :&quot;, s.startswith(&quot;data&quot;))
+print(&quot;endswith()    :&quot;, s.endswith(&quot;python&quot;))
+
+words = s.split()
+print(&quot;split()       :&quot;, words)
+print(&quot;&#x27;-&#x27;.join()    :&quot;, &quot;-&quot;.join(words))
+
+print(&quot;\nOperators on strings:&quot;)
+first, last = &quot;Data&quot;, &quot;Science&quot;
+print(&quot;Concatenation :&quot;, first + &quot; &quot; + last)
+print(&quot;Repetition    :&quot;, &quot;ab&quot; * 3)
+print(&quot;Membership    :&quot;, &quot;Sci&quot; in last)
+
+print(&quot;\nChecking the kind of characters:&quot;)
+for item in [&quot;2026&quot;, &quot;Python&quot;, &quot;Python3&quot;, &quot;   &quot;]:
+    print(f&quot;{item!r:10} isdigit={item.isdigit()!s:5} isalpha={item.isalpha()!s:5} &quot;
+          f&quot;isalnum={item.isalnum()!s:5} isspace={item.isspace()}&quot;)
+</textarea>
+<textarea class="orig" hidden># Strings and string methods
+text = &quot;  data science using Python  &quot;
+print(&quot;Original      :&quot;, repr(text))
+s = text.strip()
+print(&quot;strip()       :&quot;, repr(s))
+print(&quot;upper()       :&quot;, s.upper())
+print(&quot;lower()       :&quot;, s.lower())
+print(&quot;title()       :&quot;, s.title())
+print(&quot;capitalize()  :&quot;, s.capitalize())
+print(&quot;len()         :&quot;, len(s))
+print(&quot;count(&#x27;n&#x27;)    :&quot;, s.count(&quot;n&quot;))
+print(&quot;find(&#x27;using&#x27;) :&quot;, s.find(&quot;using&quot;))
+print(&quot;find(&#x27;java&#x27;)  :&quot;, s.find(&quot;java&quot;))
+print(&quot;replace()     :&quot;, s.replace(&quot;Python&quot;, &quot;Pandas&quot;))
+print(&quot;startswith()  :&quot;, s.startswith(&quot;data&quot;))
+print(&quot;endswith()    :&quot;, s.endswith(&quot;python&quot;))
+
+words = s.split()
+print(&quot;split()       :&quot;, words)
+print(&quot;&#x27;-&#x27;.join()    :&quot;, &quot;-&quot;.join(words))
+
+print(&quot;\nOperators on strings:&quot;)
+first, last = &quot;Data&quot;, &quot;Science&quot;
+print(&quot;Concatenation :&quot;, first + &quot; &quot; + last)
+print(&quot;Repetition    :&quot;, &quot;ab&quot; * 3)
+print(&quot;Membership    :&quot;, &quot;Sci&quot; in last)
+
+print(&quot;\nChecking the kind of characters:&quot;)
+for item in [&quot;2026&quot;, &quot;Python&quot;, &quot;Python3&quot;, &quot;   &quot;]:
+    print(f&quot;{item!r:10} isdigit={item.isdigit()!s:5} isalpha={item.isalpha()!s:5} &quot;
+          f&quot;isalnum={item.isalnum()!s:5} isspace={item.isspace()}&quot;)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p08__program_08.py" download="program_08.py"><code>program_08.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_08.py</code> (on macOS or Linux, <code>python3 program_08.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Calling s.upper() and expecting s to change</td><td>Methods return a new string; write s = s.upper().</td></tr><tr><td>Using index() for a word that may be absent</td><td>index() raises ValueError; find() returns -1 instead.</td></tr><tr><td>Writing words.join(&#x27;-&#x27;)</td><td>join() belongs to the separator: &#x27;-&#x27;.join(words).</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>Are strings mutable?</summary><p>No. Every change creates a new string.</p></details><details><summary>What is the difference between find() and index()?</summary><p>If the text is absent, find() returns -1 while index() raises an error.</p></details><details><summary>What does split() return?</summary><p>A list of the words.</p></details><details><summary>What does title() do?</summary><p>Makes the first letter of every word capital.</p></details></section>
+
+<nav class="prevnext"><a href="p07.html" class="pn">← Simple Interest and Compound Interest</a><a href="p09.html" class="pn nx">String Slicing →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

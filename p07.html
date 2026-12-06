@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 7: Simple Interest and Compound Interest | Data Science Using Python</title>
+<meta name="description" content="To calculate the simple and compound interest on a principal for a given rate and time, and compare them year by year.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 7 of 27</p>
+<h1>Simple Interest and Compound Interest</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to calculate Simple Interest and Compound Interest.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To calculate the simple and compound interest on a principal for a given rate and time, and compare them year by year.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>SI = P × R × T ÷ 100</li><li>A = P × (1 + R/100)<sup>T</sup>, CI = A − P</li><li>f-string formats such as {:,.2f}</li><li>for loop with range()</li></ul></div>
+<div><h3>Test data</h3><p>Principal ₹50,000, rate 8% per year, time 3 years, compounded once a year.</p></div></div>
+<h3>Logic</h3><ol><li>Read the principal, rate and time.</li><li>Calculate SI, the compound amount and CI.</li><li>Print both interests, both amounts and the difference.</li><li>Print a year-by-year table.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p07-f0" aria-selected="true">program_07.py</button></div><div class="pane" id="p07-f0">
+<div class="bar"><span>program_07.py · 20 lines</span><span><button class="btn copy" data-for="p07-raw0">Copy</button><a class="btn" href="code/p07__program_07.py" download="program_07.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Simple Interest and Compound Interest</span>
+<span class="n">principal</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the principal (Rs): "</span><span class="p">))</span>
+<span class="n">rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the rate of interest (% per year): "</span><span class="p">))</span>
+<span class="n">years</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the time (years): "</span><span class="p">))</span>
+
+<span class="n">simple</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">*</span> <span class="n">years</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="n">amount</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">**</span> <span class="n">years</span>     <span class="c1"># compounded once a year</span>
+<span class="n">compound</span> <span class="o">=</span> <span class="n">amount</span> <span class="o">-</span> <span class="n">principal</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Simple Interest   = Rs </span><span class="si">{</span><span class="n">simple</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Compound Interest = Rs </span><span class="si">{</span><span class="n">compound</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Amount after </span><span class="si">{</span><span class="n">years</span><span class="si">}</span><span class="s2"> years: Rs </span><span class="si">{</span><span class="n">principal</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">simple</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2"> (simple), "</span>
+      <span class="sa">f</span><span class="s2">"Rs </span><span class="si">{</span><span class="n">amount</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2"> (compound)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Compound interest earns Rs </span><span class="si">{</span><span class="n">compound</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">simple</span><span class="si">:</span><span class="s2">,.2f</span><span class="si">}</span><span class="s2"> more"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Year   Simple (Rs)   Compound (Rs)"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">years</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">si</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">*</span> <span class="n">y</span> <span class="o">/</span> <span class="mi">100</span>
+    <span class="n">ci</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">rate</span> <span class="o">/</span> <span class="mi">100</span><span class="p">)</span> <span class="o">**</span> <span class="n">y</span> <span class="o">-</span> <span class="n">principal</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">y</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">si</span><span class="si">:</span><span class="s2">&gt;11,.2f</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">ci</span><span class="si">:</span><span class="s2">&gt;13,.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre><textarea id="p07-raw0" class="raw" hidden># Simple Interest and Compound Interest
+principal = float(input(&quot;Enter the principal (Rs): &quot;))
+rate = float(input(&quot;Enter the rate of interest (% per year): &quot;))
+years = int(input(&quot;Enter the time (years): &quot;))
+
+simple = principal * rate * years / 100
+amount = principal * (1 + rate / 100) ** years     # compounded once a year
+compound = amount - principal
+
+print(f&quot;\nSimple Interest   = Rs {simple:,.2f}&quot;)
+print(f&quot;Compound Interest = Rs {compound:,.2f}&quot;)
+print(f&quot;Amount after {years} years: Rs {principal + simple:,.2f} (simple), &quot;
+      f&quot;Rs {amount:,.2f} (compound)&quot;)
+print(f&quot;Compound interest earns Rs {compound - simple:,.2f} more&quot;)
+
+print(&quot;\nYear   Simple (Rs)   Compound (Rs)&quot;)
+for y in range(1, years + 1):
+    si = principal * rate * y / 100
+    ci = principal * (1 + rate / 100) ** y - principal
+    print(f&quot;{y:&gt;4}   {si:&gt;11,.2f}   {ci:&gt;13,.2f}&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p07_1.png" alt="Console output of program_07.py" width="607" height="317" loading="lazy"><figcaption>Console output of program_07.py</figcaption></figure><h3>Interpretation</h3><p>Simple interest is ₹4,000 every year, so ₹12,000 in three years. Compound interest is ₹12,985.60, because each year's interest also earns interest: ₹4,000 in year 1, ₹4,320 in year 2 and ₹4,665.60 in year 3. Compounding earns ₹985.60 more.</p></section>
+
+<section id="how"><h2>How it works</h2><p>(1 + rate / 100) ** years applies the growth factor once for each year.</p><p>In {simple:,.2f}, the comma adds thousands separators and .2f shows two decimal places.</p><p>In the table, the simple interest grows by the same amount each year, while the compound interest grows faster each year.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_07.py" data-slug="p07" data-files="[]">
+<div class="bar"><span>program_07.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="21"># Simple Interest and Compound Interest
+principal = float(input(&quot;Enter the principal (Rs): &quot;))
+rate = float(input(&quot;Enter the rate of interest (% per year): &quot;))
+years = int(input(&quot;Enter the time (years): &quot;))
+
+simple = principal * rate * years / 100
+amount = principal * (1 + rate / 100) ** years     # compounded once a year
+compound = amount - principal
+
+print(f&quot;\nSimple Interest   = Rs {simple:,.2f}&quot;)
+print(f&quot;Compound Interest = Rs {compound:,.2f}&quot;)
+print(f&quot;Amount after {years} years: Rs {principal + simple:,.2f} (simple), &quot;
+      f&quot;Rs {amount:,.2f} (compound)&quot;)
+print(f&quot;Compound interest earns Rs {compound - simple:,.2f} more&quot;)
+
+print(&quot;\nYear   Simple (Rs)   Compound (Rs)&quot;)
+for y in range(1, years + 1):
+    si = principal * rate * y / 100
+    ci = principal * (1 + rate / 100) ** y - principal
+    print(f&quot;{y:&gt;4}   {si:&gt;11,.2f}   {ci:&gt;13,.2f}&quot;)
+</textarea>
+<textarea class="orig" hidden># Simple Interest and Compound Interest
+principal = float(input(&quot;Enter the principal (Rs): &quot;))
+rate = float(input(&quot;Enter the rate of interest (% per year): &quot;))
+years = int(input(&quot;Enter the time (years): &quot;))
+
+simple = principal * rate * years / 100
+amount = principal * (1 + rate / 100) ** years     # compounded once a year
+compound = amount - principal
+
+print(f&quot;\nSimple Interest   = Rs {simple:,.2f}&quot;)
+print(f&quot;Compound Interest = Rs {compound:,.2f}&quot;)
+print(f&quot;Amount after {years} years: Rs {principal + simple:,.2f} (simple), &quot;
+      f&quot;Rs {amount:,.2f} (compound)&quot;)
+print(f&quot;Compound interest earns Rs {compound - simple:,.2f} more&quot;)
+
+print(&quot;\nYear   Simple (Rs)   Compound (Rs)&quot;)
+for y in range(1, years + 1):
+    si = principal * rate * y / 100
+    ci = principal * (1 + rate / 100) ** y - principal
+    print(f&quot;{y:&gt;4}   {si:&gt;11,.2f}   {ci:&gt;13,.2f}&quot;)
+</textarea>
+<label class="inlabel" for="p07-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p07-in" class="stdin" rows="3" spellcheck="false">50000
+8
+3</textarea><textarea class="stdin-orig" hidden>50000
+8
+3</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p07__program_07.py" download="program_07.py"><code>program_07.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_07.py</code> (on macOS or Linux, <code>python3 program_07.py</code>).</li>
+<li>When the program asks, type <code>50000</code>, <code>8</code>, <code>3</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Forgetting to divide the rate by 100</td><td>8 is treated as 800%, and the results are far too large.</td></tr><tr><td>Printing the amount as the compound interest</td><td>CI is the amount minus the principal.</td></tr><tr><td>Writing (1 + rate / 100) * years</td><td>This multiplies instead of raising to a power.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is the difference between simple and compound interest?</summary><p>Simple interest is on the principal only; compound interest is also on the interest already earned.</p></details><details><summary>Give the formula for the compound amount.</summary><p>A = P(1 + R/100)^T.</p></details><details><summary>When are SI and CI equal?</summary><p>For a time of one year, when compounding is yearly.</p></details></section>
+
+<nav class="prevnext"><a href="p06.html" class="pn">← Prime Number</a><a href="p08.html" class="pn nx">Strings and String Methods →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

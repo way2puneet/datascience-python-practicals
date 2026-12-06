@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 24: Pie Chart of Market Share | Data Science Using Python</title>
+<meta name="description" content="To draw a pie chart of the market share of companies, with percentages and the leader&#x27;s slice pulled out.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 24 of 27</p>
+<h1>Pie Chart of Market Share</h1>
+<div class="task"><b>Syllabus</b>By using matplotlib generate Pie chart for market share distribution of companies.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To draw a pie chart of the market share of companies, with percentages and the leader's slice pulled out.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>plt.pie()</li><li>labels, autopct, startangle, counterclock</li><li>explode</li><li>Colour maps: plt.cm.Blues</li></ul></div>
+<div><h3>Test data</h3><p>Illustrative market shares of five smartphone companies and others: 28, 22, 18, 14, 10 and 8 per cent.</p></div></div>
+<h3>Logic</h3><ol><li>Print each company's share, the total and the market leader.</li><li>Pull out the largest slice with explode.</li><li>Draw the pie with percentages, starting at the top and going clockwise.</li><li>Save and show the chart.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p24-f0" aria-selected="true">program_24.py</button></div><div class="pane" id="p24-f0">
+<div class="bar"><span>program_24.py · 21 lines</span><span><button class="btn copy" data-for="p24-raw0">Copy</button><a class="btn" href="code/p24__program_24.py" download="program_24.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Pie chart of market share (matplotlib)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">companies</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Company A"</span><span class="p">,</span> <span class="s2">"Company B"</span><span class="p">,</span> <span class="s2">"Company C"</span><span class="p">,</span> <span class="s2">"Company D"</span><span class="p">,</span> <span class="s2">"Company E"</span><span class="p">,</span> <span class="s2">"Others"</span><span class="p">]</span>
+<span class="n">share</span> <span class="o">=</span> <span class="p">[</span><span class="mi">28</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>          <span class="c1"># per cent of units sold (illustrative)</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">companies</span><span class="p">,</span> <span class="n">share</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total     "</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">share</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Market leader:"</span><span class="p">,</span> <span class="n">companies</span><span class="p">[</span><span class="n">share</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">share</span><span class="p">))])</span>
+
+<span class="n">explode</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.08</span> <span class="k">if</span> <span class="n">s</span> <span class="o">==</span> <span class="nb">max</span><span class="p">(</span><span class="n">share</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">share</span><span class="p">]</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.5</span><span class="p">,</span> <span class="mf">6.5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">pie</span><span class="p">(</span><span class="n">share</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">companies</span><span class="p">,</span> <span class="n">autopct</span><span class="o">=</span><span class="s2">"</span><span class="si">%1.1f%%</span><span class="s2">"</span><span class="p">,</span> <span class="n">startangle</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span>
+        <span class="n">counterclock</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">explode</span><span class="o">=</span><span class="n">explode</span><span class="p">,</span> <span class="n">shadow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">colors</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">Blues</span><span class="p">([</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]),</span>
+        <span class="n">wedgeprops</span><span class="o">=</span><span class="p">{</span><span class="s2">"edgecolor"</span><span class="p">:</span> <span class="s2">"white"</span><span class="p">})</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Market Share of Smartphone Companies (illustrative)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"pie_market_share.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><textarea id="p24-raw0" class="raw" hidden># Pie chart of market share (matplotlib)
+import matplotlib.pyplot as plt
+
+companies = [&quot;Company A&quot;, &quot;Company B&quot;, &quot;Company C&quot;, &quot;Company D&quot;, &quot;Company E&quot;, &quot;Others&quot;]
+share = [28, 22, 18, 14, 10, 8]          # per cent of units sold (illustrative)
+
+for name, s in zip(companies, share):
+    print(f&quot;{name:&lt;10} {s:&gt;3}%&quot;)
+print(&quot;Total     &quot;, sum(share), &quot;%&quot;)
+print(&quot;Market leader:&quot;, companies[share.index(max(share))])
+
+explode = [0.08 if s == max(share) else 0 for s in share]
+plt.figure(figsize=(6.5, 6.5))
+plt.pie(share, labels=companies, autopct=&quot;%1.1f%%&quot;, startangle=90,
+        counterclock=False, explode=explode, shadow=False,
+        colors=plt.cm.Blues([0.7, 0.6, 0.5, 0.4, 0.3, 0.2]),
+        wedgeprops={&quot;edgecolor&quot;: &quot;white&quot;})
+plt.title(&quot;Market Share of Smartphone Companies (illustrative)&quot;)
+plt.axis(&quot;equal&quot;)
+plt.savefig(&quot;pie_market_share.png&quot;, dpi=150)
+plt.show()
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p24_1.png" alt="Console output of program_24.py" width="236" height="215" loading="lazy"><figcaption>Console output of program_24.py</figcaption></figure><figure class="shot"><img src="img/p24_2.png" alt="Chart drawn by program_24.py (also saved as pie_market_share.png)" width="449" height="374" loading="lazy"><figcaption>Chart drawn by program_24.py (also saved as pie_market_share.png)</figcaption></figure><h3>Interpretation</h3><p>The shares add up to 100 per cent, as a pie chart requires. Company A leads with 28 per cent, and its slice is pulled out to draw attention. The top three companies together hold 68 per cent of the market.</p></section>
+
+<section id="how"><h2>How it works</h2><p>Each value becomes a slice whose angle is proportional to its share of the total.</p><p>explode gives the distance by which each slice is pulled out; only the largest gets 0.08.</p><p>plt.axis('equal') keeps the pie round instead of oval.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with pandas and Matplotlib and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_24.py" data-slug="p24" data-files="[]">
+<div class="bar"><span>program_24.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Pie chart of market share (matplotlib)
+import matplotlib.pyplot as plt
+
+companies = [&quot;Company A&quot;, &quot;Company B&quot;, &quot;Company C&quot;, &quot;Company D&quot;, &quot;Company E&quot;, &quot;Others&quot;]
+share = [28, 22, 18, 14, 10, 8]          # per cent of units sold (illustrative)
+
+for name, s in zip(companies, share):
+    print(f&quot;{name:&lt;10} {s:&gt;3}%&quot;)
+print(&quot;Total     &quot;, sum(share), &quot;%&quot;)
+print(&quot;Market leader:&quot;, companies[share.index(max(share))])
+
+explode = [0.08 if s == max(share) else 0 for s in share]
+plt.figure(figsize=(6.5, 6.5))
+plt.pie(share, labels=companies, autopct=&quot;%1.1f%%&quot;, startangle=90,
+        counterclock=False, explode=explode, shadow=False,
+        colors=plt.cm.Blues([0.7, 0.6, 0.5, 0.4, 0.3, 0.2]),
+        wedgeprops={&quot;edgecolor&quot;: &quot;white&quot;})
+plt.title(&quot;Market Share of Smartphone Companies (illustrative)&quot;)
+plt.axis(&quot;equal&quot;)
+plt.savefig(&quot;pie_market_share.png&quot;, dpi=150)
+plt.show()
+</textarea>
+<textarea class="orig" hidden># Pie chart of market share (matplotlib)
+import matplotlib.pyplot as plt
+
+companies = [&quot;Company A&quot;, &quot;Company B&quot;, &quot;Company C&quot;, &quot;Company D&quot;, &quot;Company E&quot;, &quot;Others&quot;]
+share = [28, 22, 18, 14, 10, 8]          # per cent of units sold (illustrative)
+
+for name, s in zip(companies, share):
+    print(f&quot;{name:&lt;10} {s:&gt;3}%&quot;)
+print(&quot;Total     &quot;, sum(share), &quot;%&quot;)
+print(&quot;Market leader:&quot;, companies[share.index(max(share))])
+
+explode = [0.08 if s == max(share) else 0 for s in share]
+plt.figure(figsize=(6.5, 6.5))
+plt.pie(share, labels=companies, autopct=&quot;%1.1f%%&quot;, startangle=90,
+        counterclock=False, explode=explode, shadow=False,
+        colors=plt.cm.Blues([0.7, 0.6, 0.5, 0.4, 0.3, 0.2]),
+        wedgeprops={&quot;edgecolor&quot;: &quot;white&quot;})
+plt.title(&quot;Market Share of Smartphone Companies (illustrative)&quot;)
+plt.axis(&quot;equal&quot;)
+plt.savefig(&quot;pie_market_share.png&quot;, dpi=150)
+plt.show()
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and pandas and Matplotlib (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p24__program_24.py" download="program_24.py"><code>program_24.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_24.py</code> (on macOS or Linux, <code>python3 program_24.py</code>).</li>
+<li>The program also writes <code>pie_market_share.png</code> into the same folder.</li><li>A chart window opens. Close it to end the program. In Jupyter, the chart appears below the cell.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Using a pie chart for values that are not parts of a whole</td><td>The slices then have no meaning; use a bar chart.</td></tr><tr><td>An explode list of the wrong length</td><td>It must have one value per slice, or plt.pie() raises an error.</td></tr><tr><td>Too many small slices</td><td>Labels overlap; group small companies into &#x27;Others&#x27;.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>When is a pie chart suitable?</summary><p>When the values are parts of one whole.</p></details><details><summary>What does autopct do?</summary><p>Writes each slice&#x27;s percentage on it.</p></details><details><summary>What does explode do?</summary><p>Pulls slices out from the centre.</p></details></section>
+
+<nav class="prevnext"><a href="p23.html" class="pn">← Bar Chart of Revenue by Product Category</a><a href="p25.html" class="pn nx">Histogram of Customer Ages →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

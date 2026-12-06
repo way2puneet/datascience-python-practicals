@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 16: Maximum of Two Numbers using a Lambda Function | Data Science Using Python</title>
+<meta name="description" content="To find the larger of two numbers with a lambda function, and pass the lambda to map().">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 16 of 27</p>
+<h1>Maximum of Two Numbers using a Lambda Function</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to find the maximum of two numbers using lambda function.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To find the larger of two numbers with a lambda function, and pass the lambda to map().</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>lambda arguments: expression</li><li>Conditional expression: a if a > b else b</li><li>map()</li></ul></div>
+<div><h3>Test data</h3><p>34 and 89; the pairs (3, 9), (15, 4) and (-2, -8).</p></div></div>
+<h3>Logic</h3><ol><li>Define maximum = lambda a, b: a if a > b else b.</li><li>Read two numbers and print maximum(x, y).</li><li>Apply the lambda to a list of pairs with map().</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p16-f0" aria-selected="true">program_16.py</button></div><div class="pane" id="p16-f0">
+<div class="bar"><span>program_16.py · 10 lines</span><span><button class="btn copy" data-for="p16-raw0">Copy</button><a class="btn" href="code/p16__program_16.py" download="program_16.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Maximum of two numbers using a lambda function</span>
+<span class="n">maximum</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span> <span class="k">else</span> <span class="n">b</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the first number : "</span><span class="p">))</span>
+<span class="n">y</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the second number: "</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum of"</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"and"</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="n">maximum</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">))</span>
+
+<span class="c1"># Lambdas are often passed to other functions</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum of each pair:"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">maximum</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">pairs</span><span class="p">)))</span>
+</code></pre><textarea id="p16-raw0" class="raw" hidden># Maximum of two numbers using a lambda function
+maximum = lambda a, b: a if a &gt; b else b
+
+x = float(input(&quot;Enter the first number : &quot;))
+y = float(input(&quot;Enter the second number: &quot;))
+print(&quot;Maximum of&quot;, x, &quot;and&quot;, y, &quot;is&quot;, maximum(x, y))
+
+# Lambdas are often passed to other functions
+pairs = [(3, 9), (15, 4), (-2, -8)]
+print(&quot;Maximum of each pair:&quot;, list(map(lambda p: maximum(p[0], p[1]), pairs)))
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p16_1.png" alt="Console output of program_16.py" width="312" height="134" loading="lazy"><figcaption>Console output of program_16.py</figcaption></figure><h3>Interpretation</h3><p>89 is larger than 34, so the lambda returns 89.0. For the three pairs, map() gives 9, 15 and -2.</p></section>
+
+<section id="how"><h2>How it works</h2><p>A lambda is a small function written in one expression, without def and without a name of its own.</p><p>a if a > b else b returns a when the condition is True and b otherwise.</p><p>map() calls the function for every item of the list; list() collects the results.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code or the input and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_16.py" data-slug="p16" data-files="[]">
+<div class="bar"><span>program_16.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11"># Maximum of two numbers using a lambda function
+maximum = lambda a, b: a if a &gt; b else b
+
+x = float(input(&quot;Enter the first number : &quot;))
+y = float(input(&quot;Enter the second number: &quot;))
+print(&quot;Maximum of&quot;, x, &quot;and&quot;, y, &quot;is&quot;, maximum(x, y))
+
+# Lambdas are often passed to other functions
+pairs = [(3, 9), (15, 4), (-2, -8)]
+print(&quot;Maximum of each pair:&quot;, list(map(lambda p: maximum(p[0], p[1]), pairs)))
+</textarea>
+<textarea class="orig" hidden># Maximum of two numbers using a lambda function
+maximum = lambda a, b: a if a &gt; b else b
+
+x = float(input(&quot;Enter the first number : &quot;))
+y = float(input(&quot;Enter the second number: &quot;))
+print(&quot;Maximum of&quot;, x, &quot;and&quot;, y, &quot;is&quot;, maximum(x, y))
+
+# Lambdas are often passed to other functions
+pairs = [(3, 9), (15, 4), (-2, -8)]
+print(&quot;Maximum of each pair:&quot;, list(map(lambda p: maximum(p[0], p[1]), pairs)))
+</textarea>
+<label class="inlabel" for="p16-in">Input: one value per line, given to <code>input()</code> in order</label><textarea id="p16-in" class="stdin" rows="2" spellcheck="false">34
+89</textarea><textarea class="stdin-orig" hidden>34
+89</textarea>
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p16__program_16.py" download="program_16.py"><code>program_16.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_16.py</code> (on macOS or Linux, <code>python3 program_16.py</code>).</li>
+<li>When the program asks, type <code>34</code>, <code>89</code>, pressing Enter after each value.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Writing return inside a lambda</td><td>A lambda holds only an expression; return is not allowed.</td></tr><tr><td>Forgetting the else part</td><td>A conditional expression must have both if and else.</td></tr><tr><td>Printing map(...) directly</td><td>It shows a map object; wrap it in list().</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is a lambda function?</summary><p>A small anonymous function defined with one expression.</p></details><details><summary>Where are lambdas commonly used?</summary><p>As the key of sorted(), max() or min(), and with map() and filter().</p></details><details><summary>Can a lambda have more than one argument?</summary><p>Yes, for example lambda a, b: a + b.</p></details></section>
+
+<nav class="prevnext"><a href="p15.html" class="pn">← Factorial using Recursion</a><a href="p17.html" class="pn nx">The math Module →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

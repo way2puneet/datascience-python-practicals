@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 3.1: Preparing the Financial Measures of ABC Ltd. | Data Science Using Python</title>
+<meta name="description" content="To load the monthly data and the expense heads of ABC Ltd., check the profit column, and calculate the profit margin, the monthly return and the totals used by the charts of the case study.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Case Study 3 · program 4 of 8</p>
+<h1>Preparing the Financial Measures of ABC Ltd.</h1>
+<p class="sub">Program 3.1 (based on Tables 3.1 and 3.2) <span class="chip">Based on Tables 3.1 and 3.2</span></p>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To load the monthly data and the expense heads of ABC Ltd., check the profit column, and calculate the profit margin, the monthly return and the totals used by the charts of the case study.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>Arithmetic on whole columns</li><li><code>pct_change()</code> for the monthly return</li><li><code>round()</code>, <code>idxmax()</code> and <code>all()</code></li><li><code>to_string(index=False)</code></li></ul></div>
+<div><h3>Test data</h3><p>abc_monthly.csv (Table 3.1: closing price, revenue, expenses and profit for April 2025 to March 2026) and abc_expenses.csv (Table 3.2: six expense heads).</p></div></div>
+<h3>Logic</h3><ol><li>Check that Revenue − Expenses equals Profit in every month.</li><li>Margin = Profit ÷ Revenue × 100; Return_Pct = percentage change of Close from the previous month.</li><li>Find the month with the highest margin and the totals for the year.</li><li>Find each expense head's share of the total.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="c31-f0" aria-selected="true">program_3_1.py</button><button role="tab" class="tab" data-pane="c31-f1" aria-selected="false">abc_monthly.csv</button><button role="tab" class="tab" data-pane="c31-f2" aria-selected="false">abc_expenses.csv</button></div><div class="pane" id="c31-f0">
+<div class="bar"><span>program_3_1.py · 24 lines</span><span><button class="btn copy" data-for="c31-raw0">Copy</button><a class="btn" href="code/c31__program_3_1.py" download="program_3_1.py">Download</a></span></div>
+<pre class="code"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">monthly</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"abc_monthly.csv"</span><span class="p">)</span>
+<span class="n">expenses</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"abc_expenses.csv"</span><span class="p">)</span>
+
+<span class="c1"># Profit should equal revenue minus expenses in every month</span>
+<span class="n">check</span> <span class="o">=</span> <span class="p">(</span><span class="n">monthly</span><span class="p">[</span><span class="s2">"Revenue"</span><span class="p">]</span> <span class="o">-</span> <span class="n">monthly</span><span class="p">[</span><span class="s2">"Expenses"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Profit = Revenue - Expenses in every month:"</span><span class="p">,</span> <span class="p">(</span><span class="n">check</span> <span class="o">==</span> <span class="n">monthly</span><span class="p">[</span><span class="s2">"Profit"</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+
+<span class="n">monthly</span><span class="p">[</span><span class="s2">"Margin"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">monthly</span><span class="p">[</span><span class="s2">"Profit"</span><span class="p">]</span> <span class="o">/</span> <span class="n">monthly</span><span class="p">[</span><span class="s2">"Revenue"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">monthly</span><span class="p">[</span><span class="s2">"Return_Pct"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">monthly</span><span class="p">[</span><span class="s2">"Close"</span><span class="p">]</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">monthly</span><span class="p">[[</span><span class="s2">"Month"</span><span class="p">,</span> <span class="s2">"Close"</span><span class="p">,</span> <span class="s2">"Profit"</span><span class="p">,</span> <span class="s2">"Margin"</span><span class="p">,</span> <span class="s2">"Return_Pct"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="n">best</span> <span class="o">=</span> <span class="n">monthly</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">monthly</span><span class="p">[</span><span class="s2">"Margin"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Highest margin:"</span><span class="p">,</span> <span class="n">best</span><span class="p">[</span><span class="s2">"Month"</span><span class="p">],</span> <span class="s2">"with"</span><span class="p">,</span> <span class="n">best</span><span class="p">[</span><span class="s2">"Margin"</span><span class="p">],</span> <span class="s2">"%"</span><span class="p">)</span>
+
+<span class="n">rev</span><span class="p">,</span> <span class="n">exp</span><span class="p">,</span> <span class="n">prof</span> <span class="o">=</span> <span class="n">monthly</span><span class="p">[[</span><span class="s2">"Revenue"</span><span class="p">,</span> <span class="s2">"Expenses"</span><span class="p">,</span> <span class="s2">"Profit"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Year totals (₹ crore): revenue"</span><span class="p">,</span> <span class="n">rev</span><span class="p">,</span> <span class="s2">"| expenses"</span><span class="p">,</span> <span class="n">exp</span><span class="p">,</span> <span class="s2">"| profit"</span><span class="p">,</span> <span class="n">prof</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Margin for the year:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">prof</span> <span class="o">/</span> <span class="n">rev</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"%"</span><span class="p">)</span>
+
+<span class="n">expenses</span><span class="p">[</span><span class="s2">"Share_Pct"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">expenses</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span> <span class="o">/</span> <span class="n">expenses</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Expense heads (₹ crore and share of total):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">expenses</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total of the expense heads:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">expenses</span><span class="p">[</span><span class="s2">"Amount"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>
+</code></pre><textarea id="c31-raw0" class="raw" hidden>import pandas as pd
+
+monthly = pd.read_csv(&quot;abc_monthly.csv&quot;)
+expenses = pd.read_csv(&quot;abc_expenses.csv&quot;)
+
+# Profit should equal revenue minus expenses in every month
+check = (monthly[&quot;Revenue&quot;] - monthly[&quot;Expenses&quot;]).round(1)
+print(&quot;Profit = Revenue - Expenses in every month:&quot;, (check == monthly[&quot;Profit&quot;]).all())
+
+monthly[&quot;Margin&quot;] = (monthly[&quot;Profit&quot;] / monthly[&quot;Revenue&quot;] * 100).round(1)
+monthly[&quot;Return_Pct&quot;] = (monthly[&quot;Close&quot;].pct_change() * 100).round(2)
+print(monthly[[&quot;Month&quot;, &quot;Close&quot;, &quot;Profit&quot;, &quot;Margin&quot;, &quot;Return_Pct&quot;]].to_string(index=False))
+
+best = monthly.loc[monthly[&quot;Margin&quot;].idxmax()]
+print(&quot;\nHighest margin:&quot;, best[&quot;Month&quot;], &quot;with&quot;, best[&quot;Margin&quot;], &quot;%&quot;)
+
+rev, exp, prof = monthly[[&quot;Revenue&quot;, &quot;Expenses&quot;, &quot;Profit&quot;]].sum().round(1)
+print(&quot;Year totals (₹ crore): revenue&quot;, rev, &quot;| expenses&quot;, exp, &quot;| profit&quot;, prof)
+print(&quot;Margin for the year:&quot;, round(prof / rev * 100, 1), &quot;%&quot;)
+
+expenses[&quot;Share_Pct&quot;] = (expenses[&quot;Amount&quot;] / expenses[&quot;Amount&quot;].sum() * 100).round(1)
+print(&quot;\nExpense heads (₹ crore and share of total):&quot;)
+print(expenses.to_string(index=False))
+print(&quot;Total of the expense heads:&quot;, round(expenses[&quot;Amount&quot;].sum(), 1))
+</textarea></div><div class="pane" id="c31-f1" hidden>
+<div class="bar"><span>abc_monthly.csv · 13 lines</span><span><button class="btn copy" data-for="c31-raw1">Copy</button><a class="btn" href="code/c31__abc_monthly.csv" download="abc_monthly.csv">Download</a></span></div>
+<pre class="code"><code>Month,Close,Revenue,Expenses,Profit
+Apr 2025,412.24,118.4,101.2,17.2
+May 2025,412.07,121.9,103.5,18.4
+Jun 2025,405.75,115.6,100.9,14.7
+Jul 2025,390.59,112.3,99.6,12.7
+Aug 2025,378.23,119.8,102.4,17.4
+Sep 2025,422.22,126.5,106.1,20.4
+Oct 2025,434.31,138.2,113.8,24.4
+Nov 2025,465.56,142.7,116.2,26.5
+Dec 2025,523.43,135.4,112.0,23.4
+Jan 2026,539.90,129.6,109.3,20.3
+Feb 2026,494.49,131.8,110.5,21.3
+Mar 2026,548.23,148.9,119.7,29.2
+</code></pre><textarea id="c31-raw1" class="raw" hidden>Month,Close,Revenue,Expenses,Profit
+Apr 2025,412.24,118.4,101.2,17.2
+May 2025,412.07,121.9,103.5,18.4
+Jun 2025,405.75,115.6,100.9,14.7
+Jul 2025,390.59,112.3,99.6,12.7
+Aug 2025,378.23,119.8,102.4,17.4
+Sep 2025,422.22,126.5,106.1,20.4
+Oct 2025,434.31,138.2,113.8,24.4
+Nov 2025,465.56,142.7,116.2,26.5
+Dec 2025,523.43,135.4,112.0,23.4
+Jan 2026,539.90,129.6,109.3,20.3
+Feb 2026,494.49,131.8,110.5,21.3
+Mar 2026,548.23,148.9,119.7,29.2
+</textarea></div><div class="pane" id="c31-f2" hidden>
+<div class="bar"><span>abc_expenses.csv · 7 lines</span><span><button class="btn copy" data-for="c31-raw2">Copy</button><a class="btn" href="code/c31__abc_expenses.csv" download="abc_expenses.csv">Download</a></span></div>
+<pre class="code"><code>Head,Amount
+Raw Materials,673.5
+Employee Benefits,233.1
+Marketing,120.3
+Finance and Depreciation,112.9
+Rent and Utilities,90.7
+Other,64.7
+</code></pre><textarea id="c31-raw2" class="raw" hidden>Head,Amount
+Raw Materials,673.5
+Employee Benefits,233.1
+Marketing,120.3
+Finance and Depreciation,112.9
+Rent and Utilities,90.7
+Other,64.7
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/c31_1.png" alt="Console output of program_3_1.py" width="625" height="622" loading="lazy"><figcaption>Console output of program_3_1.py</figcaption></figure><h3>Interpretation</h3><p>The margin is 14.5 per cent in April and highest in March at 19.6 per cent. The return for September is 422.22 ÷ 378.23 − 1, or 11.63 per cent, while April has no return (NaN) because the table has no earlier month. For the year, revenue is ₹1,541.1 crore, expenses ₹1,295.2 crore and profit ₹245.9 crore, a margin of about 16 per cent. Raw materials take 52.0 per cent and employee benefits 18.0 per cent of all expenses. All these values agree with the text of the case study.</p></section>
+
+<section id="how"><h2>How it works</h2><p>An expression such as <code>monthly["Profit"] / monthly["Revenue"] * 100</code> works on all twelve rows at once, so no loop is needed.</p><p><code>pct_change()</code> divides each value by the one before it and subtracts 1. The first row has no earlier value, so its result is NaN.</p><p>Revenue − Expenses is rounded to one decimal place before the comparison, because decimal values such as 118.4 − 101.2 are stored as 17.200000000000003 in binary. <code>all()</code> is True only if every month matches.</p><p><code>sum()</code> on three columns gives a Series of three totals, which is unpacked into <code>rev</code>, <code>exp</code> and <code>prof</code>.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with pandas and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_3_1.py" data-slug="c31" data-files="[{&quot;name&quot;: &quot;abc_monthly.csv&quot;, &quot;src&quot;: &quot;code/c31__abc_monthly.csv&quot;}, {&quot;name&quot;: &quot;abc_expenses.csv&quot;, &quot;src&quot;: &quot;code/c31__abc_expenses.csv&quot;}]">
+<div class="bar"><span>program_3_1.py · files: abc_monthly.csv, abc_expenses.csv</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22">import pandas as pd
+
+monthly = pd.read_csv(&quot;abc_monthly.csv&quot;)
+expenses = pd.read_csv(&quot;abc_expenses.csv&quot;)
+
+# Profit should equal revenue minus expenses in every month
+check = (monthly[&quot;Revenue&quot;] - monthly[&quot;Expenses&quot;]).round(1)
+print(&quot;Profit = Revenue - Expenses in every month:&quot;, (check == monthly[&quot;Profit&quot;]).all())
+
+monthly[&quot;Margin&quot;] = (monthly[&quot;Profit&quot;] / monthly[&quot;Revenue&quot;] * 100).round(1)
+monthly[&quot;Return_Pct&quot;] = (monthly[&quot;Close&quot;].pct_change() * 100).round(2)
+print(monthly[[&quot;Month&quot;, &quot;Close&quot;, &quot;Profit&quot;, &quot;Margin&quot;, &quot;Return_Pct&quot;]].to_string(index=False))
+
+best = monthly.loc[monthly[&quot;Margin&quot;].idxmax()]
+print(&quot;\nHighest margin:&quot;, best[&quot;Month&quot;], &quot;with&quot;, best[&quot;Margin&quot;], &quot;%&quot;)
+
+rev, exp, prof = monthly[[&quot;Revenue&quot;, &quot;Expenses&quot;, &quot;Profit&quot;]].sum().round(1)
+print(&quot;Year totals (₹ crore): revenue&quot;, rev, &quot;| expenses&quot;, exp, &quot;| profit&quot;, prof)
+print(&quot;Margin for the year:&quot;, round(prof / rev * 100, 1), &quot;%&quot;)
+
+expenses[&quot;Share_Pct&quot;] = (expenses[&quot;Amount&quot;] / expenses[&quot;Amount&quot;].sum() * 100).round(1)
+print(&quot;\nExpense heads (₹ crore and share of total):&quot;)
+print(expenses.to_string(index=False))
+print(&quot;Total of the expense heads:&quot;, round(expenses[&quot;Amount&quot;].sum(), 1))
+</textarea>
+<textarea class="orig" hidden>import pandas as pd
+
+monthly = pd.read_csv(&quot;abc_monthly.csv&quot;)
+expenses = pd.read_csv(&quot;abc_expenses.csv&quot;)
+
+# Profit should equal revenue minus expenses in every month
+check = (monthly[&quot;Revenue&quot;] - monthly[&quot;Expenses&quot;]).round(1)
+print(&quot;Profit = Revenue - Expenses in every month:&quot;, (check == monthly[&quot;Profit&quot;]).all())
+
+monthly[&quot;Margin&quot;] = (monthly[&quot;Profit&quot;] / monthly[&quot;Revenue&quot;] * 100).round(1)
+monthly[&quot;Return_Pct&quot;] = (monthly[&quot;Close&quot;].pct_change() * 100).round(2)
+print(monthly[[&quot;Month&quot;, &quot;Close&quot;, &quot;Profit&quot;, &quot;Margin&quot;, &quot;Return_Pct&quot;]].to_string(index=False))
+
+best = monthly.loc[monthly[&quot;Margin&quot;].idxmax()]
+print(&quot;\nHighest margin:&quot;, best[&quot;Month&quot;], &quot;with&quot;, best[&quot;Margin&quot;], &quot;%&quot;)
+
+rev, exp, prof = monthly[[&quot;Revenue&quot;, &quot;Expenses&quot;, &quot;Profit&quot;]].sum().round(1)
+print(&quot;Year totals (₹ crore): revenue&quot;, rev, &quot;| expenses&quot;, exp, &quot;| profit&quot;, prof)
+print(&quot;Margin for the year:&quot;, round(prof / rev * 100, 1), &quot;%&quot;)
+
+expenses[&quot;Share_Pct&quot;] = (expenses[&quot;Amount&quot;] / expenses[&quot;Amount&quot;].sum() * 100).round(1)
+print(&quot;\nExpense heads (₹ crore and share of total):&quot;)
+print(expenses.to_string(index=False))
+print(&quot;Total of the expense heads:&quot;, round(expenses[&quot;Amount&quot;].sum(), 1))
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and pandas (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/c31__program_3_1.py" download="program_3_1.py"><code>program_3_1.py</code></a>, <a href="code/c31__abc_monthly.csv" download="abc_monthly.csv"><code>abc_monthly.csv</code></a>, <a href="code/c31__abc_expenses.csv" download="abc_expenses.csv"><code>abc_expenses.csv</code></a> into one folder.</li>
+<li>Open a terminal in that folder and type <code>python program_3_1.py</code> (on macOS or Linux, <code>python3 program_3_1.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Comparing decimal values without rounding</td><td>17.200000000000003 == 17.2 is False, so the check fails for no real reason.</td></tr><tr><td>Expecting a return for April</td><td>pct_change() needs an earlier value; the first month is always NaN.</td></tr><tr><td>Adding the percentage shares to check the total</td><td>Rounded shares may add up to 99.9 or 100.1; check the amounts instead.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is the profit margin?</summary><p>Profit as a percentage of revenue.</p></details><details><summary>How is the monthly return calculated?</summary><p>(This month&#x27;s closing price ÷ last month&#x27;s closing price − 1) × 100.</p></details><details><summary>Why is the April return NaN?</summary><p>There is no March value in the table to compare with.</p></details><details><summary>What does all() return?</summary><p>True if every value in the Series is True, otherwise False.</p></details></section>
+
+<nav class="prevnext"><a href="c22.html" class="pn">← Answering the Four Business Questions</a><a href="c32.html" class="pn nx">Share Price with a 20-Day Moving Average →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

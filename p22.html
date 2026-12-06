@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 22: Cleaning a Dirty Dataset | Data Science Using Python</title>
+<meta name="description" content="To clean a customer dataset by removing rows with empty cells, fixing dates in the wrong format, correcting wrong values and removing duplicate rows.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 22 of 27</p>
+<h1>Cleaning a Dirty Dataset</h1>
+<div class="task"><b>Syllabus</b>Consider any Dirty Dataset for Data Cleaning [Source: Kaggle Dataset Repository] And perform the following. a) Remove Rows that contain empty cells. b) Clean Wrong Format. c) Clean Wrong Data. d) Remove Duplicates.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To clean a customer dataset by removing rows with empty cells, fixing dates in the wrong format, correcting wrong values and removing duplicate rows.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>isnull(), duplicated()</li><li>dropna()</li><li>pd.to_datetime(format="mixed")</li><li>Boolean conditions with loc[] and abs()</li><li>drop_duplicates()</li><li>to_csv()</li></ul></div>
+<div><h3>Test data</h3><p>customers_dirty.csv: 12 customer records prepared in the layout of a Kaggle customer dataset. It has two empty cells (C03's age and C06's spend), two dates in other formats (2026/01/26 and Feb 16 2026), an impossible age of 290, a negative spend and a repeated row for C08.</p></div></div>
+<h3>Logic</h3><ol><li>Read the file and count the empty cells and duplicate rows.</li><li>a) Drop the rows that contain an empty cell.</li><li>b) Convert every JoinDate to a real date.</li><li>c) Show the wrong values, change age 290 to 29 and make the negative spend positive.</li><li>d) Drop the duplicate row, print the cleaned table and save it.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p22-f0" aria-selected="true">program_22.py</button><button role="tab" class="tab" data-pane="p22-f1" aria-selected="false">customers_dirty.csv</button></div><div class="pane" id="p22-f0">
+<div class="bar"><span>program_22.py · 33 lines</span><span><button class="btn copy" data-for="p22-raw0">Copy</button><a class="btn" href="code/p22__program_22.py" download="program_22.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Cleaning a dirty dataset</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"customers_dirty.csv"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original data:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">" Empty cells:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+      <span class="s2">" Duplicate rows:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="c1"># a) Remove rows that contain empty cells</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">a) After dropna():"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"rows"</span><span class="p">)</span>
+
+<span class="c1"># b) Clean wrong format: bring every date to one format</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"JoinDate"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"JoinDate"</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"mixed"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"b) JoinDate converted to dates:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_datetime64_any_dtype</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"JoinDate"</span><span class="p">]))</span>
+
+<span class="c1"># c) Clean wrong data</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"c) Wrong values found:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Spend"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">),</span> <span class="p">[</span><span class="s2">"CustomerID"</span><span class="p">,</span> <span class="s2">"Age"</span><span class="p">,</span> <span class="s2">"Spend"</span><span class="p">]])</span>
+<span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"Age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"Age"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Age"</span><span class="p">]</span> <span class="o">//</span> <span class="mi">10</span>     <span class="c1"># 290 was typed for 29</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"Spend"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Spend"</span><span class="p">]</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span>                       <span class="c1"># minus sign typed by mistake</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"Age"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"Age"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="c1"># d) Remove duplicates</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"d) Duplicate rows before:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Cleaned data:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">" Empty cells:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+      <span class="s2">" Duplicate rows:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">duplicated</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"customers_clean.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre><textarea id="p22-raw0" class="raw" hidden># Cleaning a dirty dataset
+import pandas as pd
+
+df = pd.read_csv(&quot;customers_dirty.csv&quot;)
+print(&quot;Original data:&quot;)
+print(df)
+print(&quot;Shape:&quot;, df.shape, &quot; Empty cells:&quot;, df.isnull().sum().sum(),
+      &quot; Duplicate rows:&quot;, df.duplicated().sum())
+
+# a) Remove rows that contain empty cells
+df = df.dropna()
+print(&quot;\na) After dropna():&quot;, df.shape[0], &quot;rows&quot;)
+
+# b) Clean wrong format: bring every date to one format
+df[&quot;JoinDate&quot;] = pd.to_datetime(df[&quot;JoinDate&quot;], format=&quot;mixed&quot;)
+print(&quot;b) JoinDate converted to dates:&quot;, pd.api.types.is_datetime64_any_dtype(df[&quot;JoinDate&quot;]))
+
+# c) Clean wrong data
+print(&quot;c) Wrong values found:&quot;)
+print(df.loc[(df[&quot;Age&quot;] &gt; 100) | (df[&quot;Spend&quot;] &lt; 0), [&quot;CustomerID&quot;, &quot;Age&quot;, &quot;Spend&quot;]])
+df.loc[df[&quot;Age&quot;] &gt; 100, &quot;Age&quot;] = df[&quot;Age&quot;] // 10     # 290 was typed for 29
+df[&quot;Spend&quot;] = df[&quot;Spend&quot;].abs()                       # minus sign typed by mistake
+df[&quot;Age&quot;] = df[&quot;Age&quot;].astype(int)
+
+# d) Remove duplicates
+print(&quot;d) Duplicate rows before:&quot;, df.duplicated().sum())
+df = df.drop_duplicates(ignore_index=True)
+
+print(&quot;\nCleaned data:&quot;)
+print(df)
+print(&quot;Shape:&quot;, df.shape, &quot; Empty cells:&quot;, df.isnull().sum().sum(),
+      &quot; Duplicate rows:&quot;, df.duplicated().sum())
+df.to_csv(&quot;customers_clean.csv&quot;, index=False)
+</textarea></div><div class="pane" id="p22-f1" hidden>
+<div class="bar"><span>customers_dirty.csv · 13 lines</span><span><button class="btn copy" data-for="p22-raw1">Copy</button><a class="btn" href="code/p22__customers_dirty.csv" download="customers_dirty.csv">Download</a></span></div>
+<pre class="code"><code>CustomerID,Name,City,Age,JoinDate,Spend
+C01,Anil,Hyderabad,34,2026-01-05,4500
+C02,Bhavna,Vijayawada,28,2026-01-12,3200
+C03,Chetan,Guntur,,2026-01-19,2800
+C04,Deepa,Hyderabad,41,2026/01/26,5100
+C05,Farhan,Warangal,290,2026-02-02,3900
+C06,Gita,Tirupati,37,2026-02-09,
+C07,Harish,Nellore,45,Feb 16 2026,6200
+C08,Isha,Hyderabad,23,2026-02-23,2100
+C08,Isha,Hyderabad,23,2026-02-23,2100
+C09,Jaya,Guntur,52,2026-03-02,7400
+C10,Kiran,Vijayawada,31,2026-03-09,-3500
+C11,Lata,Warangal,39,2026-03-16,4800
+</code></pre><textarea id="p22-raw1" class="raw" hidden>CustomerID,Name,City,Age,JoinDate,Spend
+C01,Anil,Hyderabad,34,2026-01-05,4500
+C02,Bhavna,Vijayawada,28,2026-01-12,3200
+C03,Chetan,Guntur,,2026-01-19,2800
+C04,Deepa,Hyderabad,41,2026/01/26,5100
+C05,Farhan,Warangal,290,2026-02-02,3900
+C06,Gita,Tirupati,37,2026-02-09,
+C07,Harish,Nellore,45,Feb 16 2026,6200
+C08,Isha,Hyderabad,23,2026-02-23,2100
+C08,Isha,Hyderabad,23,2026-02-23,2100
+C09,Jaya,Guntur,52,2026-03-02,7400
+C10,Kiran,Vijayawada,31,2026-03-09,-3500
+C11,Lata,Warangal,39,2026-03-16,4800
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p22_1.png" alt="Console output of program_22.py" width="548" height="784" loading="lazy"><figcaption>Console output of program_22.py</figcaption></figure><h3>Interpretation</h3><p>The data starts with 12 rows, 2 empty cells and 1 duplicate row. dropna() removes C03 and C06, leaving 10 rows. All dates are converted to one format. The age of 290 becomes 29 and the spend of −3,500 becomes 3,500. Removing the repeated C08 leaves 9 clean rows with no empty cells and no duplicates.</p></section>
+
+<section id="how"><h2>How it works</h2><p>dropna() removes every row that has at least one empty cell. When rows are scarce, fillna() with a mean or median is the alternative.</p><p>format="mixed" lets pd.to_datetime() read each date in its own format, so 2026/01/26 and Feb 16 2026 both become dates.</p><p>df.loc[df['Age'] > 100, 'Age'] selects only the wrong ages and replaces them. Here 290 is taken as a typing error for 29; if the right value cannot be known, the row can be dropped instead.</p><p>Age was read as a float because of the empty cell; after dropna() it is changed back to int.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with pandas and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_22.py" data-slug="p22" data-files="[{&quot;name&quot;: &quot;customers_dirty.csv&quot;, &quot;src&quot;: &quot;code/p22__customers_dirty.csv&quot;}]">
+<div class="bar"><span>program_22.py · files: customers_dirty.csv</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Cleaning a dirty dataset
+import pandas as pd
+
+df = pd.read_csv(&quot;customers_dirty.csv&quot;)
+print(&quot;Original data:&quot;)
+print(df)
+print(&quot;Shape:&quot;, df.shape, &quot; Empty cells:&quot;, df.isnull().sum().sum(),
+      &quot; Duplicate rows:&quot;, df.duplicated().sum())
+
+# a) Remove rows that contain empty cells
+df = df.dropna()
+print(&quot;\na) After dropna():&quot;, df.shape[0], &quot;rows&quot;)
+
+# b) Clean wrong format: bring every date to one format
+df[&quot;JoinDate&quot;] = pd.to_datetime(df[&quot;JoinDate&quot;], format=&quot;mixed&quot;)
+print(&quot;b) JoinDate converted to dates:&quot;, pd.api.types.is_datetime64_any_dtype(df[&quot;JoinDate&quot;]))
+
+# c) Clean wrong data
+print(&quot;c) Wrong values found:&quot;)
+print(df.loc[(df[&quot;Age&quot;] &gt; 100) | (df[&quot;Spend&quot;] &lt; 0), [&quot;CustomerID&quot;, &quot;Age&quot;, &quot;Spend&quot;]])
+df.loc[df[&quot;Age&quot;] &gt; 100, &quot;Age&quot;] = df[&quot;Age&quot;] // 10     # 290 was typed for 29
+df[&quot;Spend&quot;] = df[&quot;Spend&quot;].abs()                       # minus sign typed by mistake
+df[&quot;Age&quot;] = df[&quot;Age&quot;].astype(int)
+
+# d) Remove duplicates
+print(&quot;d) Duplicate rows before:&quot;, df.duplicated().sum())
+df = df.drop_duplicates(ignore_index=True)
+
+print(&quot;\nCleaned data:&quot;)
+print(df)
+print(&quot;Shape:&quot;, df.shape, &quot; Empty cells:&quot;, df.isnull().sum().sum(),
+      &quot; Duplicate rows:&quot;, df.duplicated().sum())
+df.to_csv(&quot;customers_clean.csv&quot;, index=False)
+</textarea>
+<textarea class="orig" hidden># Cleaning a dirty dataset
+import pandas as pd
+
+df = pd.read_csv(&quot;customers_dirty.csv&quot;)
+print(&quot;Original data:&quot;)
+print(df)
+print(&quot;Shape:&quot;, df.shape, &quot; Empty cells:&quot;, df.isnull().sum().sum(),
+      &quot; Duplicate rows:&quot;, df.duplicated().sum())
+
+# a) Remove rows that contain empty cells
+df = df.dropna()
+print(&quot;\na) After dropna():&quot;, df.shape[0], &quot;rows&quot;)
+
+# b) Clean wrong format: bring every date to one format
+df[&quot;JoinDate&quot;] = pd.to_datetime(df[&quot;JoinDate&quot;], format=&quot;mixed&quot;)
+print(&quot;b) JoinDate converted to dates:&quot;, pd.api.types.is_datetime64_any_dtype(df[&quot;JoinDate&quot;]))
+
+# c) Clean wrong data
+print(&quot;c) Wrong values found:&quot;)
+print(df.loc[(df[&quot;Age&quot;] &gt; 100) | (df[&quot;Spend&quot;] &lt; 0), [&quot;CustomerID&quot;, &quot;Age&quot;, &quot;Spend&quot;]])
+df.loc[df[&quot;Age&quot;] &gt; 100, &quot;Age&quot;] = df[&quot;Age&quot;] // 10     # 290 was typed for 29
+df[&quot;Spend&quot;] = df[&quot;Spend&quot;].abs()                       # minus sign typed by mistake
+df[&quot;Age&quot;] = df[&quot;Age&quot;].astype(int)
+
+# d) Remove duplicates
+print(&quot;d) Duplicate rows before:&quot;, df.duplicated().sum())
+df = df.drop_duplicates(ignore_index=True)
+
+print(&quot;\nCleaned data:&quot;)
+print(df)
+print(&quot;Shape:&quot;, df.shape, &quot; Empty cells:&quot;, df.isnull().sum().sum(),
+      &quot; Duplicate rows:&quot;, df.duplicated().sum())
+df.to_csv(&quot;customers_clean.csv&quot;, index=False)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and pandas (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p22__program_22.py" download="program_22.py"><code>program_22.py</code></a>, <a href="code/p22__customers_dirty.csv" download="customers_dirty.csv"><code>customers_dirty.csv</code></a> into one folder.</li>
+<li>Open a terminal in that folder and type <code>python program_22.py</code> (on macOS or Linux, <code>python3 program_22.py</code>).</li>
+<li>The program also writes <code>customers_clean.csv</code> into the same folder.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Calling df.dropna() without assigning</td><td>The original DataFrame keeps the empty rows.</td></tr><tr><td>Removing duplicates before fixing formats</td><td>Two copies of a row written in different formats are not seen as duplicates.</td></tr><tr><td>Dropping every row with any odd value</td><td>Too much data is lost; correct values that can be corrected.</td></tr><tr><td>pd.to_datetime() without format=&quot;mixed&quot;</td><td>Recent pandas versions raise an error when the formats differ.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What does dropna() do?</summary><p>Removes rows (or columns) that contain empty cells.</p></details><details><summary>What is &#x27;wrong format&#x27; data?</summary><p>Values that mean the same thing but are written differently, such as dates in different styles.</p></details><details><summary>What is &#x27;wrong data&#x27;?</summary><p>Values that are impossible or clearly mistaken, such as an age of 290.</p></details><details><summary>How do you find duplicate rows?</summary><p>df.duplicated(), which is True for each repeated row.</p></details></section>
+
+<nav class="prevnext"><a href="p21.html" class="pn">← Reading Data from Varied Sources into a DataFrame</a><a href="p23.html" class="pn nx">Bar Chart of Revenue by Product Category →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

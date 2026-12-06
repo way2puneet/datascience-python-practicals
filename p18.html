@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 18: The random Module | Data Science Using Python</title>
+<meta name="description" content="To generate random numbers, choices, samples and shuffles with the random module, and to make the results repeatable with seed().">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 18 of 27</p>
+<h1>The random Module</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to illustrate a random module.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To generate random numbers, choices, samples and shuffles with the random module, and to make the results repeatable with seed().</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>random.seed()</li><li>random(), uniform(), randint(), randrange()</li><li>choice(), sample(), shuffle()</li></ul></div>
+<div><h3>Test data</h3><p>seed(10), a list of colours, five cards, and 600 simulated dice rolls.</p></div></div>
+<h3>Logic</h3><ol><li>Fix the seed so that every run gives the same results.</li><li>Call each function once and print the result.</li><li>Shuffle a list of cards.</li><li>Roll a die 600 times and count each face.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p18-f0" aria-selected="true">program_18.py</button></div><div class="pane" id="p18-f0">
+<div class="bar"><span>program_18.py · 22 lines</span><span><button class="btn copy" data-for="p18-raw0">Copy</button><a class="btn" href="code/p18__program_18.py" download="program_18.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># The random module</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>        <span class="c1"># fixes the sequence, so every run gives the same output</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"random()             :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"uniform(1, 10)       :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"randint(1, 6)        :"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"randrange(0, 100, 5) :"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="n">colours</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"red"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">,</span> <span class="s2">"blue"</span><span class="p">,</span> <span class="s2">"yellow"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"choice(colours)      :"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">colours</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sample(range(1, 50), 6):"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="n">cards</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"K"</span><span class="p">,</span> <span class="s2">"Q"</span><span class="p">,</span> <span class="s2">"J"</span><span class="p">,</span> <span class="s2">"10"</span><span class="p">]</span>
+<span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">cards</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shuffle(cards)       :"</span><span class="p">,</span> <span class="n">cards</span><span class="p">)</span>
+
+<span class="n">rolls</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">600</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Counts of each face in 600 dice rolls:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">face</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">rolls</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">face</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre><textarea id="p18-raw0" class="raw" hidden># The random module
+import random
+
+random.seed(10)        # fixes the sequence, so every run gives the same output
+
+print(&quot;random()             :&quot;, round(random.random(), 4))
+print(&quot;uniform(1, 10)       :&quot;, round(random.uniform(1, 10), 4))
+print(&quot;randint(1, 6)        :&quot;, random.randint(1, 6))
+print(&quot;randrange(0, 100, 5) :&quot;, random.randrange(0, 100, 5))
+
+colours = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;yellow&quot;]
+print(&quot;choice(colours)      :&quot;, random.choice(colours))
+print(&quot;sample(range(1, 50), 6):&quot;, random.sample(range(1, 50), 6))
+
+cards = [&quot;A&quot;, &quot;K&quot;, &quot;Q&quot;, &quot;J&quot;, &quot;10&quot;]
+random.shuffle(cards)
+print(&quot;shuffle(cards)       :&quot;, cards)
+
+rolls = [random.randint(1, 6) for _ in range(600)]
+print(&quot;\nCounts of each face in 600 dice rolls:&quot;)
+for face in range(1, 7):
+    print(f&quot;  {face}: {rolls.count(face)}&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p18_1.png" alt="Console output of program_18.py" width="447" height="357" loading="lazy"><figcaption>Console output of program_18.py</figcaption></figure><h3>Interpretation</h3><p>Because the seed is fixed at 10, the output is the same on every run and on every computer. randint(1, 6) includes both 1 and 6, while randrange(0, 100, 5) gives a multiple of 5 below 100. In 600 rolls each face is expected about 100 times; the counts (89 to 118) vary around that, as real dice do.</p></section>
+
+<section id="how"><h2>How it works</h2><p>Python's random numbers come from a fixed formula started by a seed. The same seed always gives the same sequence, which is useful for testing and teaching.</p><p>sample() picks different items without repetition; choice() picks one item.</p><p>shuffle() changes the list in place and returns None.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_18.py" data-slug="p18" data-files="[]">
+<div class="bar"><span>program_18.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># The random module
+import random
+
+random.seed(10)        # fixes the sequence, so every run gives the same output
+
+print(&quot;random()             :&quot;, round(random.random(), 4))
+print(&quot;uniform(1, 10)       :&quot;, round(random.uniform(1, 10), 4))
+print(&quot;randint(1, 6)        :&quot;, random.randint(1, 6))
+print(&quot;randrange(0, 100, 5) :&quot;, random.randrange(0, 100, 5))
+
+colours = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;yellow&quot;]
+print(&quot;choice(colours)      :&quot;, random.choice(colours))
+print(&quot;sample(range(1, 50), 6):&quot;, random.sample(range(1, 50), 6))
+
+cards = [&quot;A&quot;, &quot;K&quot;, &quot;Q&quot;, &quot;J&quot;, &quot;10&quot;]
+random.shuffle(cards)
+print(&quot;shuffle(cards)       :&quot;, cards)
+
+rolls = [random.randint(1, 6) for _ in range(600)]
+print(&quot;\nCounts of each face in 600 dice rolls:&quot;)
+for face in range(1, 7):
+    print(f&quot;  {face}: {rolls.count(face)}&quot;)
+</textarea>
+<textarea class="orig" hidden># The random module
+import random
+
+random.seed(10)        # fixes the sequence, so every run gives the same output
+
+print(&quot;random()             :&quot;, round(random.random(), 4))
+print(&quot;uniform(1, 10)       :&quot;, round(random.uniform(1, 10), 4))
+print(&quot;randint(1, 6)        :&quot;, random.randint(1, 6))
+print(&quot;randrange(0, 100, 5) :&quot;, random.randrange(0, 100, 5))
+
+colours = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;, &quot;yellow&quot;]
+print(&quot;choice(colours)      :&quot;, random.choice(colours))
+print(&quot;sample(range(1, 50), 6):&quot;, random.sample(range(1, 50), 6))
+
+cards = [&quot;A&quot;, &quot;K&quot;, &quot;Q&quot;, &quot;J&quot;, &quot;10&quot;]
+random.shuffle(cards)
+print(&quot;shuffle(cards)       :&quot;, cards)
+
+rolls = [random.randint(1, 6) for _ in range(600)]
+print(&quot;\nCounts of each face in 600 dice rolls:&quot;)
+for face in range(1, 7):
+    print(f&quot;  {face}: {rolls.count(face)}&quot;)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p18__program_18.py" download="program_18.py"><code>program_18.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_18.py</code> (on macOS or Linux, <code>python3 program_18.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Expecting randint(1, 6) never to give 6</td><td>randint() includes both ends; randrange(1, 6) excludes 6.</td></tr><tr><td>Writing cards = random.shuffle(cards)</td><td>shuffle() returns None, so cards becomes None.</td></tr><tr><td>Using the random module for passwords</td><td>Use the secrets module for anything security-related.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>Why is seed() used?</summary><p>To make the sequence of random numbers repeatable.</p></details><details><summary>What is the difference between choice() and sample()?</summary><p>choice() picks one item; sample() picks several different items.</p></details><details><summary>What range does random() return?</summary><p>A float from 0.0 up to, but not including, 1.0.</p></details></section>
+
+<nav class="prevnext"><a href="p17.html" class="pn">← The math Module</a><a href="p19.html" class="pn nx">NumPy Array Attributes →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

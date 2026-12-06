@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 25: Histogram of Customer Ages | Data Science Using Python</title>
+<meta name="description" content="To draw a histogram of the ages of 80 customers in 5-year bands, with a line at the mean.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 25 of 27</p>
+<h1>Histogram of Customer Ages</h1>
+<div class="task"><b>Syllabus</b>By using matplotlib generate Histogram for customer age distribution.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To draw a histogram of the ages of 80 customers in 5-year bands, with a line at the mean.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>plt.hist() with custom bins</li><li>pd.cut() and value_counts()</li><li>mean() and median()</li><li>plt.axvline()</li></ul></div>
+<div><h3>Test data</h3><p>customer_ages.csv: the ages of 80 customers of a store, from 18 to 69 years (illustrative data).</p></div></div>
+<h3>Logic</h3><ol><li>Read the ages and print the youngest, oldest, mean and median.</li><li>Count the customers in each 5-year band.</li><li>Draw the histogram with the same bands and a dashed line at the mean.</li><li>Save and show the chart.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p25-f0" aria-selected="true">program_25.py</button><button role="tab" class="tab" data-pane="p25-f1" aria-selected="false">customer_ages.csv</button></div><div class="pane" id="p25-f0">
+<div class="bar"><span>program_25.py · 26 lines</span><span><button class="btn copy" data-for="p25-raw0">Copy</button><a class="btn" href="code/p25__program_25.py" download="program_25.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Histogram of customer ages (matplotlib)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">ages</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"customer_ages.csv"</span><span class="p">)[</span><span class="s2">"Age"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Customers:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ages</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Youngest:"</span><span class="p">,</span> <span class="n">ages</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">" Oldest:"</span><span class="p">,</span> <span class="n">ages</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean age:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ages</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">" Median age:"</span><span class="p">,</span> <span class="n">ages</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+
+<span class="n">bins</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>            <span class="c1"># 15-20, 20-25, ..., 65-70</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">ages</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Customers in each age band:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">ages</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="n">bins</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">ages</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Mean = </span><span class="si">{</span><span class="n">ages</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> years"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Age Distribution of Customers"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Age (years)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of Customers"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">bins</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"hist_ages.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><textarea id="p25-raw0" class="raw" hidden># Histogram of customer ages (matplotlib)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+ages = pd.read_csv(&quot;customer_ages.csv&quot;)[&quot;Age&quot;]
+print(&quot;Customers:&quot;, len(ages))
+print(&quot;Youngest:&quot;, ages.min(), &quot; Oldest:&quot;, ages.max())
+print(&quot;Mean age:&quot;, round(ages.mean(), 1), &quot; Median age:&quot;, ages.median())
+
+bins = list(range(15, 75, 5))            # 15-20, 20-25, ..., 65-70
+groups = pd.cut(ages, bins=bins, right=False)
+print(&quot;\nCustomers in each age band:&quot;)
+print(groups.value_counts().sort_index().to_string())
+
+plt.figure(figsize=(8, 4.5))
+plt.hist(ages, bins=bins, color=&quot;steelblue&quot;, edgecolor=&quot;black&quot;)
+plt.axvline(ages.mean(), color=&quot;red&quot;, linestyle=&quot;--&quot;,
+            label=f&quot;Mean = {ages.mean():.1f} years&quot;)
+plt.title(&quot;Age Distribution of Customers&quot;)
+plt.xlabel(&quot;Age (years)&quot;)
+plt.ylabel(&quot;Number of Customers&quot;)
+plt.xticks(bins)
+plt.legend()
+plt.tight_layout()
+plt.savefig(&quot;hist_ages.png&quot;, dpi=150)
+plt.show()
+</textarea></div><div class="pane" id="p25-f1" hidden>
+<div class="bar"><span>customer_ages.csv · 81 lines</span><span><button class="btn copy" data-for="p25-raw1">Copy</button><a class="btn" href="code/p25__customer_ages.csv" download="customer_ages.csv">Download</a></span></div>
+<pre class="code tall"><code>CustomerID,Age
+C001,31
+C002,33
+C003,23
+C004,54
+C005,46
+C006,47
+C007,20
+C008,60
+C009,25
+C010,38
+C011,50
+C012,26
+C013,37
+C014,35
+C015,34
+C016,18
+C017,26
+C018,21
+C019,34
+C020,53
+C021,34
+C022,46
+C023,47
+C024,56
+C025,51
+C026,53
+C027,50
+C028,25
+C029,42
+C030,41
+C031,39
+C032,58
+C033,56
+C034,47
+C035,38
+C036,26
+C037,59
+C038,30
+C039,65
+C040,36
+C041,35
+C042,27
+C043,34
+C044,31
+C045,27
+C046,26
+C047,30
+C048,45
+C049,48
+C050,52
+C051,24
+C052,69
+C053,35
+C054,26
+C055,36
+C056,59
+C057,34
+C058,30
+C059,30
+C060,37
+C061,43
+C062,45
+C063,50
+C064,26
+C065,64
+C066,56
+C067,28
+C068,35
+C069,23
+C070,21
+C071,53
+C072,28
+C073,30
+C074,29
+C075,63
+C076,31
+C077,28
+C078,25
+C079,34
+C080,37
+</code></pre><textarea id="p25-raw1" class="raw" hidden>CustomerID,Age
+C001,31
+C002,33
+C003,23
+C004,54
+C005,46
+C006,47
+C007,20
+C008,60
+C009,25
+C010,38
+C011,50
+C012,26
+C013,37
+C014,35
+C015,34
+C016,18
+C017,26
+C018,21
+C019,34
+C020,53
+C021,34
+C022,46
+C023,47
+C024,56
+C025,51
+C026,53
+C027,50
+C028,25
+C029,42
+C030,41
+C031,39
+C032,58
+C033,56
+C034,47
+C035,38
+C036,26
+C037,59
+C038,30
+C039,65
+C040,36
+C041,35
+C042,27
+C043,34
+C044,31
+C045,27
+C046,26
+C047,30
+C048,45
+C049,48
+C050,52
+C051,24
+C052,69
+C053,35
+C054,26
+C055,36
+C056,59
+C057,34
+C058,30
+C059,30
+C060,37
+C061,43
+C062,45
+C063,50
+C064,26
+C065,64
+C066,56
+C067,28
+C068,35
+C069,23
+C070,21
+C071,53
+C072,28
+C073,30
+C074,29
+C075,63
+C076,31
+C077,28
+C078,25
+C079,34
+C080,37
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p25_1.png" alt="Console output of program_25.py" width="304" height="398" loading="lazy"><figcaption>Console output of program_25.py</figcaption></figure><figure class="shot"><img src="img/p25_2.png" alt="Chart drawn by program_25.py (also saved as hist_ages.png)" width="576" height="312" loading="lazy"><figcaption>Chart drawn by program_25.py (also saved as hist_ages.png)</figcaption></figure><h3>Interpretation</h3><p>Most customers are between 25 and 40 years old (42 of 80), and a second, smaller group is between 45 and 60. The mean age (38.7) is above the median (35), because the older customers pull the mean up. The histogram shows the shape of the distribution, which the mean alone hides.</p></section>
+
+<section id="how"><h2>How it works</h2><p>bins = range(15, 75, 5) gives the edges 15, 20, …, 70, so each bar covers five years.</p><p>pd.cut(..., right=False) uses the same bands as plt.hist(): each includes its left edge, so [25, 30) means 25 to 29.</p><p>axvline() draws a vertical line across the chart at the mean.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with pandas and Matplotlib and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_25.py" data-slug="p25" data-files="[{&quot;name&quot;: &quot;customer_ages.csv&quot;, &quot;src&quot;: &quot;code/p25__customer_ages.csv&quot;}]">
+<div class="bar"><span>program_25.py · files: customer_ages.csv</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Histogram of customer ages (matplotlib)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+ages = pd.read_csv(&quot;customer_ages.csv&quot;)[&quot;Age&quot;]
+print(&quot;Customers:&quot;, len(ages))
+print(&quot;Youngest:&quot;, ages.min(), &quot; Oldest:&quot;, ages.max())
+print(&quot;Mean age:&quot;, round(ages.mean(), 1), &quot; Median age:&quot;, ages.median())
+
+bins = list(range(15, 75, 5))            # 15-20, 20-25, ..., 65-70
+groups = pd.cut(ages, bins=bins, right=False)
+print(&quot;\nCustomers in each age band:&quot;)
+print(groups.value_counts().sort_index().to_string())
+
+plt.figure(figsize=(8, 4.5))
+plt.hist(ages, bins=bins, color=&quot;steelblue&quot;, edgecolor=&quot;black&quot;)
+plt.axvline(ages.mean(), color=&quot;red&quot;, linestyle=&quot;--&quot;,
+            label=f&quot;Mean = {ages.mean():.1f} years&quot;)
+plt.title(&quot;Age Distribution of Customers&quot;)
+plt.xlabel(&quot;Age (years)&quot;)
+plt.ylabel(&quot;Number of Customers&quot;)
+plt.xticks(bins)
+plt.legend()
+plt.tight_layout()
+plt.savefig(&quot;hist_ages.png&quot;, dpi=150)
+plt.show()
+</textarea>
+<textarea class="orig" hidden># Histogram of customer ages (matplotlib)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+ages = pd.read_csv(&quot;customer_ages.csv&quot;)[&quot;Age&quot;]
+print(&quot;Customers:&quot;, len(ages))
+print(&quot;Youngest:&quot;, ages.min(), &quot; Oldest:&quot;, ages.max())
+print(&quot;Mean age:&quot;, round(ages.mean(), 1), &quot; Median age:&quot;, ages.median())
+
+bins = list(range(15, 75, 5))            # 15-20, 20-25, ..., 65-70
+groups = pd.cut(ages, bins=bins, right=False)
+print(&quot;\nCustomers in each age band:&quot;)
+print(groups.value_counts().sort_index().to_string())
+
+plt.figure(figsize=(8, 4.5))
+plt.hist(ages, bins=bins, color=&quot;steelblue&quot;, edgecolor=&quot;black&quot;)
+plt.axvline(ages.mean(), color=&quot;red&quot;, linestyle=&quot;--&quot;,
+            label=f&quot;Mean = {ages.mean():.1f} years&quot;)
+plt.title(&quot;Age Distribution of Customers&quot;)
+plt.xlabel(&quot;Age (years)&quot;)
+plt.ylabel(&quot;Number of Customers&quot;)
+plt.xticks(bins)
+plt.legend()
+plt.tight_layout()
+plt.savefig(&quot;hist_ages.png&quot;, dpi=150)
+plt.show()
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and pandas and Matplotlib (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p25__program_25.py" download="program_25.py"><code>program_25.py</code></a>, <a href="code/p25__customer_ages.csv" download="customer_ages.csv"><code>customer_ages.csv</code></a> into one folder.</li>
+<li>Open a terminal in that folder and type <code>python program_25.py</code> (on macOS or Linux, <code>python3 program_25.py</code>).</li>
+<li>The program also writes <code>hist_ages.png</code> into the same folder.</li><li>A chart window opens. Close it to end the program. In Jupyter, the chart appears below the cell.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Using a bar chart for raw ages</td><td>A bar chart needs categories; a histogram groups numbers into ranges.</td></tr><tr><td>Too few or too many bins</td><td>Too few hide the shape; too many make it noisy.</td></tr><tr><td>Different bands in pd.cut() and plt.hist()</td><td>The printed counts do not match the bars.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What does a histogram show?</summary><p>How numeric values are distributed across ranges.</p></details><details><summary>Why is the mean above the median here?</summary><p>The older customers pull the mean up; the distribution is skewed to the right.</p></details><details><summary>What is a bin?</summary><p>A range of values counted as one bar.</p></details></section>
+
+<nav class="prevnext"><a href="p24.html" class="pn">← Pie Chart of Market Share</a><a href="p26.html" class="pn nx">Correlation Heatmap with Seaborn →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

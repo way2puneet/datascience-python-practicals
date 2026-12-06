@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 19: NumPy Array Attributes | Data Science Using Python</title>
+<meta name="description" content="To create one-, two- and three-dimensional NumPy arrays and display their ndim, shape, size and dtype.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 19 of 27</p>
+<h1>NumPy Array Attributes</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to illustrate numpy array attributes: ndim, shape, size, dtype.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To create one-, two- and three-dimensional NumPy arrays and display their ndim, shape, size and dtype.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>np.array(), np.zeros(), np.arange()</li><li>ndim, shape, size, dtype, itemsize</li><li>reshape() and .T</li><li>astype()</li></ul></div>
+<div><h3>Test data</h3><p>A 1-D array of five integers, a 2 × 3 array of floats, a 2 × 3 × 4 array of zeros and an array of three strings.</p></div></div>
+<h3>Logic</h3><ol><li>Create the four arrays.</li><li>Print the attributes of each.</li><li>Reshape 0 to 11 into 3 rows and 4 columns and transpose it.</li><li>Convert an integer array to float.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p19-f0" aria-selected="true">program_19.py</button></div><div class="pane" id="p19-f0">
+<div class="bar"><span>program_19.py · 19 lines</span><span><button class="btn copy" data-for="p19-raw0">Copy</button><a class="btn" href="code/p19__program_19.py" download="program_19.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># NumPy array attributes: ndim, shape, size, dtype</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">])</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">5.5</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">]])</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"R"</span><span class="p">,</span> <span class="s2">"SQL"</span><span class="p">])</span>
+
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">arr</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="n">c</span><span class="p">),</span> <span class="p">(</span><span class="s2">"d"</span><span class="p">,</span> <span class="n">d</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Array </span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: ndim=</span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2">  shape=</span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">  size=</span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"dtype=</span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">dtype</span><span class="si">}</span><span class="s2">  itemsize=</span><span class="si">{</span><span class="n">arr</span><span class="o">.</span><span class="n">itemsize</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Array b:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">np.arange(12).reshape(3, 4):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"-&gt; rows"</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"and columns"</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"r.T.shape (transpose):"</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a.astype(float).dtype:"</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+</code></pre><textarea id="p19-raw0" class="raw" hidden># NumPy array attributes: ndim, shape, size, dtype
+import numpy as np
+
+a = np.array([10, 20, 30, 40, 50])
+b = np.array([[1.5, 2.0, 3.5],
+              [4.0, 5.5, 6.0]])
+c = np.zeros((2, 3, 4), dtype=int)
+d = np.array([&quot;Python&quot;, &quot;R&quot;, &quot;SQL&quot;])
+
+for label, arr in [(&quot;a&quot;, a), (&quot;b&quot;, b), (&quot;c&quot;, c), (&quot;d&quot;, d)]:
+    print(f&quot;Array {label}: ndim={arr.ndim}  shape={arr.shape}  size={arr.size}  &quot;
+          f&quot;dtype={arr.dtype}  itemsize={arr.itemsize}&quot;)
+
+print(&quot;\nArray b:\n&quot;, b)
+r = np.arange(12).reshape(3, 4)
+print(&quot;\nnp.arange(12).reshape(3, 4):\n&quot;, r)
+print(&quot;shape&quot;, r.shape, &quot;-&gt; rows&quot;, r.shape[0], &quot;and columns&quot;, r.shape[1])
+print(&quot;r.T.shape (transpose):&quot;, r.T.shape)
+print(&quot;a.astype(float).dtype:&quot;, a.astype(float).dtype)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p19_1.png" alt="Console output of program_19.py" width="590" height="378" loading="lazy"><figcaption>Console output of program_19.py</figcaption></figure><h3>Interpretation</h3><p>Array c has 3 dimensions and shape (2, 3, 4), so its size is 2 × 3 × 4 = 24. NumPy picks one dtype for the whole array: int64 for whole numbers, float64 for decimals and <U6 for text of up to 6 characters. itemsize is the number of bytes per item (8 for int64 and float64). When you press Run on this page, the browser's Python is 32-bit, so arrays a and c show int32 with an itemsize of 4; older NumPy on Windows does the same. The other values are identical.</p></section>
+
+<section id="how"><h2>How it works</h2><p>ndim counts the dimensions, shape gives the length of each, and size is the product of the shape.</p><p>reshape(3, 4) arranges the same 12 values into 3 rows and 4 columns; the size must stay the same.</p><p>.T swaps rows and columns, so the shape (3, 4) becomes (4, 3).</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with NumPy and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_19.py" data-slug="p19" data-files="[]">
+<div class="bar"><span>program_19.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="20"># NumPy array attributes: ndim, shape, size, dtype
+import numpy as np
+
+a = np.array([10, 20, 30, 40, 50])
+b = np.array([[1.5, 2.0, 3.5],
+              [4.0, 5.5, 6.0]])
+c = np.zeros((2, 3, 4), dtype=int)
+d = np.array([&quot;Python&quot;, &quot;R&quot;, &quot;SQL&quot;])
+
+for label, arr in [(&quot;a&quot;, a), (&quot;b&quot;, b), (&quot;c&quot;, c), (&quot;d&quot;, d)]:
+    print(f&quot;Array {label}: ndim={arr.ndim}  shape={arr.shape}  size={arr.size}  &quot;
+          f&quot;dtype={arr.dtype}  itemsize={arr.itemsize}&quot;)
+
+print(&quot;\nArray b:\n&quot;, b)
+r = np.arange(12).reshape(3, 4)
+print(&quot;\nnp.arange(12).reshape(3, 4):\n&quot;, r)
+print(&quot;shape&quot;, r.shape, &quot;-&gt; rows&quot;, r.shape[0], &quot;and columns&quot;, r.shape[1])
+print(&quot;r.T.shape (transpose):&quot;, r.T.shape)
+print(&quot;a.astype(float).dtype:&quot;, a.astype(float).dtype)
+</textarea>
+<textarea class="orig" hidden># NumPy array attributes: ndim, shape, size, dtype
+import numpy as np
+
+a = np.array([10, 20, 30, 40, 50])
+b = np.array([[1.5, 2.0, 3.5],
+              [4.0, 5.5, 6.0]])
+c = np.zeros((2, 3, 4), dtype=int)
+d = np.array([&quot;Python&quot;, &quot;R&quot;, &quot;SQL&quot;])
+
+for label, arr in [(&quot;a&quot;, a), (&quot;b&quot;, b), (&quot;c&quot;, c), (&quot;d&quot;, d)]:
+    print(f&quot;Array {label}: ndim={arr.ndim}  shape={arr.shape}  size={arr.size}  &quot;
+          f&quot;dtype={arr.dtype}  itemsize={arr.itemsize}&quot;)
+
+print(&quot;\nArray b:\n&quot;, b)
+r = np.arange(12).reshape(3, 4)
+print(&quot;\nnp.arange(12).reshape(3, 4):\n&quot;, r)
+print(&quot;shape&quot;, r.shape, &quot;-&gt; rows&quot;, r.shape[0], &quot;and columns&quot;, r.shape[1])
+print(&quot;r.T.shape (transpose):&quot;, r.T.shape)
+print(&quot;a.astype(float).dtype:&quot;, a.astype(float).dtype)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and NumPy (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p19__program_19.py" download="program_19.py"><code>program_19.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_19.py</code> (on macOS or Linux, <code>python3 program_19.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Calling a.shape()</td><td>shape is an attribute, not a method; write a.shape.</td></tr><tr><td>reshape(5, 3) on 12 values</td><td>15 ≠ 12, so NumPy raises ValueError.</td></tr><tr><td>Expecting int32 on every computer</td><td>The default integer type depends on the system; Windows may show int32 with older NumPy.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What does shape return?</summary><p>A tuple with the length of each dimension.</p></details><details><summary>How is size related to shape?</summary><p>size is the product of the numbers in shape.</p></details><details><summary>Can a NumPy array hold mixed types?</summary><p>Normally no; all items share one dtype.</p></details></section>
+
+<nav class="prevnext"><a href="p18.html" class="pn">← The random Module</a><a href="p20.html" class="pn nx">NumPy Statistical Operations →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

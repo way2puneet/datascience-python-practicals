@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 17: The math Module | Data Science Using Python</title>
+<meta name="description" content="To use the constants and functions of Python&#x27;s math module.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 17 of 27</p>
+<h1>The math Module</h1>
+<div class="task"><b>Syllabus</b>Write a Python program to illustrate a math module.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To use the constants and functions of Python's math module.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>import math</li><li>math.pi and math.e</li><li>sqrt, pow, factorial, gcd, comb</li><li>ceil, floor, trunc, fabs</li><li>log, log10, log2, exp</li><li>radians, degrees, sin, cos, hypot</li></ul></div>
+<div><h3>Test data</h3><p>Values written in the program, such as 144, 4.2, 4.8 and a radius of 7.</p></div></div>
+<h3>Logic</h3><ol><li>Import the module.</li><li>Print its constants.</li><li>Call each function with a simple value whose answer is easy to check.</li><li>Use math.pi to find the area of a circle.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p17-f0" aria-selected="true">program_17.py</button></div><div class="pane" id="p17-f0">
+<div class="bar"><span>program_17.py · 26 lines</span><span><button class="btn copy" data-for="p17-raw0">Copy</button><a class="btn" href="code/p17__program_17.py" download="program_17.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># The math module</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"math.pi         ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"math.e          ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">e</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sqrt(144)       ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">144</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pow(2, 10)      ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"factorial(6)    ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"gcd(48, 36)     ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="mi">36</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ceil(4.2)       ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mf">4.2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"floor(4.8)      ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">4.8</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"trunc(-4.8)     ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">trunc</span><span class="p">(</span><span class="o">-</span><span class="mf">4.8</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"fabs(-7.5)      ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">fabs</span><span class="p">(</span><span class="o">-</span><span class="mf">7.5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log(100, 10)    ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log10(1000)     ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="mi">1000</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"log2(1024)      ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">log2</span><span class="p">(</span><span class="mi">1024</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"exp(1)          ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"radians(180)    ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">180</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"degrees(pi / 2) ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sin(30 deg)     ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">30</span><span class="p">)),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cos(60 deg)     ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="mi">60</span><span class="p">)),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"hypot(3, 4)     ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"comb(5, 2)      ="</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">comb</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="mi">7</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Area of a circle of radius </span><span class="si">{</span><span class="n">r</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="mi">2</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre><textarea id="p17-raw0" class="raw" hidden># The math module
+import math
+
+print(&quot;math.pi         =&quot;, math.pi)
+print(&quot;math.e          =&quot;, math.e)
+print(&quot;sqrt(144)       =&quot;, math.sqrt(144))
+print(&quot;pow(2, 10)      =&quot;, math.pow(2, 10))
+print(&quot;factorial(6)    =&quot;, math.factorial(6))
+print(&quot;gcd(48, 36)     =&quot;, math.gcd(48, 36))
+print(&quot;ceil(4.2)       =&quot;, math.ceil(4.2))
+print(&quot;floor(4.8)      =&quot;, math.floor(4.8))
+print(&quot;trunc(-4.8)     =&quot;, math.trunc(-4.8))
+print(&quot;fabs(-7.5)      =&quot;, math.fabs(-7.5))
+print(&quot;log(100, 10)    =&quot;, math.log(100, 10))
+print(&quot;log10(1000)     =&quot;, math.log10(1000))
+print(&quot;log2(1024)      =&quot;, math.log2(1024))
+print(&quot;exp(1)          =&quot;, math.exp(1))
+print(&quot;radians(180)    =&quot;, math.radians(180))
+print(&quot;degrees(pi / 2) =&quot;, math.degrees(math.pi / 2))
+print(&quot;sin(30 deg)     =&quot;, round(math.sin(math.radians(30)), 4))
+print(&quot;cos(60 deg)     =&quot;, round(math.cos(math.radians(60)), 4))
+print(&quot;hypot(3, 4)     =&quot;, math.hypot(3, 4))
+print(&quot;comb(5, 2)      =&quot;, math.comb(5, 2))
+
+r = 7
+print(f&quot;\nArea of a circle of radius {r} = {math.pi * r ** 2:.2f}&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p17_1.png" alt="Console output of program_17.py" width="346" height="500" loading="lazy"><figcaption>Console output of program_17.py</figcaption></figure><h3>Interpretation</h3><p>ceil(4.2) rounds up to 5 and floor(4.8) rounds down to 4, while trunc(-4.8) drops the decimal part and gives -4. The trigonometric functions work in radians, so 30° is converted with radians() before sin(). The area of a circle of radius 7 is π × 49 = 153.94.</p></section>
+
+<section id="how"><h2>How it works</h2><p>Every name is written with the module prefix, such as math.sqrt(), which shows where it comes from.</p><p>math.pow() always returns a float (1024.0), while 2 ** 10 gives the int 1024.</p><p>hypot(3, 4) gives the hypotenuse √(3² + 4²) = 5.0.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_17.py" data-slug="p17" data-files="[]">
+<div class="bar"><span>program_17.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># The math module
+import math
+
+print(&quot;math.pi         =&quot;, math.pi)
+print(&quot;math.e          =&quot;, math.e)
+print(&quot;sqrt(144)       =&quot;, math.sqrt(144))
+print(&quot;pow(2, 10)      =&quot;, math.pow(2, 10))
+print(&quot;factorial(6)    =&quot;, math.factorial(6))
+print(&quot;gcd(48, 36)     =&quot;, math.gcd(48, 36))
+print(&quot;ceil(4.2)       =&quot;, math.ceil(4.2))
+print(&quot;floor(4.8)      =&quot;, math.floor(4.8))
+print(&quot;trunc(-4.8)     =&quot;, math.trunc(-4.8))
+print(&quot;fabs(-7.5)      =&quot;, math.fabs(-7.5))
+print(&quot;log(100, 10)    =&quot;, math.log(100, 10))
+print(&quot;log10(1000)     =&quot;, math.log10(1000))
+print(&quot;log2(1024)      =&quot;, math.log2(1024))
+print(&quot;exp(1)          =&quot;, math.exp(1))
+print(&quot;radians(180)    =&quot;, math.radians(180))
+print(&quot;degrees(pi / 2) =&quot;, math.degrees(math.pi / 2))
+print(&quot;sin(30 deg)     =&quot;, round(math.sin(math.radians(30)), 4))
+print(&quot;cos(60 deg)     =&quot;, round(math.cos(math.radians(60)), 4))
+print(&quot;hypot(3, 4)     =&quot;, math.hypot(3, 4))
+print(&quot;comb(5, 2)      =&quot;, math.comb(5, 2))
+
+r = 7
+print(f&quot;\nArea of a circle of radius {r} = {math.pi * r ** 2:.2f}&quot;)
+</textarea>
+<textarea class="orig" hidden># The math module
+import math
+
+print(&quot;math.pi         =&quot;, math.pi)
+print(&quot;math.e          =&quot;, math.e)
+print(&quot;sqrt(144)       =&quot;, math.sqrt(144))
+print(&quot;pow(2, 10)      =&quot;, math.pow(2, 10))
+print(&quot;factorial(6)    =&quot;, math.factorial(6))
+print(&quot;gcd(48, 36)     =&quot;, math.gcd(48, 36))
+print(&quot;ceil(4.2)       =&quot;, math.ceil(4.2))
+print(&quot;floor(4.8)      =&quot;, math.floor(4.8))
+print(&quot;trunc(-4.8)     =&quot;, math.trunc(-4.8))
+print(&quot;fabs(-7.5)      =&quot;, math.fabs(-7.5))
+print(&quot;log(100, 10)    =&quot;, math.log(100, 10))
+print(&quot;log10(1000)     =&quot;, math.log10(1000))
+print(&quot;log2(1024)      =&quot;, math.log2(1024))
+print(&quot;exp(1)          =&quot;, math.exp(1))
+print(&quot;radians(180)    =&quot;, math.radians(180))
+print(&quot;degrees(pi / 2) =&quot;, math.degrees(math.pi / 2))
+print(&quot;sin(30 deg)     =&quot;, round(math.sin(math.radians(30)), 4))
+print(&quot;cos(60 deg)     =&quot;, round(math.cos(math.radians(60)), 4))
+print(&quot;hypot(3, 4)     =&quot;, math.hypot(3, 4))
+print(&quot;comb(5, 2)      =&quot;, math.comb(5, 2))
+
+r = 7
+print(f&quot;\nArea of a circle of radius {r} = {math.pi * r ** 2:.2f}&quot;)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p17__program_17.py" download="program_17.py"><code>program_17.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_17.py</code> (on macOS or Linux, <code>python3 program_17.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Calling sqrt(144) without math.</td><td>NameError: write math.sqrt(), or use from math import sqrt.</td></tr><tr><td>Passing degrees to math.sin()</td><td>sin(30) treats 30 as radians; use math.sin(math.radians(30)).</td></tr><tr><td>Taking math.sqrt() of a negative number</td><td>It raises ValueError: math domain error.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is the difference between ceil() and floor()?</summary><p>ceil() rounds up; floor() rounds down.</p></details><details><summary>Which unit do math.sin() and math.cos() use?</summary><p>Radians.</p></details><details><summary>What does gcd(48, 36) return?</summary><p>12, the greatest common divisor.</p></details></section>
+
+<nav class="prevnext"><a href="p16.html" class="pn">← Maximum of Two Numbers using a Lambda Function</a><a href="p18.html" class="pn nx">The random Module →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

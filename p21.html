@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 21: Reading Data from Varied Sources into a DataFrame | Data Science Using Python</title>
+<meta name="description" content="To load data into pandas DataFrames from an Excel file, from iris.csv and from a Python dictionary, and display each.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 21 of 27</p>
+<h1>Reading Data from Varied Sources into a DataFrame</h1>
+<div class="task"><b>Syllabus</b>Write a python program to demonstrate Reading data from varied data sources into Pandas DataFrame. a) Read Data from Excel Data Source and display. b) Read Data from &quot;iris.csv&quot; into pandas DataFrame and display. [source: UCI ML repository] c) Load a Python Dictionary into a DataFrame.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To load data into pandas DataFrames from an Excel file, from iris.csv and from a Python dictionary, and display each.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>pd.read_excel() (needs the openpyxl package)</li><li>pd.read_csv()</li><li>pd.DataFrame(dict)</li><li>head(), shape, columns, value_counts(), describe()</li></ul></div>
+<div><h3>Test data</h3><p>students.xlsx (sheet Marks: six students' marks), iris.csv (150 flowers of the UCI Iris dataset with a header row added) and a dictionary of four cities.</p></div></div>
+<h3>Logic</h3><ol><li>Read the Marks sheet of students.xlsx and print it with its shape.</li><li>Read iris.csv and print the first five rows, the shape, the column names and the count of each species.</li><li>Build a DataFrame from a dictionary whose keys become the column names.</li><li>Print it with a summary of its numeric columns.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p21-f0" aria-selected="true">program_21.py</button><button role="tab" class="tab" data-pane="p21-f1" aria-selected="false">iris.csv</button><button role="tab" class="tab" data-pane="p21-f2" aria-selected="false">students.xlsx</button></div><div class="pane" id="p21-f0">
+<div class="bar"><span>program_21.py · 26 lines</span><span><button class="btn copy" data-for="p21-raw0">Copy</button><a class="btn" href="code/p21__program_21.py" download="program_21.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Reading data from different sources into a pandas DataFrame</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># a) Excel file</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_excel</span><span class="p">(</span><span class="s2">"students.xlsx"</span><span class="p">,</span> <span class="n">sheet_name</span><span class="o">=</span><span class="s2">"Marks"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a) Data read from students.xlsx"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape:"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="c1"># b) CSV file: iris.csv (UCI Machine Learning Repository)</span>
+<span class="n">iris</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"iris.csv"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">b) Data read from iris.csv"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">iris</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape:"</span><span class="p">,</span> <span class="n">iris</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Columns:"</span><span class="p">,</span> <span class="n">iris</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">iris</span><span class="p">[</span><span class="s2">"species"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+
+<span class="c1"># c) Python dictionary</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"City"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Hyderabad"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">],</span>
+        <span class="s2">"Customers"</span><span class="p">:</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">310</span><span class="p">,</span> <span class="mi">185</span><span class="p">,</span> <span class="mi">150</span><span class="p">],</span>
+        <span class="s2">"Sales_Lakh"</span><span class="p">:</span> <span class="p">[</span><span class="mf">52.4</span><span class="p">,</span> <span class="mf">38.1</span><span class="p">,</span> <span class="mf">21.7</span><span class="p">,</span> <span class="mf">18.9</span><span class="p">]}</span>
+<span class="n">cities</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">c) DataFrame made from a dictionary"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cities</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Summary of the numeric columns:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cities</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</code></pre><textarea id="p21-raw0" class="raw" hidden># Reading data from different sources into a pandas DataFrame
+import pandas as pd
+
+# a) Excel file
+marks = pd.read_excel(&quot;students.xlsx&quot;, sheet_name=&quot;Marks&quot;)
+print(&quot;a) Data read from students.xlsx&quot;)
+print(marks)
+print(&quot;Shape:&quot;, marks.shape)
+
+# b) CSV file: iris.csv (UCI Machine Learning Repository)
+iris = pd.read_csv(&quot;iris.csv&quot;)
+print(&quot;\nb) Data read from iris.csv&quot;)
+print(iris.head())
+print(&quot;Shape:&quot;, iris.shape)
+print(&quot;Columns:&quot;, iris.columns.tolist())
+print(iris[&quot;species&quot;].value_counts())
+
+# c) Python dictionary
+data = {&quot;City&quot;: [&quot;Hyderabad&quot;, &quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Tirupati&quot;],
+        &quot;Customers&quot;: [420, 310, 185, 150],
+        &quot;Sales_Lakh&quot;: [52.4, 38.1, 21.7, 18.9]}
+cities = pd.DataFrame(data)
+print(&quot;\nc) DataFrame made from a dictionary&quot;)
+print(cities)
+print(&quot;Summary of the numeric columns:&quot;)
+print(cities.describe().round(2))
+</textarea></div><div class="pane" id="p21-f1" hidden>
+<div class="bar"><span>iris.csv · 151 lines</span><span><button class="btn copy" data-for="p21-raw1">Copy</button><a class="btn" href="code/p21__iris.csv" download="iris.csv">Download</a></span></div>
+<pre class="code tall"><code>sepal_length,sepal_width,petal_length,petal_width,species
+5.1,3.5,1.4,0.2,Iris-setosa
+4.9,3.0,1.4,0.2,Iris-setosa
+4.7,3.2,1.3,0.2,Iris-setosa
+4.6,3.1,1.5,0.2,Iris-setosa
+5.0,3.6,1.4,0.2,Iris-setosa
+5.4,3.9,1.7,0.4,Iris-setosa
+4.6,3.4,1.4,0.3,Iris-setosa
+5.0,3.4,1.5,0.2,Iris-setosa
+4.4,2.9,1.4,0.2,Iris-setosa
+4.9,3.1,1.5,0.1,Iris-setosa
+5.4,3.7,1.5,0.2,Iris-setosa
+4.8,3.4,1.6,0.2,Iris-setosa
+4.8,3.0,1.4,0.1,Iris-setosa
+4.3,3.0,1.1,0.1,Iris-setosa
+5.8,4.0,1.2,0.2,Iris-setosa
+5.7,4.4,1.5,0.4,Iris-setosa
+5.4,3.9,1.3,0.4,Iris-setosa
+5.1,3.5,1.4,0.3,Iris-setosa
+5.7,3.8,1.7,0.3,Iris-setosa
+5.1,3.8,1.5,0.3,Iris-setosa
+5.4,3.4,1.7,0.2,Iris-setosa
+5.1,3.7,1.5,0.4,Iris-setosa
+4.6,3.6,1.0,0.2,Iris-setosa
+5.1,3.3,1.7,0.5,Iris-setosa
+4.8,3.4,1.9,0.2,Iris-setosa
+5.0,3.0,1.6,0.2,Iris-setosa
+5.0,3.4,1.6,0.4,Iris-setosa
+5.2,3.5,1.5,0.2,Iris-setosa
+5.2,3.4,1.4,0.2,Iris-setosa
+4.7,3.2,1.6,0.2,Iris-setosa
+4.8,3.1,1.6,0.2,Iris-setosa
+5.4,3.4,1.5,0.4,Iris-setosa
+5.2,4.1,1.5,0.1,Iris-setosa
+5.5,4.2,1.4,0.2,Iris-setosa
+4.9,3.1,1.5,0.2,Iris-setosa
+5.0,3.2,1.2,0.2,Iris-setosa
+5.5,3.5,1.3,0.2,Iris-setosa
+4.9,3.6,1.4,0.1,Iris-setosa
+4.4,3.0,1.3,0.2,Iris-setosa
+5.1,3.4,1.5,0.2,Iris-setosa
+5.0,3.5,1.3,0.3,Iris-setosa
+4.5,2.3,1.3,0.3,Iris-setosa
+4.4,3.2,1.3,0.2,Iris-setosa
+5.0,3.5,1.6,0.6,Iris-setosa
+5.1,3.8,1.9,0.4,Iris-setosa
+4.8,3.0,1.4,0.3,Iris-setosa
+5.1,3.8,1.6,0.2,Iris-setosa
+4.6,3.2,1.4,0.2,Iris-setosa
+5.3,3.7,1.5,0.2,Iris-setosa
+5.0,3.3,1.4,0.2,Iris-setosa
+7.0,3.2,4.7,1.4,Iris-versicolor
+6.4,3.2,4.5,1.5,Iris-versicolor
+6.9,3.1,4.9,1.5,Iris-versicolor
+5.5,2.3,4.0,1.3,Iris-versicolor
+6.5,2.8,4.6,1.5,Iris-versicolor
+5.7,2.8,4.5,1.3,Iris-versicolor
+6.3,3.3,4.7,1.6,Iris-versicolor
+4.9,2.4,3.3,1.0,Iris-versicolor
+6.6,2.9,4.6,1.3,Iris-versicolor
+5.2,2.7,3.9,1.4,Iris-versicolor
+5.0,2.0,3.5,1.0,Iris-versicolor
+5.9,3.0,4.2,1.5,Iris-versicolor
+6.0,2.2,4.0,1.0,Iris-versicolor
+6.1,2.9,4.7,1.4,Iris-versicolor
+5.6,2.9,3.6,1.3,Iris-versicolor
+6.7,3.1,4.4,1.4,Iris-versicolor
+5.6,3.0,4.5,1.5,Iris-versicolor
+5.8,2.7,4.1,1.0,Iris-versicolor
+6.2,2.2,4.5,1.5,Iris-versicolor
+5.6,2.5,3.9,1.1,Iris-versicolor
+5.9,3.2,4.8,1.8,Iris-versicolor
+6.1,2.8,4.0,1.3,Iris-versicolor
+6.3,2.5,4.9,1.5,Iris-versicolor
+6.1,2.8,4.7,1.2,Iris-versicolor
+6.4,2.9,4.3,1.3,Iris-versicolor
+6.6,3.0,4.4,1.4,Iris-versicolor
+6.8,2.8,4.8,1.4,Iris-versicolor
+6.7,3.0,5.0,1.7,Iris-versicolor
+6.0,2.9,4.5,1.5,Iris-versicolor
+5.7,2.6,3.5,1.0,Iris-versicolor
+5.5,2.4,3.8,1.1,Iris-versicolor
+5.5,2.4,3.7,1.0,Iris-versicolor
+5.8,2.7,3.9,1.2,Iris-versicolor
+6.0,2.7,5.1,1.6,Iris-versicolor
+5.4,3.0,4.5,1.5,Iris-versicolor
+6.0,3.4,4.5,1.6,Iris-versicolor
+6.7,3.1,4.7,1.5,Iris-versicolor
+6.3,2.3,4.4,1.3,Iris-versicolor
+5.6,3.0,4.1,1.3,Iris-versicolor
+5.5,2.5,4.0,1.3,Iris-versicolor
+5.5,2.6,4.4,1.2,Iris-versicolor
+6.1,3.0,4.6,1.4,Iris-versicolor
+5.8,2.6,4.0,1.2,Iris-versicolor
+5.0,2.3,3.3,1.0,Iris-versicolor
+5.6,2.7,4.2,1.3,Iris-versicolor
+5.7,3.0,4.2,1.2,Iris-versicolor
+5.7,2.9,4.2,1.3,Iris-versicolor
+6.2,2.9,4.3,1.3,Iris-versicolor
+5.1,2.5,3.0,1.1,Iris-versicolor
+5.7,2.8,4.1,1.3,Iris-versicolor
+6.3,3.3,6.0,2.5,Iris-virginica
+5.8,2.7,5.1,1.9,Iris-virginica
+7.1,3.0,5.9,2.1,Iris-virginica
+6.3,2.9,5.6,1.8,Iris-virginica
+6.5,3.0,5.8,2.2,Iris-virginica
+7.6,3.0,6.6,2.1,Iris-virginica
+4.9,2.5,4.5,1.7,Iris-virginica
+7.3,2.9,6.3,1.8,Iris-virginica
+6.7,2.5,5.8,1.8,Iris-virginica
+7.2,3.6,6.1,2.5,Iris-virginica
+6.5,3.2,5.1,2.0,Iris-virginica
+6.4,2.7,5.3,1.9,Iris-virginica
+6.8,3.0,5.5,2.1,Iris-virginica
+5.7,2.5,5.0,2.0,Iris-virginica
+5.8,2.8,5.1,2.4,Iris-virginica
+6.4,3.2,5.3,2.3,Iris-virginica
+6.5,3.0,5.5,1.8,Iris-virginica
+7.7,3.8,6.7,2.2,Iris-virginica
+7.7,2.6,6.9,2.3,Iris-virginica
+6.0,2.2,5.0,1.5,Iris-virginica
+6.9,3.2,5.7,2.3,Iris-virginica
+5.6,2.8,4.9,2.0,Iris-virginica
+7.7,2.8,6.7,2.0,Iris-virginica
+6.3,2.7,4.9,1.8,Iris-virginica
+6.7,3.3,5.7,2.1,Iris-virginica
+7.2,3.2,6.0,1.8,Iris-virginica
+6.2,2.8,4.8,1.8,Iris-virginica
+6.1,3.0,4.9,1.8,Iris-virginica
+6.4,2.8,5.6,2.1,Iris-virginica
+7.2,3.0,5.8,1.6,Iris-virginica
+7.4,2.8,6.1,1.9,Iris-virginica
+7.9,3.8,6.4,2.0,Iris-virginica
+6.4,2.8,5.6,2.2,Iris-virginica
+6.3,2.8,5.1,1.5,Iris-virginica
+6.1,2.6,5.6,1.4,Iris-virginica
+7.7,3.0,6.1,2.3,Iris-virginica
+6.3,3.4,5.6,2.4,Iris-virginica
+6.4,3.1,5.5,1.8,Iris-virginica
+6.0,3.0,4.8,1.8,Iris-virginica
+6.9,3.1,5.4,2.1,Iris-virginica
+6.7,3.1,5.6,2.4,Iris-virginica
+6.9,3.1,5.1,2.3,Iris-virginica
+5.8,2.7,5.1,1.9,Iris-virginica
+6.8,3.2,5.9,2.3,Iris-virginica
+6.7,3.3,5.7,2.5,Iris-virginica
+6.7,3.0,5.2,2.3,Iris-virginica
+6.3,2.5,5.0,1.9,Iris-virginica
+6.5,3.0,5.2,2.0,Iris-virginica
+6.2,3.4,5.4,2.3,Iris-virginica
+5.9,3.0,5.1,1.8,Iris-virginica
+</code></pre><textarea id="p21-raw1" class="raw" hidden>sepal_length,sepal_width,petal_length,petal_width,species
+5.1,3.5,1.4,0.2,Iris-setosa
+4.9,3.0,1.4,0.2,Iris-setosa
+4.7,3.2,1.3,0.2,Iris-setosa
+4.6,3.1,1.5,0.2,Iris-setosa
+5.0,3.6,1.4,0.2,Iris-setosa
+5.4,3.9,1.7,0.4,Iris-setosa
+4.6,3.4,1.4,0.3,Iris-setosa
+5.0,3.4,1.5,0.2,Iris-setosa
+4.4,2.9,1.4,0.2,Iris-setosa
+4.9,3.1,1.5,0.1,Iris-setosa
+5.4,3.7,1.5,0.2,Iris-setosa
+4.8,3.4,1.6,0.2,Iris-setosa
+4.8,3.0,1.4,0.1,Iris-setosa
+4.3,3.0,1.1,0.1,Iris-setosa
+5.8,4.0,1.2,0.2,Iris-setosa
+5.7,4.4,1.5,0.4,Iris-setosa
+5.4,3.9,1.3,0.4,Iris-setosa
+5.1,3.5,1.4,0.3,Iris-setosa
+5.7,3.8,1.7,0.3,Iris-setosa
+5.1,3.8,1.5,0.3,Iris-setosa
+5.4,3.4,1.7,0.2,Iris-setosa
+5.1,3.7,1.5,0.4,Iris-setosa
+4.6,3.6,1.0,0.2,Iris-setosa
+5.1,3.3,1.7,0.5,Iris-setosa
+4.8,3.4,1.9,0.2,Iris-setosa
+5.0,3.0,1.6,0.2,Iris-setosa
+5.0,3.4,1.6,0.4,Iris-setosa
+5.2,3.5,1.5,0.2,Iris-setosa
+5.2,3.4,1.4,0.2,Iris-setosa
+4.7,3.2,1.6,0.2,Iris-setosa
+4.8,3.1,1.6,0.2,Iris-setosa
+5.4,3.4,1.5,0.4,Iris-setosa
+5.2,4.1,1.5,0.1,Iris-setosa
+5.5,4.2,1.4,0.2,Iris-setosa
+4.9,3.1,1.5,0.2,Iris-setosa
+5.0,3.2,1.2,0.2,Iris-setosa
+5.5,3.5,1.3,0.2,Iris-setosa
+4.9,3.6,1.4,0.1,Iris-setosa
+4.4,3.0,1.3,0.2,Iris-setosa
+5.1,3.4,1.5,0.2,Iris-setosa
+5.0,3.5,1.3,0.3,Iris-setosa
+4.5,2.3,1.3,0.3,Iris-setosa
+4.4,3.2,1.3,0.2,Iris-setosa
+5.0,3.5,1.6,0.6,Iris-setosa
+5.1,3.8,1.9,0.4,Iris-setosa
+4.8,3.0,1.4,0.3,Iris-setosa
+5.1,3.8,1.6,0.2,Iris-setosa
+4.6,3.2,1.4,0.2,Iris-setosa
+5.3,3.7,1.5,0.2,Iris-setosa
+5.0,3.3,1.4,0.2,Iris-setosa
+7.0,3.2,4.7,1.4,Iris-versicolor
+6.4,3.2,4.5,1.5,Iris-versicolor
+6.9,3.1,4.9,1.5,Iris-versicolor
+5.5,2.3,4.0,1.3,Iris-versicolor
+6.5,2.8,4.6,1.5,Iris-versicolor
+5.7,2.8,4.5,1.3,Iris-versicolor
+6.3,3.3,4.7,1.6,Iris-versicolor
+4.9,2.4,3.3,1.0,Iris-versicolor
+6.6,2.9,4.6,1.3,Iris-versicolor
+5.2,2.7,3.9,1.4,Iris-versicolor
+5.0,2.0,3.5,1.0,Iris-versicolor
+5.9,3.0,4.2,1.5,Iris-versicolor
+6.0,2.2,4.0,1.0,Iris-versicolor
+6.1,2.9,4.7,1.4,Iris-versicolor
+5.6,2.9,3.6,1.3,Iris-versicolor
+6.7,3.1,4.4,1.4,Iris-versicolor
+5.6,3.0,4.5,1.5,Iris-versicolor
+5.8,2.7,4.1,1.0,Iris-versicolor
+6.2,2.2,4.5,1.5,Iris-versicolor
+5.6,2.5,3.9,1.1,Iris-versicolor
+5.9,3.2,4.8,1.8,Iris-versicolor
+6.1,2.8,4.0,1.3,Iris-versicolor
+6.3,2.5,4.9,1.5,Iris-versicolor
+6.1,2.8,4.7,1.2,Iris-versicolor
+6.4,2.9,4.3,1.3,Iris-versicolor
+6.6,3.0,4.4,1.4,Iris-versicolor
+6.8,2.8,4.8,1.4,Iris-versicolor
+6.7,3.0,5.0,1.7,Iris-versicolor
+6.0,2.9,4.5,1.5,Iris-versicolor
+5.7,2.6,3.5,1.0,Iris-versicolor
+5.5,2.4,3.8,1.1,Iris-versicolor
+5.5,2.4,3.7,1.0,Iris-versicolor
+5.8,2.7,3.9,1.2,Iris-versicolor
+6.0,2.7,5.1,1.6,Iris-versicolor
+5.4,3.0,4.5,1.5,Iris-versicolor
+6.0,3.4,4.5,1.6,Iris-versicolor
+6.7,3.1,4.7,1.5,Iris-versicolor
+6.3,2.3,4.4,1.3,Iris-versicolor
+5.6,3.0,4.1,1.3,Iris-versicolor
+5.5,2.5,4.0,1.3,Iris-versicolor
+5.5,2.6,4.4,1.2,Iris-versicolor
+6.1,3.0,4.6,1.4,Iris-versicolor
+5.8,2.6,4.0,1.2,Iris-versicolor
+5.0,2.3,3.3,1.0,Iris-versicolor
+5.6,2.7,4.2,1.3,Iris-versicolor
+5.7,3.0,4.2,1.2,Iris-versicolor
+5.7,2.9,4.2,1.3,Iris-versicolor
+6.2,2.9,4.3,1.3,Iris-versicolor
+5.1,2.5,3.0,1.1,Iris-versicolor
+5.7,2.8,4.1,1.3,Iris-versicolor
+6.3,3.3,6.0,2.5,Iris-virginica
+5.8,2.7,5.1,1.9,Iris-virginica
+7.1,3.0,5.9,2.1,Iris-virginica
+6.3,2.9,5.6,1.8,Iris-virginica
+6.5,3.0,5.8,2.2,Iris-virginica
+7.6,3.0,6.6,2.1,Iris-virginica
+4.9,2.5,4.5,1.7,Iris-virginica
+7.3,2.9,6.3,1.8,Iris-virginica
+6.7,2.5,5.8,1.8,Iris-virginica
+7.2,3.6,6.1,2.5,Iris-virginica
+6.5,3.2,5.1,2.0,Iris-virginica
+6.4,2.7,5.3,1.9,Iris-virginica
+6.8,3.0,5.5,2.1,Iris-virginica
+5.7,2.5,5.0,2.0,Iris-virginica
+5.8,2.8,5.1,2.4,Iris-virginica
+6.4,3.2,5.3,2.3,Iris-virginica
+6.5,3.0,5.5,1.8,Iris-virginica
+7.7,3.8,6.7,2.2,Iris-virginica
+7.7,2.6,6.9,2.3,Iris-virginica
+6.0,2.2,5.0,1.5,Iris-virginica
+6.9,3.2,5.7,2.3,Iris-virginica
+5.6,2.8,4.9,2.0,Iris-virginica
+7.7,2.8,6.7,2.0,Iris-virginica
+6.3,2.7,4.9,1.8,Iris-virginica
+6.7,3.3,5.7,2.1,Iris-virginica
+7.2,3.2,6.0,1.8,Iris-virginica
+6.2,2.8,4.8,1.8,Iris-virginica
+6.1,3.0,4.9,1.8,Iris-virginica
+6.4,2.8,5.6,2.1,Iris-virginica
+7.2,3.0,5.8,1.6,Iris-virginica
+7.4,2.8,6.1,1.9,Iris-virginica
+7.9,3.8,6.4,2.0,Iris-virginica
+6.4,2.8,5.6,2.2,Iris-virginica
+6.3,2.8,5.1,1.5,Iris-virginica
+6.1,2.6,5.6,1.4,Iris-virginica
+7.7,3.0,6.1,2.3,Iris-virginica
+6.3,3.4,5.6,2.4,Iris-virginica
+6.4,3.1,5.5,1.8,Iris-virginica
+6.0,3.0,4.8,1.8,Iris-virginica
+6.9,3.1,5.4,2.1,Iris-virginica
+6.7,3.1,5.6,2.4,Iris-virginica
+6.9,3.1,5.1,2.3,Iris-virginica
+5.8,2.7,5.1,1.9,Iris-virginica
+6.8,3.2,5.9,2.3,Iris-virginica
+6.7,3.3,5.7,2.5,Iris-virginica
+6.7,3.0,5.2,2.3,Iris-virginica
+6.3,2.5,5.0,1.9,Iris-virginica
+6.5,3.0,5.2,2.0,Iris-virginica
+6.2,3.4,5.4,2.3,Iris-virginica
+5.9,3.0,5.1,1.8,Iris-virginica
+</textarea></div><div class="pane" id="p21-f2" hidden>
+<div class="bar"><span>students.xlsx · 6 rows</span><span><a class="btn" href="code/p21__students.xlsx" download="students.xlsx">Download</a></span></div>
+<p class='muted small' style='padding:.6rem 1rem 0;margin:0'>Excel workbook, sheet <b>Marks</b> (preview):</p><div style='padding:.4rem 1rem 1rem;overflow:auto'><table class="dataframe grid">
+  <thead>
+    <tr style="text-align: right;">
+      <th>RollNo</th>
+      <th>Name</th>
+      <th>Python</th>
+      <th>Statistics</th>
+      <th>Maths</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>101</td>
+      <td>Riya</td>
+      <td>86</td>
+      <td>78</td>
+      <td>92</td>
+    </tr>
+    <tr>
+      <td>102</td>
+      <td>Arjun</td>
+      <td>74</td>
+      <td>81</td>
+      <td>67</td>
+    </tr>
+    <tr>
+      <td>103</td>
+      <td>Meena</td>
+      <td>91</td>
+      <td>88</td>
+      <td>85</td>
+    </tr>
+    <tr>
+      <td>104</td>
+      <td>Farhan</td>
+      <td>68</td>
+      <td>72</td>
+      <td>75</td>
+    </tr>
+    <tr>
+      <td>105</td>
+      <td>Sneha</td>
+      <td>79</td>
+      <td>69</td>
+      <td>88</td>
+    </tr>
+    <tr>
+      <td>106</td>
+      <td>Vikram</td>
+      <td>58</td>
+      <td>64</td>
+      <td>71</td>
+    </tr>
+  </tbody>
+</table></div></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p21_1.png" alt="Console output of program_21.py" width="725" height="885" loading="lazy"><figcaption>Console output of program_21.py</figcaption></figure><h3>Interpretation</h3><p>All three sources give the same kind of object, a DataFrame, so the same methods work on each. The Excel sheet has 6 rows and 5 columns. The iris data has 150 rows and 5 columns, with 50 flowers of each of the three species. In the dictionary, each key becomes a column and each list becomes that column's values.</p></section>
+
+<section id="how"><h2>How it works</h2><p>read_excel() reads .xlsx files through the openpyxl package; sheet_name chooses the sheet.</p><p>The iris data from the UCI repository (file iris.data) has no header row; the column names were added in iris.csv. Without them you would use pd.read_csv('iris.data', header=None, names=[...]).</p><p>describe() gives the count, mean, standard deviation, minimum, quartiles and maximum of every numeric column.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with pandas and openpyxl and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_21.py" data-slug="p21" data-files="[{&quot;name&quot;: &quot;iris.csv&quot;, &quot;src&quot;: &quot;code/p21__iris.csv&quot;}, {&quot;name&quot;: &quot;students.xlsx&quot;, &quot;src&quot;: &quot;code/p21__students.xlsx&quot;}]">
+<div class="bar"><span>program_21.py · files: iris.csv, students.xlsx</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Reading data from different sources into a pandas DataFrame
+import pandas as pd
+
+# a) Excel file
+marks = pd.read_excel(&quot;students.xlsx&quot;, sheet_name=&quot;Marks&quot;)
+print(&quot;a) Data read from students.xlsx&quot;)
+print(marks)
+print(&quot;Shape:&quot;, marks.shape)
+
+# b) CSV file: iris.csv (UCI Machine Learning Repository)
+iris = pd.read_csv(&quot;iris.csv&quot;)
+print(&quot;\nb) Data read from iris.csv&quot;)
+print(iris.head())
+print(&quot;Shape:&quot;, iris.shape)
+print(&quot;Columns:&quot;, iris.columns.tolist())
+print(iris[&quot;species&quot;].value_counts())
+
+# c) Python dictionary
+data = {&quot;City&quot;: [&quot;Hyderabad&quot;, &quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Tirupati&quot;],
+        &quot;Customers&quot;: [420, 310, 185, 150],
+        &quot;Sales_Lakh&quot;: [52.4, 38.1, 21.7, 18.9]}
+cities = pd.DataFrame(data)
+print(&quot;\nc) DataFrame made from a dictionary&quot;)
+print(cities)
+print(&quot;Summary of the numeric columns:&quot;)
+print(cities.describe().round(2))
+</textarea>
+<textarea class="orig" hidden># Reading data from different sources into a pandas DataFrame
+import pandas as pd
+
+# a) Excel file
+marks = pd.read_excel(&quot;students.xlsx&quot;, sheet_name=&quot;Marks&quot;)
+print(&quot;a) Data read from students.xlsx&quot;)
+print(marks)
+print(&quot;Shape:&quot;, marks.shape)
+
+# b) CSV file: iris.csv (UCI Machine Learning Repository)
+iris = pd.read_csv(&quot;iris.csv&quot;)
+print(&quot;\nb) Data read from iris.csv&quot;)
+print(iris.head())
+print(&quot;Shape:&quot;, iris.shape)
+print(&quot;Columns:&quot;, iris.columns.tolist())
+print(iris[&quot;species&quot;].value_counts())
+
+# c) Python dictionary
+data = {&quot;City&quot;: [&quot;Hyderabad&quot;, &quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Tirupati&quot;],
+        &quot;Customers&quot;: [420, 310, 185, 150],
+        &quot;Sales_Lakh&quot;: [52.4, 38.1, 21.7, 18.9]}
+cities = pd.DataFrame(data)
+print(&quot;\nc) DataFrame made from a dictionary&quot;)
+print(cities)
+print(&quot;Summary of the numeric columns:&quot;)
+print(cities.describe().round(2))
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and pandas and openpyxl (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p21__program_21.py" download="program_21.py"><code>program_21.py</code></a>, <a href="code/p21__iris.csv" download="iris.csv"><code>iris.csv</code></a>, <a href="code/p21__students.xlsx" download="students.xlsx"><code>students.xlsx</code></a> into one folder.</li>
+<li>Open a terminal in that folder and type <code>python program_21.py</code> (on macOS or Linux, <code>python3 program_21.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>ImportError: Missing optional dependency &#x27;openpyxl&#x27;</td><td>Install it with pip install openpyxl.</td></tr><tr><td>Reading iris.data without header=None</td><td>The first flower is used as the column names, leaving 149 rows.</td></tr><tr><td>Lists of different lengths in the dictionary</td><td>DataFrame() raises ValueError: all arrays must be of the same length.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>Which function reads an Excel file?</summary><p>pd.read_excel().</p></details><details><summary>What are the five columns of the iris dataset?</summary><p>Sepal length, sepal width, petal length, petal width and species.</p></details><details><summary>In a DataFrame built from a dictionary, what do the keys become?</summary><p>The column names.</p></details><details><summary>How do you read a CSV file that has no header row?</summary><p>pd.read_csv(file, header=None, names=[...]).</p></details></section>
+
+<nav class="prevnext"><a href="p20.html" class="pn">← NumPy Statistical Operations</a><a href="p22.html" class="pn nx">Cleaning a Dirty Dataset →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

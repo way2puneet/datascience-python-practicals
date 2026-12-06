@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 13: Dictionary Methods | Data Science Using Python</title>
+<meta name="description" content="To create a dictionary of student details, print its items, access values by key and with get(), and count its items with len().">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 13 of 27</p>
+<h1>Dictionary Methods</h1>
+<div class="task"><b>Syllabus</b>Create a dictionary and apply the following methods. a) Print the dictionary items b) Access items c) Use get( ) d) Use get( ) e) Use len( )</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To create a dictionary of student details, print its items, access values by key and with get(), and count its items with len().</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>Creating a dictionary</li><li>items(), keys(), values()</li><li>Access with [key]</li><li>get(key) and get(key, default)</li><li>len(), update() and pop()</li></ul></div>
+<div><h3>Test data</h3><p>The dictionary {'roll': 101, 'name': 'Riya', 'course': 'B.Sc. Data Science', 'marks': 86}.</p></div></div>
+<h3>Logic</h3><ol><li>Print the whole dictionary and each key–value pair from items().</li><li>Access two values with square brackets.</li><li>Use get() with a key that exists, then with a missing key, with and without a default value.</li><li>Print len(), then change, add and remove items.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p13-f0" aria-selected="true">program_13.py</button></div><div class="pane" id="p13-f0">
+<div class="bar"><span>program_13.py · 30 lines</span><span><button class="btn copy" data-for="p13-raw0">Copy</button><a class="btn" href="code/p13__program_13.py" download="program_13.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Dictionary methods</span>
+<span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"roll"</span><span class="p">:</span> <span class="mi">101</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Riya"</span><span class="p">,</span> <span class="s2">"course"</span><span class="p">:</span> <span class="s2">"B.Sc. Data Science"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="mi">86</span><span class="p">}</span>
+
+<span class="c1"># a) Print the dictionary items</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dictionary:"</span><span class="p">,</span> <span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">a) Items:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">student</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   </span><span class="si">{</span><span class="n">key</span><span class="si">:</span><span class="s2">&lt;7</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># b) Access items by key</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">b) student['name']  ="</span><span class="p">,</span> <span class="n">student</span><span class="p">[</span><span class="s2">"name"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"   student['marks'] ="</span><span class="p">,</span> <span class="n">student</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">])</span>
+
+<span class="c1"># c) get() with a key that exists</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">c) student.get('course') ="</span><span class="p">,</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"course"</span><span class="p">))</span>
+
+<span class="c1"># d) get() with a key that does not exist</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"d) student.get('phone')  ="</span><span class="p">,</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"phone"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"   student.get('phone', 'not given') ="</span><span class="p">,</span> <span class="n">student</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"phone"</span><span class="p">,</span> <span class="s2">"not given"</span><span class="p">))</span>
+
+<span class="c1"># e) len()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">e) Number of items: len(student) ="</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">student</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Other useful methods:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"keys()  :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"values():"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">student</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+<span class="n">student</span><span class="p">[</span><span class="s2">"marks"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">90</span>                 <span class="c1"># change an item</span>
+<span class="n">student</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Guntur"</span><span class="p">})</span>    <span class="c1"># add an item</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After changing marks and adding city:"</span><span class="p">,</span> <span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pop('city') returned"</span><span class="p">,</span> <span class="n">student</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"city"</span><span class="p">),</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">student</span><span class="p">),</span> <span class="s2">"items left"</span><span class="p">)</span>
+</code></pre><textarea id="p13-raw0" class="raw" hidden># Dictionary methods
+student = {&quot;roll&quot;: 101, &quot;name&quot;: &quot;Riya&quot;, &quot;course&quot;: &quot;B.Sc. Data Science&quot;, &quot;marks&quot;: 86}
+
+# a) Print the dictionary items
+print(&quot;Dictionary:&quot;, student)
+print(&quot;\na) Items:&quot;)
+for key, value in student.items():
+    print(f&quot;   {key:&lt;7}: {value}&quot;)
+
+# b) Access items by key
+print(&quot;\nb) student[&#x27;name&#x27;]  =&quot;, student[&quot;name&quot;])
+print(&quot;   student[&#x27;marks&#x27;] =&quot;, student[&quot;marks&quot;])
+
+# c) get() with a key that exists
+print(&quot;\nc) student.get(&#x27;course&#x27;) =&quot;, student.get(&quot;course&quot;))
+
+# d) get() with a key that does not exist
+print(&quot;d) student.get(&#x27;phone&#x27;)  =&quot;, student.get(&quot;phone&quot;))
+print(&quot;   student.get(&#x27;phone&#x27;, &#x27;not given&#x27;) =&quot;, student.get(&quot;phone&quot;, &quot;not given&quot;))
+
+# e) len()
+print(&quot;\ne) Number of items: len(student) =&quot;, len(student))
+
+print(&quot;\nOther useful methods:&quot;)
+print(&quot;keys()  :&quot;, list(student.keys()))
+print(&quot;values():&quot;, list(student.values()))
+student[&quot;marks&quot;] = 90                 # change an item
+student.update({&quot;city&quot;: &quot;Guntur&quot;})    # add an item
+print(&quot;After changing marks and adding city:&quot;, student)
+print(&quot;pop(&#x27;city&#x27;) returned&quot;, student.pop(&quot;city&quot;), &quot;-&gt;&quot;, len(student), &quot;items left&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p13_1.png" alt="Console output of program_13.py" width="1130" height="500" loading="lazy"><figcaption>Console output of program_13.py</figcaption></figure><h3>Interpretation</h3><p>get('course') works like student['course'] when the key exists. For the missing key 'phone', get() returns None instead of raising a KeyError, and get('phone', 'not given') returns the default. The dictionary has 4 items. The syllabus lists get() twice; part (c) uses an existing key and part (d) a missing one.</p></section>
+
+<section id="how"><h2>How it works</h2><p>items() returns pairs of key and value, which the for loop unpacks into key and value.</p><p>student['phone'] would stop the program with KeyError; get() is the safe way to read a key that may be missing.</p><p>Assigning to an existing key changes its value; update() adds or changes several items at once.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python and takes about 10 seconds.</p>
+<div class="runner" data-main="program_13.py" data-slug="p13" data-files="[]">
+<div class="bar"><span>program_13.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Dictionary methods
+student = {&quot;roll&quot;: 101, &quot;name&quot;: &quot;Riya&quot;, &quot;course&quot;: &quot;B.Sc. Data Science&quot;, &quot;marks&quot;: 86}
+
+# a) Print the dictionary items
+print(&quot;Dictionary:&quot;, student)
+print(&quot;\na) Items:&quot;)
+for key, value in student.items():
+    print(f&quot;   {key:&lt;7}: {value}&quot;)
+
+# b) Access items by key
+print(&quot;\nb) student[&#x27;name&#x27;]  =&quot;, student[&quot;name&quot;])
+print(&quot;   student[&#x27;marks&#x27;] =&quot;, student[&quot;marks&quot;])
+
+# c) get() with a key that exists
+print(&quot;\nc) student.get(&#x27;course&#x27;) =&quot;, student.get(&quot;course&quot;))
+
+# d) get() with a key that does not exist
+print(&quot;d) student.get(&#x27;phone&#x27;)  =&quot;, student.get(&quot;phone&quot;))
+print(&quot;   student.get(&#x27;phone&#x27;, &#x27;not given&#x27;) =&quot;, student.get(&quot;phone&quot;, &quot;not given&quot;))
+
+# e) len()
+print(&quot;\ne) Number of items: len(student) =&quot;, len(student))
+
+print(&quot;\nOther useful methods:&quot;)
+print(&quot;keys()  :&quot;, list(student.keys()))
+print(&quot;values():&quot;, list(student.values()))
+student[&quot;marks&quot;] = 90                 # change an item
+student.update({&quot;city&quot;: &quot;Guntur&quot;})    # add an item
+print(&quot;After changing marks and adding city:&quot;, student)
+print(&quot;pop(&#x27;city&#x27;) returned&quot;, student.pop(&quot;city&quot;), &quot;-&gt;&quot;, len(student), &quot;items left&quot;)
+</textarea>
+<textarea class="orig" hidden># Dictionary methods
+student = {&quot;roll&quot;: 101, &quot;name&quot;: &quot;Riya&quot;, &quot;course&quot;: &quot;B.Sc. Data Science&quot;, &quot;marks&quot;: 86}
+
+# a) Print the dictionary items
+print(&quot;Dictionary:&quot;, student)
+print(&quot;\na) Items:&quot;)
+for key, value in student.items():
+    print(f&quot;   {key:&lt;7}: {value}&quot;)
+
+# b) Access items by key
+print(&quot;\nb) student[&#x27;name&#x27;]  =&quot;, student[&quot;name&quot;])
+print(&quot;   student[&#x27;marks&#x27;] =&quot;, student[&quot;marks&quot;])
+
+# c) get() with a key that exists
+print(&quot;\nc) student.get(&#x27;course&#x27;) =&quot;, student.get(&quot;course&quot;))
+
+# d) get() with a key that does not exist
+print(&quot;d) student.get(&#x27;phone&#x27;)  =&quot;, student.get(&quot;phone&quot;))
+print(&quot;   student.get(&#x27;phone&#x27;, &#x27;not given&#x27;) =&quot;, student.get(&quot;phone&quot;, &quot;not given&quot;))
+
+# e) len()
+print(&quot;\ne) Number of items: len(student) =&quot;, len(student))
+
+print(&quot;\nOther useful methods:&quot;)
+print(&quot;keys()  :&quot;, list(student.keys()))
+print(&quot;values():&quot;, list(student.values()))
+student[&quot;marks&quot;] = 90                 # change an item
+student.update({&quot;city&quot;: &quot;Guntur&quot;})    # add an item
+print(&quot;After changing marks and adding city:&quot;, student)
+print(&quot;pop(&#x27;city&#x27;) returned&quot;, student.pop(&quot;city&quot;), &quot;-&gt;&quot;, len(student), &quot;items left&quot;)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p13__program_13.py" download="program_13.py"><code>program_13.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_13.py</code> (on macOS or Linux, <code>python3 program_13.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Accessing student[&#x27;phone&#x27;]</td><td>It raises KeyError; use get() when a key may be missing.</td></tr><tr><td>Expecting student[0] to give the first item</td><td>Dictionaries are accessed by key, not by position.</td></tr><tr><td>Using a list as a key</td><td>Keys must be unchangeable, such as text, numbers or tuples.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>What is the difference between student[&#x27;x&#x27;] and student.get(&#x27;x&#x27;)?</summary><p>The first raises KeyError if &#x27;x&#x27; is missing; get() returns None or a default.</p></details><details><summary>What does items() return?</summary><p>The key–value pairs of the dictionary.</p></details><details><summary>Can two keys be the same?</summary><p>No. Assigning to an existing key replaces its value.</p></details><details><summary>What does len() return for a dictionary?</summary><p>The number of key–value pairs.</p></details></section>
+
+<nav class="prevnext"><a href="p12.html" class="pn">← Maximum and Minimum in a Tuple</a><a href="p14.html" class="pn nx">Factorial using a Function →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

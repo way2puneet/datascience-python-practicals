@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 23: Bar Chart of Revenue by Product Category | Data Science Using Python</title>
+<meta name="description" content="To total the revenue of each product category and draw it as a bar chart with value labels.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Experiment 23 of 27</p>
+<h1>Bar Chart of Revenue by Product Category</h1>
+<div class="task"><b>Syllabus</b>By using matplotlib generate Bar chart for revenue by product category.</div>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To total the revenue of each product category and draw it as a bar chart with value labels.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li>groupby() and sum()</li><li>sort_values()</li><li>ax.bar() and ax.bar_label()</li><li>Titles, axis labels and savefig()</li></ul></div>
+<div><h3>Test data</h3><p>retail_sales_clean.csv, the cleaned sales data of Case Study 2 (19 transactions, January to May 2026).</p></div></div>
+<h3>Logic</h3><ol><li>Read the file and total Total Amount for each Product Category.</li><li>Sort the totals from largest to smallest.</li><li>Draw one bar per category and write its value on top.</li><li>Add the title and axis labels, save and show the chart.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="p23-f0" aria-selected="true">program_23.py</button><button role="tab" class="tab" data-pane="p23-f1" aria-selected="false">retail_sales_clean.csv</button></div><div class="pane" id="p23-f0">
+<div class="bar"><span>program_23.py · 21 lines</span><span><button class="btn copy" data-for="p23-raw0">Copy</button><a class="btn" href="code/p23__program_23.py" download="program_23.py">Download</a></span></div>
+<pre class="code"><code><span class="c1"># Bar chart of revenue by product category (matplotlib)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"retail_sales_clean.csv"</span><span class="p">)</span>
+<span class="n">revenue</span> <span class="o">=</span> <span class="p">(</span><span class="n">sales</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Product Category"</span><span class="p">)[</span><span class="s2">"Total Amount"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+           <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Revenue by product category (Rs):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">revenue</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">revenue</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">revenue</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"navy"</span><span class="p">,</span> <span class="s2">"steelblue"</span><span class="p">,</span> <span class="s2">"lightsteelblue"</span><span class="p">],</span>
+              <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"₹</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">revenue</span><span class="o">.</span><span class="n">values</span><span class="p">],</span> <span class="n">padding</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Revenue by Product Category, January to May 2026"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Product Category"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Revenue (₹)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">revenue</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.15</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"bar_revenue.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre><textarea id="p23-raw0" class="raw" hidden># Bar chart of revenue by product category (matplotlib)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+sales = pd.read_csv(&quot;retail_sales_clean.csv&quot;)
+revenue = (sales.groupby(&quot;Product Category&quot;)[&quot;Total Amount&quot;].sum()
+           .sort_values(ascending=False))
+print(&quot;Revenue by product category (Rs):&quot;)
+print(revenue)
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+bars = ax.bar(revenue.index, revenue.values, color=[&quot;navy&quot;, &quot;steelblue&quot;, &quot;lightsteelblue&quot;],
+              edgecolor=&quot;black&quot;)
+ax.bar_label(bars, labels=[f&quot;₹{v:,}&quot; for v in revenue.values], padding=3)
+ax.set_title(&quot;Revenue by Product Category, January to May 2026&quot;)
+ax.set_xlabel(&quot;Product Category&quot;)
+ax.set_ylabel(&quot;Revenue (₹)&quot;)
+ax.set_ylim(0, revenue.max() * 1.15)
+plt.tight_layout()
+plt.savefig(&quot;bar_revenue.png&quot;, dpi=150)
+plt.show()
+</textarea></div><div class="pane" id="p23-f1" hidden>
+<div class="bar"><span>retail_sales_clean.csv · 20 lines</span><span><button class="btn copy" data-for="p23-raw1">Copy</button><a class="btn" href="code/p23__retail_sales_clean.csv" download="retail_sales_clean.csv">Download</a></span></div>
+<pre class="code"><code>Transaction ID,Date,Customer ID,Gender,Age,Product Category,Quantity,Price per Unit,Total Amount,Month
+T1001,2026-01-05,C101,Male,34,Electronics,1,15000,15000,January
+T1002,2026-01-09,C102,Female,26,Beauty,3,450,1350,January
+T1003,2026-01-17,C103,Female,41,Clothing,2,1200,2400,January
+T1004,2026-01-24,C104,Male,52,Clothing,1,1800,1800,January
+T1005,2026-02-03,C105,Female,29,Electronics,2,2500,5000,February
+T1006,2026-02-11,C101,Male,34,Beauty,2,250,500,February
+T1007,2026-02-18,C106,Male,23,Clothing,4,500,2000,February
+T1008,2026-02-26,C107,Female,47,Electronics,1,6000,6000,February
+T1009,2026-03-04,C108,Male,38,Beauty,4,900,3600,March
+T1010,2026-03-12,C102,Female,26,Clothing,3,1200,3600,March
+T1011,2026-03-20,C109,Female,58,Electronics,1,15000,15000,March
+T1012,2026-03-28,C110,Male,31,Clothing,2,1800,3600,March
+T1013,2026-04-06,C103,Female,41,Electronics,1,6000,6000,April
+T1014,2026-04-15,C111,Male,19,Beauty,2,450,900,April
+T1015,2026-04-23,C105,Female,29,Clothing,2,500,1000,April
+T1016,2026-05-02,C112,Male,44,Electronics,2,2500,5000,May
+T1017,2026-05-14,C101,Male,34,Clothing,3,1200,3600,May
+T1018,2026-05-21,C108,Male,38,Electronics,1,6000,6000,May
+T1019,2026-05-29,C104,Male,52,Beauty,3,250,750,May
+</code></pre><textarea id="p23-raw1" class="raw" hidden>Transaction ID,Date,Customer ID,Gender,Age,Product Category,Quantity,Price per Unit,Total Amount,Month
+T1001,2026-01-05,C101,Male,34,Electronics,1,15000,15000,January
+T1002,2026-01-09,C102,Female,26,Beauty,3,450,1350,January
+T1003,2026-01-17,C103,Female,41,Clothing,2,1200,2400,January
+T1004,2026-01-24,C104,Male,52,Clothing,1,1800,1800,January
+T1005,2026-02-03,C105,Female,29,Electronics,2,2500,5000,February
+T1006,2026-02-11,C101,Male,34,Beauty,2,250,500,February
+T1007,2026-02-18,C106,Male,23,Clothing,4,500,2000,February
+T1008,2026-02-26,C107,Female,47,Electronics,1,6000,6000,February
+T1009,2026-03-04,C108,Male,38,Beauty,4,900,3600,March
+T1010,2026-03-12,C102,Female,26,Clothing,3,1200,3600,March
+T1011,2026-03-20,C109,Female,58,Electronics,1,15000,15000,March
+T1012,2026-03-28,C110,Male,31,Clothing,2,1800,3600,March
+T1013,2026-04-06,C103,Female,41,Electronics,1,6000,6000,April
+T1014,2026-04-15,C111,Male,19,Beauty,2,450,900,April
+T1015,2026-04-23,C105,Female,29,Clothing,2,500,1000,April
+T1016,2026-05-02,C112,Male,44,Electronics,2,2500,5000,May
+T1017,2026-05-14,C101,Male,34,Clothing,3,1200,3600,May
+T1018,2026-05-21,C108,Male,38,Electronics,1,6000,6000,May
+T1019,2026-05-29,C104,Male,52,Beauty,3,250,750,May
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/p23_1.png" alt="Console output of program_23.py" width="312" height="175" loading="lazy"><figcaption>Console output of program_23.py</figcaption></figure><figure class="shot"><img src="img/p23_2.png" alt="Chart drawn by program_23.py (also saved as bar_revenue.png)" width="502" height="312" loading="lazy"><figcaption>Chart drawn by program_23.py (also saved as bar_revenue.png)</figcaption></figure><h3>Interpretation</h3><p>Electronics earns ₹58,000, far ahead of Clothing (₹18,000) and Beauty (₹7,100). Sorting the bars from tallest to shortest makes the ranking clear at a glance; these are the same totals as in Program 2.2 of the book.</p></section>
+
+<section id="how"><h2>How it works</h2><p>groupby('Product Category')['Total Amount'].sum() gives one total per category, which become the heights of the bars.</p><p>bar_label() writes a label on each bar; the labels are formatted as rupees with thousands separators.</p><p>set_ylim() leaves 15 per cent of space above the tallest bar so its label fits.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with pandas and Matplotlib and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_23.py" data-slug="p23" data-files="[{&quot;name&quot;: &quot;retail_sales_clean.csv&quot;, &quot;src&quot;: &quot;code/p23__retail_sales_clean.csv&quot;}]">
+<div class="bar"><span>program_23.py · files: retail_sales_clean.csv</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22"># Bar chart of revenue by product category (matplotlib)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+sales = pd.read_csv(&quot;retail_sales_clean.csv&quot;)
+revenue = (sales.groupby(&quot;Product Category&quot;)[&quot;Total Amount&quot;].sum()
+           .sort_values(ascending=False))
+print(&quot;Revenue by product category (Rs):&quot;)
+print(revenue)
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+bars = ax.bar(revenue.index, revenue.values, color=[&quot;navy&quot;, &quot;steelblue&quot;, &quot;lightsteelblue&quot;],
+              edgecolor=&quot;black&quot;)
+ax.bar_label(bars, labels=[f&quot;₹{v:,}&quot; for v in revenue.values], padding=3)
+ax.set_title(&quot;Revenue by Product Category, January to May 2026&quot;)
+ax.set_xlabel(&quot;Product Category&quot;)
+ax.set_ylabel(&quot;Revenue (₹)&quot;)
+ax.set_ylim(0, revenue.max() * 1.15)
+plt.tight_layout()
+plt.savefig(&quot;bar_revenue.png&quot;, dpi=150)
+plt.show()
+</textarea>
+<textarea class="orig" hidden># Bar chart of revenue by product category (matplotlib)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+sales = pd.read_csv(&quot;retail_sales_clean.csv&quot;)
+revenue = (sales.groupby(&quot;Product Category&quot;)[&quot;Total Amount&quot;].sum()
+           .sort_values(ascending=False))
+print(&quot;Revenue by product category (Rs):&quot;)
+print(revenue)
+
+fig, ax = plt.subplots(figsize=(7, 4.5))
+bars = ax.bar(revenue.index, revenue.values, color=[&quot;navy&quot;, &quot;steelblue&quot;, &quot;lightsteelblue&quot;],
+              edgecolor=&quot;black&quot;)
+ax.bar_label(bars, labels=[f&quot;₹{v:,}&quot; for v in revenue.values], padding=3)
+ax.set_title(&quot;Revenue by Product Category, January to May 2026&quot;)
+ax.set_xlabel(&quot;Product Category&quot;)
+ax.set_ylabel(&quot;Revenue (₹)&quot;)
+ax.set_ylim(0, revenue.max() * 1.15)
+plt.tight_layout()
+plt.savefig(&quot;bar_revenue.png&quot;, dpi=150)
+plt.show()
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and pandas and Matplotlib (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/p23__program_23.py" download="program_23.py"><code>program_23.py</code></a>, <a href="code/p23__retail_sales_clean.csv" download="retail_sales_clean.csv"><code>retail_sales_clean.csv</code></a> into one folder.</li>
+<li>Open a terminal in that folder and type <code>python program_23.py</code> (on macOS or Linux, <code>python3 program_23.py</code>).</li>
+<li>The program also writes <code>bar_revenue.png</code> into the same folder.</li><li>A chart window opens. Close it to end the program. In Jupyter, the chart appears below the cell.</li><li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Plotting the raw rows instead of the totals</td><td>You get one bar per transaction, not per category.</td></tr><tr><td>Calling savefig() after show()</td><td>The figure may already be closed, so an empty image is saved.</td></tr><tr><td>Forgetting tight_layout()</td><td>Long axis labels may be cut off.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>When is a bar chart suitable?</summary><p>To compare amounts across categories.</p></details><details><summary>What does bar_label() do?</summary><p>Writes the value of each bar next to it.</p></details><details><summary>Why sort the bars?</summary><p>So that the ranking is easy to read.</p></details></section>
+
+<nav class="prevnext"><a href="p22.html" class="pn">← Cleaning a Dirty Dataset</a><a href="p24.html" class="pn nx">Pie Chart of Market Share →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>

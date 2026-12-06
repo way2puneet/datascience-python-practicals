@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program 1.1: Classifying the Bank&#x27;s Data and Flagging an Unusual Payment | Data Science Using Python</title>
+<meta name="description" content="To record the kinds of data produced by the bank&#x27;s operations, count them by category, and flag a card payment that departs sharply from the customer&#x27;s usual amount, place and time of spending.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html" class="brand">Data Science Using Python<span>Practical Programs</span></a>
+<nav><a href="index.html">All programs</a><a href="setup.html">Setup</a></nav></header>
+<main>
+
+<p class="kicker">Case Study 1 · program 1 of 8</p>
+<h1>Classifying the Bank&#x27;s Data and Flagging an Unusual Payment</h1>
+<p class="sub">Program 1.1 (website only) <span class="chip">Website only</span></p>
+<nav class="toc" aria-label="On this page"><a href="#aim">Aim</a><a href="#code">Code</a><a href="#output">Output</a><a href="#how">How it works</a><a href="#run">Run it</a><a href="#local">Run locally</a><a href="#viva">Viva</a></nav>
+
+<section id="aim"><h2>Aim</h2><p>To record the kinds of data produced by the bank's operations, count them by category, and flag a card payment that departs sharply from the customer's usual amount, place and time of spending.</p>
+<div class="two"><div><h3>Concepts used</h3><ul><li><code>pd.DataFrame()</code> built from a list of tuples</li><li><code>value_counts()</code> to count rows in each category</li><li>Boolean selection with <code>loc[]</code></li><li><code>mean()</code>, <code>std()</code> and the z-score</li><li><code>if</code> statements, lists and <code>str.join()</code></li></ul></div>
+<div><h3>Test data</h3><p>The twelve operations of Table 1.1 with their category of data. Ten past card payments of one customer in Guntur, which average ₹2,000, and a new payment of ₹48,000 made in Chennai at 2 a.m.</p></div></div>
+<h3>Logic</h3><ol><li>Store each operation, the data it produces and its category as a tuple, and build a DataFrame from the list.</li><li>Count the rows of each category with <code>value_counts()</code>.</li><li>Select the operations whose category is Unstructured.</li><li>Find the average and standard deviation of the past payments, and the z-score of the new payment.</li><li>Check the amount, the city and the hour, and collect a reason for every check that fails.</li><li>Hold the payment if there is at least one reason; otherwise allow it.</li></ol></section>
+
+<section id="code"><h2>Code</h2><div class="tabs" role="tablist"><button role="tab" class="tab on" data-pane="c11-f0" aria-selected="true">program_1_1.py</button></div><div class="pane" id="c11-f0">
+<div class="bar"><span>program_1_1.py · 47 lines</span><span><button class="btn copy" data-for="c11-raw0">Copy</button><a class="btn" href="code/c11__program_1_1.py" download="program_1_1.py">Download</a></span></div>
+<pre class="code tall"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Table 1.1 in short form: operation, data produced, category of data</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"Account opening"</span><span class="p">,</span>  <span class="s2">"Customer records"</span><span class="p">,</span>           <span class="s2">"Structured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Transfers"</span><span class="p">,</span>        <span class="s2">"Transaction records"</span><span class="p">,</span>        <span class="s2">"Structured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Loans"</span><span class="p">,</span>            <span class="s2">"Loan accounts"</span><span class="p">,</span>              <span class="s2">"Structured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Cheque clearing"</span><span class="p">,</span>  <span class="s2">"Scanned cheque images"</span><span class="p">,</span>      <span class="s2">"Unstructured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"KYC verification"</span><span class="p">,</span> <span class="s2">"Scanned identity documents"</span><span class="p">,</span> <span class="s2">"Unstructured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Customer care"</span><span class="p">,</span>    <span class="s2">"Call recordings"</span><span class="p">,</span>            <span class="s2">"Unstructured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Grievances"</span><span class="p">,</span>       <span class="s2">"Complaint emails"</span><span class="p">,</span>           <span class="s2">"Unstructured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Mobile banking"</span><span class="p">,</span>   <span class="s2">"JSON API responses"</span><span class="p">,</span>         <span class="s2">"Semi-structured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Statements"</span><span class="p">,</span>       <span class="s2">"XML statements"</span><span class="p">,</span>             <span class="s2">"Semi-structured"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Liquidity"</span><span class="p">,</span>        <span class="s2">"Daily closing balances"</span><span class="p">,</span>     <span class="s2">"Time series"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"ATM network"</span><span class="p">,</span>      <span class="s2">"Hourly withdrawals"</span><span class="p">,</span>         <span class="s2">"Time series"</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Investments"</span><span class="p">,</span>      <span class="s2">"Daily share prices and NAVs"</span><span class="p">,</span> <span class="s2">"Time series"</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">bank</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Operation"</span><span class="p">,</span> <span class="s2">"Data Produced"</span><span class="p">,</span> <span class="s2">"Category"</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Kinds of data held by the bank, by category:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bank</span><span class="p">[</span><span class="s2">"Category"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Operations that produce unstructured data:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bank</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">bank</span><span class="p">[</span><span class="s2">"Category"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Unstructured"</span><span class="p">,</span> <span class="s2">"Operation"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+
+<span class="c1"># Fraud detection: compare a new card payment with the customer's past payments</span>
+<span class="n">past</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">([</span><span class="mi">1500</span><span class="p">,</span> <span class="mi">2600</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">3400</span><span class="p">,</span> <span class="mi">1800</span><span class="p">,</span> <span class="mi">2200</span><span class="p">,</span> <span class="mi">1200</span><span class="p">,</span> <span class="mi">2900</span><span class="p">,</span> <span class="mi">1700</span><span class="p">,</span> <span class="mi">1800</span><span class="p">])</span>
+<span class="n">usual_city</span><span class="p">,</span> <span class="n">usual_hours</span> <span class="o">=</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="nb">range</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">21</span><span class="p">)</span>    <span class="c1"># daytime, 9 a.m. to 8 p.m.</span>
+<span class="n">amount</span><span class="p">,</span> <span class="n">city</span><span class="p">,</span> <span class="n">hour</span> <span class="o">=</span> <span class="mi">48000</span><span class="p">,</span> <span class="s2">"Chennai"</span><span class="p">,</span> <span class="mi">2</span>            <span class="c1"># the new payment, at 2 a.m.</span>
+
+<span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">amount</span> <span class="o">-</span> <span class="n">past</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="n">past</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Average past payment (₹):"</span><span class="p">,</span> <span class="n">past</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation (₹):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">past</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"z-score of the new payment:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="n">reasons</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">if</span> <span class="n">z</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"amount far above usual spending"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">city</span> <span class="o">!=</span> <span class="n">usual_city</span><span class="p">:</span>
+    <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"unusual location"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">hour</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">usual_hours</span><span class="p">:</span>
+    <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"unusual time of day"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">reasons</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Decision: HOLD the payment and ask the customer to confirm"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Reasons:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">reasons</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Decision: allow the payment"</span><span class="p">)</span>
+</code></pre><textarea id="c11-raw0" class="raw" hidden>import pandas as pd
+
+# Table 1.1 in short form: operation, data produced, category of data
+data = [
+    (&quot;Account opening&quot;,  &quot;Customer records&quot;,           &quot;Structured&quot;),
+    (&quot;Transfers&quot;,        &quot;Transaction records&quot;,        &quot;Structured&quot;),
+    (&quot;Loans&quot;,            &quot;Loan accounts&quot;,              &quot;Structured&quot;),
+    (&quot;Cheque clearing&quot;,  &quot;Scanned cheque images&quot;,      &quot;Unstructured&quot;),
+    (&quot;KYC verification&quot;, &quot;Scanned identity documents&quot;, &quot;Unstructured&quot;),
+    (&quot;Customer care&quot;,    &quot;Call recordings&quot;,            &quot;Unstructured&quot;),
+    (&quot;Grievances&quot;,       &quot;Complaint emails&quot;,           &quot;Unstructured&quot;),
+    (&quot;Mobile banking&quot;,   &quot;JSON API responses&quot;,         &quot;Semi-structured&quot;),
+    (&quot;Statements&quot;,       &quot;XML statements&quot;,             &quot;Semi-structured&quot;),
+    (&quot;Liquidity&quot;,        &quot;Daily closing balances&quot;,     &quot;Time series&quot;),
+    (&quot;ATM network&quot;,      &quot;Hourly withdrawals&quot;,         &quot;Time series&quot;),
+    (&quot;Investments&quot;,      &quot;Daily share prices and NAVs&quot;, &quot;Time series&quot;),
+]
+bank = pd.DataFrame(data, columns=[&quot;Operation&quot;, &quot;Data Produced&quot;, &quot;Category&quot;])
+
+print(&quot;Kinds of data held by the bank, by category:&quot;)
+print(bank[&quot;Category&quot;].value_counts())
+print(&quot;\nOperations that produce unstructured data:&quot;)
+print(bank.loc[bank[&quot;Category&quot;] == &quot;Unstructured&quot;, &quot;Operation&quot;].tolist())
+
+# Fraud detection: compare a new card payment with the customer&#x27;s past payments
+past = pd.Series([1500, 2600, 900, 3400, 1800, 2200, 1200, 2900, 1700, 1800])
+usual_city, usual_hours = &quot;Guntur&quot;, range(9, 21)    # daytime, 9 a.m. to 8 p.m.
+amount, city, hour = 48000, &quot;Chennai&quot;, 2            # the new payment, at 2 a.m.
+
+z = (amount - past.mean()) / past.std()
+print(&quot;\nAverage past payment (₹):&quot;, past.mean())
+print(&quot;Standard deviation (₹):&quot;, round(past.std(), 2))
+print(&quot;z-score of the new payment:&quot;, round(z, 1))
+
+reasons = []
+if z &gt; 3:
+    reasons.append(&quot;amount far above usual spending&quot;)
+if city != usual_city:
+    reasons.append(&quot;unusual location&quot;)
+if hour not in usual_hours:
+    reasons.append(&quot;unusual time of day&quot;)
+
+if reasons:
+    print(&quot;Decision: HOLD the payment and ask the customer to confirm&quot;)
+    print(&quot;Reasons:&quot;, &quot;, &quot;.join(reasons))
+else:
+    print(&quot;Decision: allow the payment&quot;)
+</textarea></div></section>
+
+<section id="output"><h2>Output</h2><figure class="shot"><img src="img/c11_1.png" alt="Console output of program_1_1.py" width="700" height="378" loading="lazy"><figcaption>Console output of program_1_1.py</figcaption></figure><h3>Interpretation</h3><p>Four of the twelve kinds of data are unstructured, three are structured, three are time series and two are semi-structured, so the bank really does hold all four categories at once. The new payment is about 59 standard deviations above the customer's average, far beyond the usual limit of 3, and it was also made in another city at an unusual hour. The program therefore holds the payment and asks the customer to confirm it, which is the decision described in the case study.</p></section>
+
+<section id="how"><h2>How it works</h2><p>Each tuple in <code>data</code> becomes one row of the DataFrame, and the <code>columns</code> argument names the three columns. <code>value_counts()</code> counts how often each category occurs and lists the largest count first.</p><p>The condition <code>bank["Category"] == "Unstructured"</code> gives True or False for every row, and <code>loc[]</code> keeps only the True rows. <code>tolist()</code> turns the selected operations into a plain list.</p><p>The z-score is (amount − average) ÷ standard deviation. It says how many standard deviations the new payment lies above the customer's usual spending. A value above 3 is rare in normal behaviour, so it is a common warning limit.</p><p>Each failed check appends a reason to the list <code>reasons</code>. An empty list counts as False in an <code>if</code> statement, so the payment is held only when at least one reason has been found.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<p class="muted">Python runs inside your browser, so nothing is installed. You can change the code and run it again. The first run downloads Python with pandas and takes 20 to 40 seconds.</p>
+<div class="runner" data-main="program_1_1.py" data-slug="c11" data-files="[]">
+<div class="bar"><span>program_1_1.py</span><span><button class="btn reset">Reset</button></span></div>
+<textarea class="editor" aria-label="Program code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="22">import pandas as pd
+
+# Table 1.1 in short form: operation, data produced, category of data
+data = [
+    (&quot;Account opening&quot;,  &quot;Customer records&quot;,           &quot;Structured&quot;),
+    (&quot;Transfers&quot;,        &quot;Transaction records&quot;,        &quot;Structured&quot;),
+    (&quot;Loans&quot;,            &quot;Loan accounts&quot;,              &quot;Structured&quot;),
+    (&quot;Cheque clearing&quot;,  &quot;Scanned cheque images&quot;,      &quot;Unstructured&quot;),
+    (&quot;KYC verification&quot;, &quot;Scanned identity documents&quot;, &quot;Unstructured&quot;),
+    (&quot;Customer care&quot;,    &quot;Call recordings&quot;,            &quot;Unstructured&quot;),
+    (&quot;Grievances&quot;,       &quot;Complaint emails&quot;,           &quot;Unstructured&quot;),
+    (&quot;Mobile banking&quot;,   &quot;JSON API responses&quot;,         &quot;Semi-structured&quot;),
+    (&quot;Statements&quot;,       &quot;XML statements&quot;,             &quot;Semi-structured&quot;),
+    (&quot;Liquidity&quot;,        &quot;Daily closing balances&quot;,     &quot;Time series&quot;),
+    (&quot;ATM network&quot;,      &quot;Hourly withdrawals&quot;,         &quot;Time series&quot;),
+    (&quot;Investments&quot;,      &quot;Daily share prices and NAVs&quot;, &quot;Time series&quot;),
+]
+bank = pd.DataFrame(data, columns=[&quot;Operation&quot;, &quot;Data Produced&quot;, &quot;Category&quot;])
+
+print(&quot;Kinds of data held by the bank, by category:&quot;)
+print(bank[&quot;Category&quot;].value_counts())
+print(&quot;\nOperations that produce unstructured data:&quot;)
+print(bank.loc[bank[&quot;Category&quot;] == &quot;Unstructured&quot;, &quot;Operation&quot;].tolist())
+
+# Fraud detection: compare a new card payment with the customer&#x27;s past payments
+past = pd.Series([1500, 2600, 900, 3400, 1800, 2200, 1200, 2900, 1700, 1800])
+usual_city, usual_hours = &quot;Guntur&quot;, range(9, 21)    # daytime, 9 a.m. to 8 p.m.
+amount, city, hour = 48000, &quot;Chennai&quot;, 2            # the new payment, at 2 a.m.
+
+z = (amount - past.mean()) / past.std()
+print(&quot;\nAverage past payment (₹):&quot;, past.mean())
+print(&quot;Standard deviation (₹):&quot;, round(past.std(), 2))
+print(&quot;z-score of the new payment:&quot;, round(z, 1))
+
+reasons = []
+if z &gt; 3:
+    reasons.append(&quot;amount far above usual spending&quot;)
+if city != usual_city:
+    reasons.append(&quot;unusual location&quot;)
+if hour not in usual_hours:
+    reasons.append(&quot;unusual time of day&quot;)
+
+if reasons:
+    print(&quot;Decision: HOLD the payment and ask the customer to confirm&quot;)
+    print(&quot;Reasons:&quot;, &quot;, &quot;.join(reasons))
+else:
+    print(&quot;Decision: allow the payment&quot;)
+</textarea>
+<textarea class="orig" hidden>import pandas as pd
+
+# Table 1.1 in short form: operation, data produced, category of data
+data = [
+    (&quot;Account opening&quot;,  &quot;Customer records&quot;,           &quot;Structured&quot;),
+    (&quot;Transfers&quot;,        &quot;Transaction records&quot;,        &quot;Structured&quot;),
+    (&quot;Loans&quot;,            &quot;Loan accounts&quot;,              &quot;Structured&quot;),
+    (&quot;Cheque clearing&quot;,  &quot;Scanned cheque images&quot;,      &quot;Unstructured&quot;),
+    (&quot;KYC verification&quot;, &quot;Scanned identity documents&quot;, &quot;Unstructured&quot;),
+    (&quot;Customer care&quot;,    &quot;Call recordings&quot;,            &quot;Unstructured&quot;),
+    (&quot;Grievances&quot;,       &quot;Complaint emails&quot;,           &quot;Unstructured&quot;),
+    (&quot;Mobile banking&quot;,   &quot;JSON API responses&quot;,         &quot;Semi-structured&quot;),
+    (&quot;Statements&quot;,       &quot;XML statements&quot;,             &quot;Semi-structured&quot;),
+    (&quot;Liquidity&quot;,        &quot;Daily closing balances&quot;,     &quot;Time series&quot;),
+    (&quot;ATM network&quot;,      &quot;Hourly withdrawals&quot;,         &quot;Time series&quot;),
+    (&quot;Investments&quot;,      &quot;Daily share prices and NAVs&quot;, &quot;Time series&quot;),
+]
+bank = pd.DataFrame(data, columns=[&quot;Operation&quot;, &quot;Data Produced&quot;, &quot;Category&quot;])
+
+print(&quot;Kinds of data held by the bank, by category:&quot;)
+print(bank[&quot;Category&quot;].value_counts())
+print(&quot;\nOperations that produce unstructured data:&quot;)
+print(bank.loc[bank[&quot;Category&quot;] == &quot;Unstructured&quot;, &quot;Operation&quot;].tolist())
+
+# Fraud detection: compare a new card payment with the customer&#x27;s past payments
+past = pd.Series([1500, 2600, 900, 3400, 1800, 2200, 1200, 2900, 1700, 1800])
+usual_city, usual_hours = &quot;Guntur&quot;, range(9, 21)    # daytime, 9 a.m. to 8 p.m.
+amount, city, hour = 48000, &quot;Chennai&quot;, 2            # the new payment, at 2 a.m.
+
+z = (amount - past.mean()) / past.std()
+print(&quot;\nAverage past payment (₹):&quot;, past.mean())
+print(&quot;Standard deviation (₹):&quot;, round(past.std(), 2))
+print(&quot;z-score of the new payment:&quot;, round(z, 1))
+
+reasons = []
+if z &gt; 3:
+    reasons.append(&quot;amount far above usual spending&quot;)
+if city != usual_city:
+    reasons.append(&quot;unusual location&quot;)
+if hour not in usual_hours:
+    reasons.append(&quot;unusual time of day&quot;)
+
+if reasons:
+    print(&quot;Decision: HOLD the payment and ask the customer to confirm&quot;)
+    print(&quot;Reasons:&quot;, &quot;, &quot;.join(reasons))
+else:
+    print(&quot;Decision: allow the payment&quot;)
+</textarea>
+
+<div class="runrow"><button class="btn primary run">▶ Run</button><span class="status" aria-live="polite"></span></div>
+<pre class="out" hidden></pre><div class="figs"></div></div></section>
+
+<section id="local"><h2>Running it locally</h2><ol>
+<li>Install Python and pandas (see <a href="setup.html">Setup</a>).</li>
+<li>Download <a href="code/c11__program_1_1.py" download="program_1_1.py"><code>program_1_1.py</code></a> into a folder.</li>
+<li>Open a terminal in that folder and type <code>python program_1_1.py</code> (on macOS or Linux, <code>python3 program_1_1.py</code>).</li>
+<li>The output should match the console output shown above.</li></ol></section>
+
+<section id="mistakes"><h2>Common mistakes</h2><table class="grid"><thead><tr><th>Mistake</th><th>What happens</th></tr></thead><tbody>
+<tr><td>A tuple with two values instead of three</td><td>Every tuple must have one value for each column, or DataFrame() raises a ValueError.</td></tr><tr><td>Writing &quot;unstructured&quot; in the condition</td><td>Text comparison is case-sensitive, so the filter returns an empty list.</td></tr><tr><td>Expecting the same std() as NumPy</td><td>Pandas std() divides by n − 1 (sample standard deviation); np.std() divides by n by default.</td></tr><tr><td>Thinking range(9, 21) includes 21</td><td>The end of a range is excluded, so the usual hours are 9 to 20, that is, up to 8:59 p.m.</td></tr></tbody></table></section>
+
+<section id="viva"><h2>Viva questions</h2><details><summary>Name the four categories of data.</summary><p>Structured, unstructured, semi-structured and time series.</p></details><details><summary>Why are scanned cheques unstructured data?</summary><p>They are images with no rows and columns, so they need image recognition before they yield information.</p></details><details><summary>Why is a JSON API response semi-structured?</summary><p>It has tags and keys that give it some structure, but no fixed table layout.</p></details><details><summary>What does a z-score of 59 mean?</summary><p>The value lies 59 standard deviations above the average, which is extremely unusual.</p></details><details><summary>Why does the bank check place and time as well as amount?</summary><p>Combining categories of data gives stronger evidence of fraud than the amount alone.</p></details></section>
+
+<nav class="prevnext"><a href="p27.html" class="pn">← Boxplot with Seaborn</a><a href="c21.html" class="pn nx">Loading, Inspecting and Cleaning the Retail Sales Data →</a></nav>
+
+</main>
+<footer>Appendix to <i>Data Science Using Python</i> by Dr. Puneet Kumar.</footer>
+<script src="assets/site.js"></script>
+</body></html>
