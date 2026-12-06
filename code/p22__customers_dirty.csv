@@ -1,0 +1,13 @@
+CustomerID,Name,City,Age,JoinDate,Spend
+C01,Anil,Hyderabad,34,2026-01-05,4500
+C02,Bhavna,Vijayawada,28,2026-01-12,3200
+C03,Chetan,Guntur,,2026-01-19,2800
+C04,Deepa,Hyderabad,41,2026/01/26,5100
+C05,Farhan,Warangal,290,2026-02-02,3900
+C06,Gita,Tirupati,37,2026-02-09,
+C07,Harish,Nellore,45,Feb 16 2026,6200
+C08,Isha,Hyderabad,23,2026-02-23,2100
+C08,Isha,Hyderabad,23,2026-02-23,2100
+C09,Jaya,Guntur,52,2026-03-02,7400
+C10,Kiran,Vijayawada,31,2026-03-09,-3500
+C11,Lata,Warangal,39,2026-03-16,4800
