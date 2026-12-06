@@ -7,8 +7,9 @@ a{color:var(--acc)}
 code,pre,textarea{font-family:ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;font-size:.88em}
 p code,li code,td code{background:var(--soft);padding:.05em .3em;border-radius:4px;overflow-wrap:anywhere}
 .top{display:flex;flex-direction:column;gap:.3rem;align-items:center;text-align:center;padding:.7rem 1rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:5}
-.brand{font-weight:700;color:var(--ink);text-decoration:none;line-height:1.2}
-.brand span{display:block;font-weight:500;font-size:.85rem;color:var(--muted);margin-top:.15rem}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;font-size:clamp(1.35rem,4.2vw,2rem)}
+.brand span{display:block;font-weight:600;font-size:clamp(.78rem,2.3vw,1.05rem);color:var(--muted);margin-top:.3rem;letter-spacing:.02em}
+.brand .nw{display:inline;margin:0;white-space:nowrap;font-size:inherit}
 .top nav a{margin:0 .6rem;text-decoration:none;font-size:.95rem}
 main{max-width:860px;margin:0 auto;padding:1rem 1rem 3rem}
 footer{border-top:1px solid var(--line);padding:1.2rem 1rem;text-align:center;color:var(--muted);font-size:.9rem}
