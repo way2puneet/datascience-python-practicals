@@ -73,6 +73,17 @@ details p{margin:.4rem 0 0}
 .list .t small{display:block;color:var(--muted);font-size:.82rem}
 .jump{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
 @media(max-width:600px){.top{position:static}}
+.tablewrap{overflow-x:auto;margin:.4rem 0 1rem}
+table.book{font-size:.88rem}
+table.book th{text-align:center}
+.tcap{text-align:center;font-weight:700;margin:1.2rem 0 .3rem}
+.fcap{text-align:center;font-weight:700;font-size:.9rem}
+.bookfig{margin:1rem 0;text-align:center}
+.bookfig img{max-width:100%;height:auto}
+.bookfig figcaption{font-weight:700;font-size:.9rem;margin-top:.3rem}
+pre.bookcode{border:1px solid var(--line);border-radius:6px;background:#fafbfc;margin:.4rem 0 1rem}
+.book p.flush{margin-bottom:.2rem}
+article.book h3{margin-top:1.6rem}
 
 /* pygments */
 pre { line-height: 125%; }
