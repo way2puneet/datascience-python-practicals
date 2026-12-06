@@ -1,4 +1,4 @@
-# Data Science Using Python: Practical Programs
+# Data Science Using Python: Lab Work and Case Studies
 
 Companion website for *Data Science Using Python* by Dr. Puneet Kumar: the 27 syllabus experiments and the 3 case studies of Appendix A.
 
